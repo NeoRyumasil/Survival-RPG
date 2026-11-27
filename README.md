@@ -1,3 +1,4 @@
+# Game Jam Project
 
 A **Survival RPG** where combat is a timing challenge and every night is a threat. Menggabungkan eksplorasi dan manajemen *sanity* ala *Don't Starve Together* dengan sistem *turn-based bullet hell* dan cerita berkesan ala *Undertale*.
 
