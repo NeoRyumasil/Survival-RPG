@@ -50,7 +50,7 @@ Untuk menghindari *merge conflict*, setiap anggota memiliki area kerja utama:
 2. **Gunakan Scene Test:** Selalu kerjakan fitur di `TestScene`.
 3. **Komunikasi Antar Sistem via `Core` & `Data`:**
    - Programmer Survival dan Battle tidak boleh saling *hard-reference* script.
-   - Gunakan **ScriptableObjects** (`Assets/_Project/Data/`) untuk menyimpan data shared (HP, Sanity, Equipped Armor/Weapon, Active Mob Data) agar perpindahan dari Overworld ke Battle mulus.
+   - Gunakan **ScriptableObjects** (`Scripts/Data/`) untuk menyimpan data shared (HP, Sanity, Equipped Armor/Weapon, Active Mob Data) agar perpindahan dari Overworld ke Battle mulus.
 4. **Pull sebelum mulai kerja:** Selalu lakukan `git pull origin main` sebelum membuat fitur baru.
 
 ---
@@ -58,3 +58,6 @@ Untuk menghindari *merge conflict*, setiap anggota memiliki area kerja utama:
 ## 🚀 Cara Setup Project
 1. Install **Unity 6.3** melalui Unity Hub.
 2. Clone repository ini.
+
+## NOTES
+1. `/Temp` Untuk penyimpanan assets third party sementara.
