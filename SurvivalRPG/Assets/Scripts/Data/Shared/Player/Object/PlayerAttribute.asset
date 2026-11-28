@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa1e44a10f31994c8e1eaab91cf388a, type: 3}
+  m_Name: PlayerAttribute
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Player.PlayerAttribute
+  _maxHP: 100
+  _currentHP: 100
+  _maxSanity: 100
+  _currentSanity: 100
+  _baseAttack: 10
+  _baseDefense: 5
