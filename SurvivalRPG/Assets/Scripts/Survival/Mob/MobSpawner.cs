@@ -30,9 +30,6 @@ namespace Game.Survival.Mob
         [Tooltip("Automatically despawns active instances of this mob when entering a phase where its effective weight is 0.")]
         public bool DespawnWhenRateIsZero;
 
-        /// <summary>
-        /// Creates a MobSpawnEntry pre-populated with default weight and phase multipliers.
-        /// </summary>
         public static MobSpawnEntry CreateDefault()
         {
             return new MobSpawnEntry
