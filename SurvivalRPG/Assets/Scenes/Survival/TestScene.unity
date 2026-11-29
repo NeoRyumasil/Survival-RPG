@@ -2022,6 +2022,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 834135011}
   m_CullTransparentMesh: 1
+--- !u!1 &856289179
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 856289180}
+  - component: {fileID: 856289181}
+  m_Layer: 0
+  m_Name: AfterBattleManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &856289180
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856289179}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 978303659}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &856289181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856289179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11317f4e66d44349a86b5584acd89bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Survival.OverworldReturnHandler
+  _battleContext: {fileID: 11400000, guid: 1c78fcef9bc41e647bf79597138fca2a, type: 2}
+  _playerInventory: {fileID: 11400000, guid: bd8c020258e2ed8478437e03ef86fe0d, type: 2}
+  _playerAttribute: {fileID: 11400000, guid: a3706cdd444d74645b6f7e7a395ed9f1, type: 2}
+  _playerTransform: {fileID: 1344426496}
+  _dayCycleManager: {fileID: 47339715}
+  _fleeInvulnerabilityDuration: 2
+  _mobDropTable: []
 --- !u!1 &870082627
 GameObject:
   m_ObjectHideFlags: 0
@@ -2311,6 +2362,7 @@ Transform:
   m_Children:
   - {fileID: 47339716}
   - {fileID: 250194514}
+  - {fileID: 856289180}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1061824215
@@ -3835,7 +3887,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -30, y: -30}
+  m_AnchoredPosition: {x: -197, y: -101}
   m_SizeDelta: {x: 350, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1602389100
@@ -3851,7 +3903,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
   m_Padding:
-    m_Left: 0
+    m_Left: 10
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
@@ -6248,7 +6300,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.38, y: 0.08}
   m_AnchorMax: {x: 0.95, y: 0.39}
-  m_AnchoredPosition: {x: 0, y: -23.452}
+  m_AnchoredPosition: {x: 0, y: -23.451904}
   m_SizeDelta: {x: 0, y: -46.9044}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2131187828
