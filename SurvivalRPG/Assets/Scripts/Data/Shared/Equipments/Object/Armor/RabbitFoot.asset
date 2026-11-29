@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26adf011bc4f38746a6af52ea1c6b54e, type: 3}
+  m_Name: RabbitFoot
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Equipments.ArmorData
+  _itemId: 102
+  _itemName: Rabbit's Foot
+  _icon: {fileID: 21300000, guid: b81d0d9b1e282a648990354ae0fdd8ce, type: 3}
+  _description: Sometimes it makes you feeling lucky
+  _damageReductionPercent: 10
+  _lootDropBonusPercent: 10
+  _sanityDrainPerSecond: 0
+  _hasFreeHitImmunity: 0
+  _passivelySlowsBullets: 0
+  _abilityDescription: 
