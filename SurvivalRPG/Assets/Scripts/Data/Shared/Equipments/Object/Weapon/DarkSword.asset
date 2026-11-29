@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bba47bda0577454498e9ff2da9ca211b, type: 3}
+  m_Name: DarkSword
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Equipments.WeaponData
+  _itemId: 003
+  _itemName: Dark Sword
+  _icon: {fileID: 21300000, guid: b7fd85d480117a64ba5fbe8b2b54ffec, type: 3}
+  _description: Pisau Dapur
+  _attackBonus: 10
+  _skillMultiplier: 50
+  _abilityDescription: 

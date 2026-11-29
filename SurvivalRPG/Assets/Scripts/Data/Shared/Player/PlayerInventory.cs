@@ -103,6 +103,11 @@ namespace Game.Data.Shared.Player
 
         public void EquipWeapon(WeaponData weapon)
         {
+            if (_equippedWeapon != null && _equippedWeapon != weapon)
+            {
+                EnsureItemInInventory(_equippedWeapon);
+            }
+
             _equippedWeapon = weapon;
             OnEquipmentChanged?.Invoke();
             OnInventoryChanged?.Invoke();
@@ -110,12 +115,16 @@ namespace Game.Data.Shared.Player
 
         public void EquipArmor(ArmorData armor)
         {
+            if (_equippedArmor != null && _equippedArmor != armor)
+            {
+                EnsureItemInInventory(_equippedArmor);
+            }
+
             _equippedArmor = armor;
             OnEquipmentChanged?.Invoke();
             OnInventoryChanged?.Invoke();
         }
 
-       
         public void ClearInventory()
         {
             _items.Clear();
@@ -124,6 +133,25 @@ namespace Game.Data.Shared.Player
 
             OnEquipmentChanged?.Invoke();
             OnInventoryChanged?.Invoke();
+        }
+
+        private void EnsureItemInInventory(ItemData item)
+        {
+            if (item == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _items.Count; i++)
+            {
+                InventorySlot slot = _items[i];
+                if (slot != null && slot.Item == item)
+                {
+                    return;
+                }
+            }
+
+            _items.Add(new InventorySlot(item, 1));
         }
     }
 }

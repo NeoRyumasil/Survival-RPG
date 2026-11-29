@@ -12,6 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 325726d9241a67a41b233162862cacb0, type: 3}
   m_Name: PlayerInventory
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Player.PlayerInventory
-  _items: []
+  _items:
+  - Item: {fileID: 11400000, guid: f645024074b41d04382433ad400039a1, type: 2}
+    Quantity: 98
+  - Item: {fileID: 11400000, guid: bdbc70ed2c34e7844a3e44f2429202ad, type: 2}
+    Quantity: 1
+  - Item: {fileID: 11400000, guid: 906aff2e7154c7b4d80adb5a55cd446e, type: 2}
+    Quantity: 98
+  - Item: {fileID: 11400000, guid: fe196176efca93a41af823cc2dfac98c, type: 2}
+    Quantity: 1
+  - Item: {fileID: 11400000, guid: 4d0027004885e74419814ebc45291a4e, type: 2}
+    Quantity: 1
+  - Item: {fileID: 11400000, guid: 51eba47a676ce714ea2ebf7b444f89a0, type: 2}
+    Quantity: 1
+  - Item: {fileID: 11400000, guid: 9514c6f2293fe94478cb5c14afab5ecf, type: 2}
+    Quantity: 1
+  - Item: {fileID: 11400000, guid: 74d38aa562a7ebf46ae15ca5f324b4a5, type: 2}
+    Quantity: 1
   _equippedWeapon: {fileID: 11400000, guid: 833957d301558a44aa51662e5442f82b, type: 2}
-  _equippedArmor: {fileID: 11400000, guid: fe196176efca93a41af823cc2dfac98c, type: 2}
+  _equippedArmor: {fileID: 11400000, guid: bdbc70ed2c34e7844a3e44f2429202ad, type: 2}

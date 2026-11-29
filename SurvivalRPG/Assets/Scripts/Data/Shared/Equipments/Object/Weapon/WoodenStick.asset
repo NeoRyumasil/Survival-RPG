@@ -15,5 +15,7 @@ MonoBehaviour:
   _itemId: 001
   _itemName: Wooden Stick
   _icon: {fileID: 21300000, guid: d28cabba38da4d64ba44a1c6d8320ab8, type: 3}
-  _description: Normal Wood Stick
-  _attackBonus: 5
+  _description: Normal Wooden Stick
+  _attackBonus: 0
+  _skillMultiplier: 1
+  _abilityDescription: 

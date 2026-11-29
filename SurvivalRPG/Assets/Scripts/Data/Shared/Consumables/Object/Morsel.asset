@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 220c98d22737b1249846ec99d2d73b4b, type: 3}
   m_Name: Morsel
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Consumables.FoodData
-  _itemId: 301
-  _itemName: Honey
-  _icon: {fileID: 21300000, guid: 8848495a4d35cc143aae2d9974e4b164, type: 3}
-  _description: Madu Murni
-  _hpRestore: 2
-  _sanityRestore: 10
+  _itemId: 302
+  _itemName: Morsel
+  _icon: {fileID: 21300000, guid: a7690babc9cae2b46a2efe5593bf3b4f, type: 3}
+  _description: Makanan Sus
+  _hpRestore: 20
+  _sanityRestore: -2
