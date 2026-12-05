@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 2920859936043607257}
   - component: {fileID: 8615159249366823427}
   - component: {fileID: 6511224255223258632}
+  - component: {fileID: 456620453202132022}
+  - component: {fileID: -8166500251206244333}
   m_Layer: 0
   m_Name: Servant
   m_TagString: Untagged
@@ -177,5 +179,46 @@ MonoBehaviour:
   _roamRadius: 10
   _roamSpeed: 5
   _roamWaitTime: 2
-  _detectRadius: 5
+  _detectRadius: 10
   _chaseSpeed: 5
+--- !u!95 &456620453202132022
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8162512094657148115}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: e3207232b4e4b7a41b64a46bb1abdffc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-8166500251206244333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8162512094657148115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe5defeac265d54f865bf7756ec0568, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Survival.Mob.MobAnimationController
+  _animationMode: 0
+  _animator: {fileID: 456620453202132022}
+  _spriteRenderer: {fileID: 5137422087590532861}
+  _rb: {fileID: 8615159249366823427}
+  _facesRightByDefault: 0
+  _movementThreshold: 0.05
+  _autoReadMovement: 1

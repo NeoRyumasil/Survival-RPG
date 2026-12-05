@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 2920859936043607257}
   - component: {fileID: 8615159249366823427}
   - component: {fileID: 6511224255223258632}
+  - component: {fileID: 8325536462939515703}
+  - component: {fileID: 5404588646371522838}
   m_Layer: 0
   m_Name: LurkWeaver
   m_TagString: Untagged
@@ -29,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 8162512094657148115}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 6.3, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -84,12 +86,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3350027386619466438, guid: eb20712cfbbe5ca48bfd15a6a37cbb8e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: eb20712cfbbe5ca48bfd15a6a37cbb8e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2.3549805, y: 2.3549805}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -128,8 +130,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 1.4759958
+  m_Offset: {x: 0, y: 1.3896027}
+  m_Radius: 1.7539167
 --- !u!50 &8615159249366823427
 Rigidbody2D:
   serializedVersion: 5
@@ -175,7 +177,48 @@ MonoBehaviour:
   _battleSceneName: BattleScene
   _loadSceneOnTouch: 1
   _roamRadius: 10
-  _roamSpeed: 5
+  _roamSpeed: 6
   _roamWaitTime: 2
-  _detectRadius: 5
-  _chaseSpeed: 5
+  _detectRadius: 10
+  _chaseSpeed: 8
+--- !u!95 &8325536462939515703
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8162512094657148115}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 770f2bb2335cf1847ae8660bcf41a266, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5404588646371522838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8162512094657148115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe5defeac265d54f865bf7756ec0568, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Survival.Mob.MobAnimationController
+  _animationMode: 0
+  _animator: {fileID: 8325536462939515703}
+  _spriteRenderer: {fileID: 5137422087590532861}
+  _rb: {fileID: 8615159249366823427}
+  _facesRightByDefault: 0
+  _movementThreshold: 0.05
+  _autoReadMovement: 1
