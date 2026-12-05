@@ -54,9 +54,9 @@ MonoBehaviour:
   - Label: Hound
     MobPrefab: {fileID: 8162512094657148115, guid: 5f21ea87a1a13ad42bc8781391fe8037, type: 3}
     BaseWeight: 1
-    DayMultiplier: 2
-    DuskMultiplier: 1
-    NightMultiplier: 0
+    DayMultiplier: 1
+    DuskMultiplier: 1.5
+    NightMultiplier: 2.5
     DespawnWhenRateIsZero: 1
   _baseSpawnInterval: 15
   _maxActiveMobs: 3
