@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8615159249366823427}
   - component: {fileID: 6511224255223258632}
   m_Layer: 0
-  m_Name: LebahGanteng
+  m_Name: Hound
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0c6c6359c50001d4285030060d8c7c3b, type: 3}
+  m_Sprite: {fileID: 2075940654897091524, guid: 1dd7a989018adfe4b8c9ab249ced05c7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -93,7 +93,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!58 &2920859936043607257
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -169,13 +169,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38b2c7086d65310409015ec0b49e29c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Survival.Mob.MobController
-  _mobData: {fileID: 11400000, guid: 73362675153ff1749baf83ccf5a0066e, type: 2}
+  _mobData: {fileID: 11400000, guid: 79bb2ac14c8a83b49b3f529bc8e52994, type: 2}
   _battleContext: {fileID: 11400000, guid: 1c78fcef9bc41e647bf79597138fca2a, type: 2}
   _dayCycleManager: {fileID: 0}
   _battleSceneName: BattleScene
   _loadSceneOnTouch: 1
-  _roamRadius: 5
-  _roamSpeed: 3
+  _roamRadius: 30
+  _roamSpeed: 5
   _roamWaitTime: 2
-  _detectRadius: 4
-  _chaseSpeed: 3
+  _detectRadius: 10
+  _chaseSpeed: 5

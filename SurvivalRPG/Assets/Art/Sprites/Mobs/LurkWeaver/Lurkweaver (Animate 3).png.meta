@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 424fbca8410b7974094037841caaf524
+guid: 4e94ddd88875c064ab39c94988df73ea
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6683615111705859281
-    second: Bee_0
+      213: 7184931261493176246
+    second: Lurkweaver (Animate 3)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 0
+  alignment: 7
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 2048
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -72,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Bee_0
+      name: Lurkweaver (Animate 3)_0
       rect:
         serializedVersion: 2
-        x: 372
-        y: 93
-        width: 3984
-        height: 4645
+        x: 124
+        y: 220
+        width: 4282
+        height: 4303
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1d419a46888f0cc50800000000000000
-      internalID: 6683615111705859281
+      spriteID: 6b766e83ae006b360800000000000000
+      internalID: 7184931261493176246
       vertices: []
       indices: 
       edges: []
@@ -164,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Bee_0: 6683615111705859281
+      Lurkweaver (Animate 3)_0: 7184931261493176246
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
