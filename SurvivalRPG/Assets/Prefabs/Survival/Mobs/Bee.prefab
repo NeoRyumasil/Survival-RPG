@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7191815162070508607}
   - component: {fileID: 1835755995826180268}
   - component: {fileID: 2995145523119168527}
+  - component: {fileID: 8561784730509163930}
   m_Layer: 0
   m_Name: Bee
   m_TagString: Untagged
@@ -336,6 +337,52 @@ MonoBehaviour:
   _loopClip: {fileID: 8300000, guid: d6d9169d2f1841d4386bc155dc294bf4, type: 3}
   _maxVolume: 1
   _minDistance: 1.5
-  _maxDistance: 8
+  _maxDistance: 10
   _volumeSmoothSpeed: 8
   _playerTag: Player
+--- !u!61 &8561784730509163930
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8162512094657148115}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.24490392, y: 0.60604787}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 2.3549805, y: 2.3549805}
+    newSize: {x: 2.3549805, y: 2.3549805}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.3572237, y: 1.0669675}
+  m_EdgeRadius: 0
