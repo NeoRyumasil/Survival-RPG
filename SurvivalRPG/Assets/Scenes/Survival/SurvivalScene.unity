@@ -26127,6 +26127,98 @@ MonoBehaviour:
       m_Action: ToggleInventory
       m_Flags: 0
     m_Flags: 0
+--- !u!1 &250427772
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 250427773}
+  - component: {fileID: 250427775}
+  - component: {fileID: 250427774}
+  m_Layer: 0
+  m_Name: VoidZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &250427773
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250427772}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1765698969}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &250427774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250427772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 955117a019bb2ff4f837c525bae3c60c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Survival.Audio.AudioZoneTrigger
+  _playerTag: Player
+--- !u!61 &250427775
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250427772}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 352.49542, y: -3.319748}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 351.0006, y: 282.0707}
+  m_EdgeRadius: 0
 --- !u!4 &250483832 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7637770834948694260, guid: 0424435f319a89b4e8afcbace99c75dc, type: 3}
@@ -104876,6 +104968,7 @@ Transform:
   - {fileID: 47339716}
   - {fileID: 250194514}
   - {fileID: 856289180}
+  - {fileID: 1675800692}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &979545863
@@ -141640,6 +141733,7 @@ GameObject:
   - component: {fileID: 1344426501}
   - component: {fileID: 1344426502}
   - component: {fileID: 1344426503}
+  - component: {fileID: 1344426504}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -141835,6 +141929,8 @@ MonoBehaviour:
   _duskDrainPerMinute: 5
   _nightDrainPerMinute: 7
   _resetAttributesOnStart: 1
+  _lowSanityAudioThreshold: 0.2
+  _lowSanitySfxCooldown: 15
 --- !u!95 &1344426502
 Animator:
   serializedVersion: 7
@@ -141873,6 +141969,21 @@ MonoBehaviour:
   _rb: {fileID: 1344426499}
   _movementThreshold: 0.05
   _readFromRigidbody: 1
+--- !u!114 &1344426504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344426495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3877cb571820924d96fe50636eb87c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Survival.Audio.PlayerFootstepAudio
+  _rb: {fileID: 1344426499}
+  _stepInterval: 0.38
+  _movementThreshold: 0.05
 --- !u!4 &1344754751 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9018282715993038403, guid: 3ce83e039b4976046832e7f95ead3a22, type: 3}
@@ -178851,6 +178962,72 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9018282715993038403, guid: 3ce83e039b4976046832e7f95ead3a22, type: 3}
   m_PrefabInstance: {fileID: 2052041949}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1675800691
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1675800692}
+  - component: {fileID: 1675800693}
+  m_Layer: 0
+  m_Name: SurvivalAudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1675800692
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675800691}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 978303659}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1675800693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675800691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af26341daa3374049891cfe1313ea344, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Survival.Audio.SurvivalAudioManager
+  _dayCycleManager: {fileID: 47339715}
+  _bgmSource: {fileID: 0}
+  _ambienceSource: {fileID: 0}
+  _sfxSource: {fileID: 0}
+  _dayBgm: {fileID: 0}
+  _duskBgm: {fileID: 0}
+  _nightBgm: {fileID: 0}
+  _voidBgm: {fileID: 0}
+  _overworldAmbience: {fileID: 0}
+  _voidAmbience: {fileID: 8300000, guid: 8a5bafce6232d564a9c3da5d8a5c15b2, type: 3}
+  _footstepClip: {fileID: 8300000, guid: 0ef25a6534526c341ac1520bdef1e5ad, type: 3}
+  _monsterGrowlClips:
+  - {fileID: 8300000, guid: 11723a95048867c41ad903d3d9bed420, type: 3}
+  - {fileID: 8300000, guid: 3a8a8ffeec812ca498e51326841127b1, type: 3}
+  _lowSanityClips:
+  - {fileID: 8300000, guid: 08938c4790ab388478129e409595ebf2, type: 3}
+  - {fileID: 8300000, guid: 59b7e745d249d5845b2143657804f7c3, type: 3}
+  _uiClickClip: {fileID: 0}
+  _bgmVolume: 0.5
+  _ambienceVolume: 1
+  _sfxVolume: 0.8
+  _defaultFadeDuration: 1.2
 --- !u!1001 &1676255109
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -188063,6 +188240,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9018282715993038403, guid: 3ce83e039b4976046832e7f95ead3a22, type: 3}
   m_PrefabInstance: {fileID: 1765326087}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1765698968
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1765698969}
+  m_Layer: 0
+  m_Name: Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1765698969
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765698968}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.02436, y: 16.60254, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 250427773}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1765777390
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -229902,3 +230111,4 @@ SceneRoots:
   - {fileID: 1748368391}
   - {fileID: 1548076129}
   - {fileID: 1470379387}
+  - {fileID: 1765698969}

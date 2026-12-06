@@ -1,4 +1,5 @@
 using Game.Data.Shared.Player;
+using Game.Survival.Audio;
 using Game.Survival.Cycle;
 using UnityEngine;
 
@@ -24,7 +25,16 @@ namespace Game.Survival.Player
         [Tooltip("Resets PlayerAttribute HP and Sanity to Max on Start (useful for TestScene runs).")]
         [SerializeField] private bool _resetAttributesOnStart = true;
 
+        [Header("Low Sanity Audio")]
+        [Tooltip("Normalized Sanity ratio threshold (0-1) that triggers a low-sanity SFX stinger.")]
+        [SerializeField, Range(0f, 1f)] private float _lowSanityAudioThreshold = 0.2f;
+
+        [Tooltip("Minimum cooldown in seconds between low-sanity SFX triggers to prevent spam.")]
+        [SerializeField, Min(1f)] private float _lowSanitySfxCooldown = 15f;
+
         private float _drainTimer = 0f;
+        private bool _wasInLowSanity;
+        private float _nextLowSanitySfxTime;
 
         private void Awake()
         {
@@ -38,6 +48,24 @@ namespace Game.Survival.Player
         {
             _duskDrainPerMinute = Mathf.Max(0f, _duskDrainPerMinute);
             _nightDrainPerMinute = Mathf.Max(0f, _nightDrainPerMinute);
+            _lowSanityAudioThreshold = Mathf.Clamp01(_lowSanityAudioThreshold);
+            _lowSanitySfxCooldown = Mathf.Max(1f, _lowSanitySfxCooldown);
+        }
+
+        private void OnEnable()
+        {
+            if (_playerAttribute != null)
+            {
+                _playerAttribute.OnSanityChanged += HandleSanityChanged;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_playerAttribute != null)
+            {
+                _playerAttribute.OnSanityChanged -= HandleSanityChanged;
+            }
         }
 
         private void Start()
@@ -48,6 +76,8 @@ namespace Game.Survival.Player
             {
                 _playerAttribute.ResetAttributes();
             }
+
+            SyncInitialLowSanityState();
         }
 
         private void Update()
@@ -98,6 +128,32 @@ namespace Game.Survival.Player
                 TimeOfDay.Night => _nightDrainPerMinute,
                 _ => 0f
             };
+        }
+
+        private void SyncInitialLowSanityState()
+        {
+            if (_playerAttribute == null || _playerAttribute.MaxSanity <= 0f)
+            {
+                _wasInLowSanity = false;
+                return;
+            }
+
+            float ratio = _playerAttribute.CurrentSanity / _playerAttribute.MaxSanity;
+            _wasInLowSanity = ratio <= _lowSanityAudioThreshold;
+        }
+
+        private void HandleSanityChanged(float current, float max)
+        {
+            float ratio = max > 0f ? current / max : 0f;
+            bool isLowSanity = ratio <= _lowSanityAudioThreshold;
+
+            if (isLowSanity && !_wasInLowSanity && Time.unscaledTime >= _nextLowSanitySfxTime)
+            {
+                SurvivalAudioManager.Instance?.PlayRandomLowSanitySfx();
+                _nextLowSanitySfxTime = Time.unscaledTime + _lowSanitySfxCooldown;
+            }
+
+            _wasInLowSanity = isLowSanity;
         }
     }
 }

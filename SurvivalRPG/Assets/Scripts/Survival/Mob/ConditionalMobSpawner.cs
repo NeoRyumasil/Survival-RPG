@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Game.Data.Shared.Player;
+using Game.Survival.Audio;
 using Game.Survival.Cycle;
 using UnityEngine;
 
@@ -337,6 +338,11 @@ namespace Game.Survival.Mob
             Vector3 worldPos = new Vector3(validPos.x, validPos.y, 0f);
             GameObject spawned = Instantiate(_mobPrefab, worldPos, Quaternion.identity, _mobContainer);
             _activeMobs.Add(spawned);
+
+            if (_conditionType == SpawnConditionType.SanityAtOrBelow)
+            {
+                SurvivalAudioManager.Instance?.PlayRandomMonsterGrowl();
+            }
         }
 
         private bool TryGetOriginPosition(out Vector2 origin)

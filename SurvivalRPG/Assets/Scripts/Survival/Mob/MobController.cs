@@ -1,5 +1,6 @@
 using Game.Data.Shared;
 using Game.Data.Shared.Mobs;
+using Game.Survival.Audio;
 using Game.Survival.Cycle;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -153,6 +154,11 @@ namespace Game.Survival.Mob
                 {
                     _currentState = MobState.Chase;
                     _isWaitingAtRoamPoint = false;
+
+                    if (_mobData != null && _mobData.Category == MobCategory.Sanity)
+                    {
+                        SurvivalAudioManager.Instance?.PlayRandomMonsterGrowl();
+                    }
                 }
             }
             else if (_currentState == MobState.Chase)
@@ -232,6 +238,7 @@ namespace Game.Survival.Mob
             }
 
             _dayCycleManager?.Pause();
+            SurvivalAudioManager.Instance?.PlayRandomMonsterGrowl();
 
             if (_battleContext != null)
             {
