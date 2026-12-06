@@ -14,6 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Equipments.ArmorData
   _itemId: 102
   _itemName: Tentacle Scarf
-  _icon: {fileID: 21300000, guid: 2bfe52df337da5946a234ebff6e6c00a, type: 3}
-  _description: Keras, Licin, dan Lengket
-  _defenseBonus: 5
+  _icon: {fileID: -6634662769441664445, guid: 2394f03fe666f3d44ba1554a724a1430, type: 3}
+  _description: Hard, Wet, and Sticky
+  _damageReductionPercent: 50
+  _lootDropBonusPercent: 0
+  _sanityDrainPerSecond: -0.1
+  _hasFreeHitImmunity: 0
+  _passivelySlowsBullets: 0
+  _abilityDescription: 

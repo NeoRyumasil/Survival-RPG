@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1113275891000550044
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1583337389122122798}
+  - component: {fileID: 8675806969785706794}
+  m_Layer: 0
+  m_Name: NightWalkerSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1583337389122122798
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113275891000550044}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.56471, y: -40.33037, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8675806969785706794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113275891000550044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc677d36cf8818d49a1e6c614e428d31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Survival.Mob.ConditionalMobSpawner
+  _mobPrefab: {fileID: 8162512094657148115, guid: 2e330e3209267174d84f28a14ad4a80a, type: 3}
+  _maxActiveMobs: 5
+  _spawnInterval: 7
+  _mobContainer: {fileID: 0}
+  _conditionType: 2
+  _despawnWhenConditionInvalid: 1
+  _allowDay: 1
+  _allowDusk: 1
+  _allowNight: 1
+  _sanityRatioThreshold: 0.2
+  _originType: 1
+  _minSpawnRadius: 40
+  _maxSpawnRadius: 50
+  _spawnClearanceRadius: 0.6
+  _blockedLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _walkableZones: []
+  _maxSpawnAttempts: 12
+  _playerTransform: {fileID: 0}
+  _playerAttribute: {fileID: 11400000, guid: a3706cdd444d74645b6f7e7a395ed9f1, type: 2}
+  _dayCycleManager: {fileID: 0}

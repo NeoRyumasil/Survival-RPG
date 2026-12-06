@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c10ee3a05df5640b3901f8b4a11485, type: 3}
+  m_Name: NightWalker
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Mobs.MobData
+  _mobId: night_walker
+  _mobName: NightWalker
+  _category: 1
+  _behavior: 1
+  _maxHP: 400
+  _attack: 70
+  _sanityDamagePerHit: -5
+  _sanityRewardOnDefeat: 20
+  _lootTable:
+  - _item: {fileID: 11400000, guid: fe196176efca93a41af823cc2dfac98c, type: 2}
+    _minQty: 1
+    _maxQty: 1
+    _dropChance: 5
+  _spawnCondition:
+    _conditionType: 2
+    _poiAnchorId: 
+    _allowDay: 1
+    _allowDusk: 1
+    _allowNight: 1
+    _sanityThresholdPercent: 0
+    _bossPhase: 1
+    _spawnNearPlayer: 1
+  _nextPhaseMobData: {fileID: 0}
+  _sprite: {fileID: 0}

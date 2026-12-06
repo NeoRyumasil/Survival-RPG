@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Equipments.ArmorData
   _itemId: 103
   _itemName: Watch Amacallit
-  _icon: {fileID: 21300000, guid: d54ae72bdafebd44b8cc49a51d0c6d98, type: 3}
+  _icon: {fileID: 8160715691693069860, guid: 707d1c8fe2096c44bae7f3d7c9d80c27, type: 3}
   _description: Ordinary Pocket Watch
   _damageReductionPercent: 70
   _lootDropBonusPercent: 0

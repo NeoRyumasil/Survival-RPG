@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Consumables.FoodData
   _itemId: 302
   _itemName: Morsel
-  _icon: {fileID: 21300000, guid: a7690babc9cae2b46a2efe5593bf3b4f, type: 3}
+  _icon: {fileID: -6759650766201181089, guid: b620a44f785aa3a40a7e62c65bb7cefc, type: 3}
   _description: Makanan Sus
   _hpRestore: 20
   _sanityRestore: -2

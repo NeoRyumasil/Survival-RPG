@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Equipments.ArmorData
   _itemId: 102
   _itemName: Rabbit's Foot
-  _icon: {fileID: 21300000, guid: b81d0d9b1e282a648990354ae0fdd8ce, type: 3}
-  _description: Sometimes it makes you feeling lucky
+  _icon: {fileID: 3774263707357393639, guid: 16935f20dd1a4774e81bd9eb0805a10b, type: 3}
+  _description: Makes You Feel Lucky
   _damageReductionPercent: 10
   _lootDropBonusPercent: 10
   _sanityDrainPerSecond: 0

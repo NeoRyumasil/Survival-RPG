@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: NightWalkerOverrideController
+  m_Controller: {fileID: 9100000, guid: 31bb5e2b7734a1b4daad0eef5ab07937, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 49bab1e2b39ca3940af25a9832834748, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 21d5edcd7e4f18348a6666b55bd96e7f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a93204b94eebcfe45b80834433379a16, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 5d99b4a609b6e86468be29decc7e86ec, type: 2}

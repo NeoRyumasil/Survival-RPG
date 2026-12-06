@@ -6,6 +6,7 @@ using Game.Data.Shared.Mobs;
 using Game.Data.Shared.Player;
 using Game.Survival.Cycle;
 using Game.Survival.Mob;
+using Game.Survival.Story;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -127,6 +128,8 @@ namespace Game.Survival
 
         private void HandleWin(MobData defeatedMob)
         {
+            RecordDefeatedQuestMob(defeatedMob);
+
             string mobName = defeatedMob != null ? defeatedMob.MobName : "Unknown Mob";
             List<string> droppedItems = AwardMobDrops(defeatedMob);
 
@@ -137,6 +140,28 @@ namespace Game.Survival
             else
             {
                 Debug.Log($"[OverworldReturn] Victory against {mobName}! No items dropped.");
+            }
+        }
+
+        private static void RecordDefeatedQuestMob(MobData defeatedMob)
+        {
+            if (defeatedMob == null)
+            {
+                return;
+            }
+
+            string mobId = defeatedMob.MobId;
+            string mobName = defeatedMob.MobName;
+
+            if (string.Equals(mobId, "lurk_weaver", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(mobName, "LurkWeaver", StringComparison.OrdinalIgnoreCase))
+            {
+                StoryProgressManager.DefeatedLurkWeaver = true;
+            }
+            else if (string.Equals(mobId, "night_walker", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(mobName, "NightWalker", StringComparison.OrdinalIgnoreCase))
+            {
+                StoryProgressManager.DefeatedNightWalker = true;
             }
         }
 
