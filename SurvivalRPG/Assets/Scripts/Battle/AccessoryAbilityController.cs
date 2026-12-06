@@ -70,7 +70,7 @@ public class AccessoryAbilityController : MonoBehaviour
             Vector2 input = new Vector2(moveX, moveY);
             if (input.sqrMagnitude > 0.01f) lastMoveDir = input.normalized;
 
-            if (isEnemyTurnActive && kb.xKey.wasPressedThisFrame)
+            if (isEnemyTurnActive && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
             {
                 TryActivateAbility();
             }
