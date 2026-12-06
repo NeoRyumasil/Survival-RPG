@@ -21,6 +21,10 @@ public class BattleManager : MonoBehaviour
     public BattleContext battleContext;
     public PlayerInventory playerInventory;
     public string survivalSceneName = "SurvivalScene";
+    [Tooltip("Opsional: drag asset FoodData Honey & Morsel agar pencocokan inventory lebih akurat.")]
+    public string gameStartSceneName = "SurvivalScene";
+    public ItemData honeyItemData;
+    public ItemData morselItemData;
     [Tooltip("Masukkan semua asset BattleMobData (BeeData, RabbitData, dll) agar sprite, BGM, & dialog dipakai otomatis.")]
     public List<BattleMobData> mobDataPresets = new List<BattleMobData>();
 
@@ -52,7 +56,7 @@ public class BattleManager : MonoBehaviour
     public string equippedWeaponName = "Stick";
     public int weaponAtk = 0;
     public float skillMultiplier = 1.0f;
-    public AccessoryType equippedAccessory = AccessoryType.NightPlate;
+    public AccessoryType equippedAccessory = AccessoryType.None;
 
     [Header("Skill Buttons (Sistem Kunci Level)")]
     public Button attackSkillButton;
@@ -174,6 +178,13 @@ public class BattleManager : MonoBehaviour
             {
                 equippedAccessory = AccessoryType.None;
             }
+        }
+        else
+        {
+            equippedWeaponName = "Stick";
+            weaponAtk = 0;
+            skillMultiplier = 1.0f;
+            equippedAccessory = AccessoryType.None;
         }
 
         if (accCtrl != null)
@@ -340,7 +351,21 @@ public class BattleManager : MonoBehaviour
             bgmAudioSource.loop = true;
             bgmAudioSource.Play();
         }
+        else if (BattleAudioManager.Instance != null)
+        {
+            AudioClip selectedBgm = mobData.patternMode switch
+            {
+                EnemyAttackPatternMode.UmbralAbominationPhase2 => BattleAudioManager.Instance.bgmBossPhase2,
+                EnemyAttackPatternMode.TheKeeperPhase1 => BattleAudioManager.Instance.bgmBossPhase1,
+                EnemyAttackPatternMode.LurkWeaverPatterns or EnemyAttackPatternMode.NightWalkerPatterns => BattleAudioManager.Instance.bgmSanityBattle,
+                _ => mobData.isBoss ? BattleAudioManager.Instance.bgmBossPhase1 : BattleAudioManager.Instance.bgmNormalBattle
+            };
 
+            if (selectedBgm != null)
+            {
+                BattleAudioManager.Instance.PlayBattleBGM(selectedBgm);
+            }
+        }
         UpdateUI();
         StartPlayerTurn();
 
@@ -392,7 +417,89 @@ public class BattleManager : MonoBehaviour
         if (actionButtonsGroup != null) actionButtonsGroup.SetActive(false);
         if (itemsSubPanel != null) itemsSubPanel.SetActive(true);
         if (stageInfoBox != null) stageInfoBox.SetActive(true);
-        SetStageText("Select an Item (click [!] for HP & Sanity recovery).");
+        RefreshBattleItemButtons();
+        SetStageText("Select an Item from your Inventory (click [!] for details).");
+    }
+
+    private void RefreshBattleItemButtons()
+    {
+        if (itemsSubPanel == null) return;
+
+        int honeyCount = GetInventoryItemCount(honeyItemData, "honey");
+        int morselCount = GetInventoryItemCount(morselItemData, "morsel");
+
+        Button[] buttons = itemsSubPanel.GetComponentsInChildren<Button>(true);
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            Button btn = buttons[i];
+            if (btn == null) continue;
+
+            string btnName = btn.gameObject.name.ToLowerInvariant();
+            TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
+            string labelText = label != null ? label.text.ToLowerInvariant() : string.Empty;
+
+            bool isInfoBtn = btnName.Contains("info") || btnName.Contains("detail") ||
+                             (label != null && (label.text.Trim() == "!" || label.text.Trim() == "[!]"));
+            if (isInfoBtn) continue;
+
+            if (btnName.Contains("honey") || labelText.Contains("honey"))
+            {
+                btn.interactable = honeyCount > 0;
+                if (label != null) label.text = $"Honey (x{honeyCount})";
+            }
+            else if (btnName.Contains("morsel") || labelText.Contains("morsel"))
+            {
+                btn.interactable = morselCount > 0;
+                if (label != null) label.text = $"Morsel (x{morselCount})";
+            }
+        }
+    }
+
+    private int GetInventoryItemCount(ItemData explicitItem, string fallbackKeyword)
+    {
+        if (playerInventory == null || playerInventory.Items == null) return 0;
+
+        int total = 0;
+        IReadOnlyList<InventorySlot> slots = playerInventory.Items;
+        for (int i = 0; i < slots.Count; i++)
+        {
+            InventorySlot slot = slots[i];
+            if (slot == null || slot.Item == null || slot.Quantity <= 0) continue;
+
+            if (explicitItem != null)
+            {
+                if (slot.Item == explicitItem) total += slot.Quantity;
+            }
+            else if (!string.IsNullOrEmpty(slot.Item.ItemName) &&
+                     slot.Item.ItemName.IndexOf(fallbackKeyword, System.StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                total += slot.Quantity;
+            }
+        }
+        return total;
+    }
+
+    private bool TryConsumeInventoryItem(ItemData explicitItem, string fallbackKeyword)
+    {
+        if (playerInventory == null || playerInventory.Items == null) return false;
+
+        IReadOnlyList<InventorySlot> slots = playerInventory.Items;
+        for (int i = 0; i < slots.Count; i++)
+        {
+            InventorySlot slot = slots[i];
+            if (slot == null || slot.Item == null || slot.Quantity <= 0) continue;
+
+            bool isMatch = explicitItem != null
+                ? slot.Item == explicitItem
+                : (!string.IsNullOrEmpty(slot.Item.ItemName) &&
+                   slot.Item.ItemName.IndexOf(fallbackKeyword, System.StringComparison.OrdinalIgnoreCase) >= 0);
+
+            if (isMatch)
+            {
+                return playerInventory.RemoveItem(slot.Item, 1);
+            }
+        }
+        return false;
     }
 
     public void RefreshSkillLockStates()
@@ -514,10 +621,18 @@ public class BattleManager : MonoBehaviour
         }
     }
 
-    // --- 2 ITEMS ---
+    // --- 2 CONSUMABLE ITEMS (HARUS ADA DI PLAYER INVENTORY) ---
     public void UseItemHoney()
     {
         if (currentState != BattleState.PlayerTurn) return;
+
+        if (!TryConsumeInventoryItem(honeyItemData, "honey"))
+        {
+            SetStageText("You don't have any Honey! Defeat Bees to collect some.");
+            RefreshBattleItemButtons();
+            return;
+        }
+
         if (itemsSubPanel != null) itemsSubPanel.SetActive(false);
 
         if (playerAttribute != null)
@@ -536,6 +651,14 @@ public class BattleManager : MonoBehaviour
     public void UseItemMorsel()
     {
         if (currentState != BattleState.PlayerTurn) return;
+
+        if (!TryConsumeInventoryItem(morselItemData, "morsel"))
+        {
+            SetStageText("You don't have any Morsel! Defeat Rabbits to collect some.");
+            RefreshBattleItemButtons();
+            return;
+        }
+
         if (itemsSubPanel != null) itemsSubPanel.SetActive(false);
 
         if (playerAttribute != null)
@@ -782,8 +905,66 @@ public class BattleManager : MonoBehaviour
         if (enemyController != null) enemyController.StopAttackPattern();
         if (playerHeart != null) playerHeart.gameObject.SetActive(false);
 
-        SetStageText("You collapsed... Game Over.");
-        yield return StartCoroutine(PreloadAndReturnToSurvival(BattleResult.Lose, 1.0f));
+        SetStageText("You collapsed... Returning to start.");
+        ResetAllGameProgress();
+
+        string targetScene = string.IsNullOrWhiteSpace(gameStartSceneName) ? survivalSceneName : gameStartSceneName;
+        yield return StartCoroutine(PreloadAndReturnToScene(targetScene, BattleResult.None, 0.9f));
+    }
+    public void ResetAllGameProgress()
+    {
+        WeaponData savedWeapon = null;
+
+        if (playerInventory != null)
+        {
+            savedWeapon = playerInventory.EquippedWeapon;
+            if (savedWeapon == null && playerInventory.Items != null)
+            {
+                for (int i = 0; i < playerInventory.Items.Count; i++)
+                {
+                    InventorySlot slot = playerInventory.Items[i];
+                    if (slot != null && slot.Item is WeaponData w)
+                    {
+                        savedWeapon = w;
+                        break;
+                    }
+                }
+            }
+
+            playerInventory.ClearInventory();
+
+            if (savedWeapon != null)
+            {
+                playerInventory.AddItem(savedWeapon, 1);
+                playerInventory.EquipWeapon(savedWeapon);
+            }
+        }
+
+        if (playerAttribute != null)
+        {
+            playerAttribute.ResetProgress();
+            playerAttribute.UpdateEquipmentStats(savedWeapon, null);
+        }
+
+        if (battleContext != null)
+        {
+            battleContext.ClearContext();
+        }
+
+        if (savedWeapon != null)
+        {
+            equippedWeaponName = savedWeapon.ItemName;
+            weaponAtk = Mathf.RoundToInt(savedWeapon.AttackBonus);
+            skillMultiplier = savedWeapon.SkillMultiplier;
+        }
+        else
+        {
+            equippedWeaponName = "Stick";
+            weaponAtk = 0;
+            skillMultiplier = 1.0f;
+        }
+
+        equippedAccessory = AccessoryType.None;
     }
 
     private IEnumerator WinBattleRoutine(string finishingSkill, int dmg)
@@ -794,7 +975,6 @@ public class BattleManager : MonoBehaviour
         string mobName = currentMobData != null ? currentMobData.mobName : "Enemy";
         SetStageText($"{mobName} defeated!");
 
-        // Mulai preload SurvivalScene di background bersamaan dengan animasi defeat
         AsyncOperation preloadOp = SceneManager.LoadSceneAsync(survivalSceneName);
         if (preloadOp != null) preloadOp.allowSceneActivation = false;
 
@@ -833,19 +1013,29 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator PreloadAndReturnToSurvival(BattleResult result, float minDisplayTime)
     {
+       yield return StartCoroutine(PreloadAndReturnToScene(survivalSceneName, result, minDisplayTime));
+    }
+    private IEnumerator PreloadAndReturnToScene(string sceneName, BattleResult result, float minDisplayTime)
+    {
         isReturningToSurvival = true;
-        AsyncOperation preloadOp = SceneManager.LoadSceneAsync(survivalSceneName);
+        AsyncOperation preloadOp = SceneManager.LoadSceneAsync(sceneName);
         if (preloadOp != null) preloadOp.allowSceneActivation = false;
 
         yield return new WaitForSecondsRealtime(minDisplayTime);
 
         Time.timeScale = 1f;
-        if (battleContext != null) battleContext.LastResult = result;
+        if (battleContext != null)
+        {
+            if (result == BattleResult.None)
+                battleContext.ClearContext();
+            else
+                battleContext.LastResult = result;
+        }
 
         if (preloadOp != null)
             preloadOp.allowSceneActivation = true;
         else
-            SceneManager.LoadScene(survivalSceneName);
+            SceneManager.LoadScene(sceneName);
     }
 
     public void SpawnFloatingDamage(Vector3 worldPos, string text, Color color)

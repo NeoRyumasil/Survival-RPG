@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Game.Data.Shared;
+using Game.Data.Shared.Equipments;
 using Game.Data.Shared.Mobs;
 using Game.Data.Shared.Player;
 using Game.Survival.Cycle;
@@ -229,10 +230,35 @@ namespace Game.Survival
 
         private void HandleLose(MobData mob)
         {
-            string mobName = mob != null ? mob.MobName : "Unknown Mob";
-            Debug.Log($"[OverworldReturn] Game Over (placeholder): Defeated by {mobName}. Resetting player attributes.");
+            WeaponData savedWeapon = null;
 
-            _playerAttribute?.ResetAttributes();
+            if (_playerInventory != null)
+            {
+                savedWeapon = _playerInventory.EquippedWeapon;
+                if (savedWeapon == null && _playerInventory.Items != null)
+                {
+                    for (int i = 0; i < _playerInventory.Items.Count; i++)
+                    {
+                        InventorySlot slot = _playerInventory.Items[i];
+                        if (slot != null && slot.Item is WeaponData w)
+                        {
+                            savedWeapon = w;
+                            break;
+                        }
+                    }
+                }
+
+                _playerInventory.ClearInventory();
+
+                if (savedWeapon != null)
+                {
+                    _playerInventory.AddItem(savedWeapon, 1);
+                    _playerInventory.EquipWeapon(savedWeapon);
+                }
+            }
+
+            _playerAttribute?.ResetProgress();
+            _playerAttribute?.UpdateEquipmentStats(savedWeapon, null);
         }
 
         private List<string> AwardMobDrops(MobData defeatedMob)

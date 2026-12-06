@@ -1128,7 +1128,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &287266432
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2021,10 +2021,10 @@ RectTransform:
   - {fileID: 1214683531}
   m_Father: {fileID: 287266432}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 690, y: -112.5}
+  m_SizeDelta: {x: 264, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &594152952
 MonoBehaviour:
@@ -2909,10 +2909,10 @@ RectTransform:
   - {fileID: 908952243}
   m_Father: {fileID: 287266432}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 411, y: -32.5}
+  m_SizeDelta: {x: 264, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &664685884
 MonoBehaviour:
@@ -5966,10 +5966,10 @@ RectTransform:
   - {fileID: 1511884745}
   m_Father: {fileID: 287266432}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 411, y: -112.5}
+  m_SizeDelta: {x: 264, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1079709622
 MonoBehaviour:
@@ -6507,6 +6507,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1177187135}
   m_CullTransparentMesh: 1
+--- !u!1 &1177202154
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1177202156}
+  - component: {fileID: 1177202155}
+  m_Layer: 0
+  m_Name: BattleAudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1177202155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1177202154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d87688ce8c47faf4a83e7f214e1bda32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleAudioManager
+  bgmNormalBattle: {fileID: 8300000, guid: 4190824712655ba47a2de4d4fc6cbc67, type: 3}
+  bgmSanityBattle: {fileID: 8300000, guid: 4190824712655ba47a2de4d4fc6cbc67, type: 3}
+  bgmBossPhase1: {fileID: 8300000, guid: 4190824712655ba47a2de4d4fc6cbc67, type: 3}
+  bgmBossPhase2: {fileID: 8300000, guid: 4190824712655ba47a2de4d4fc6cbc67, type: 3}
+  bgmVictory: {fileID: 0}
+  sfxBasicSlash: {fileID: 8300000, guid: f05086ca663b9d94abd3db2e14ca396c, type: 3}
+  sfxShadowStrike: {fileID: 8300000, guid: f05086ca663b9d94abd3db2e14ca396c, type: 3}
+  sfxDeliriumWhip: {fileID: 0}
+  sfxTumorCharge: {fileID: 0}
+  sfxTumorExplode: {fileID: 0}
+  sfxPlayerHit: {fileID: 0}
+  sfxFreeHitBlock: {fileID: 0}
+  sfxAccessoryActivate: {fileID: 0}
+  sfxTimeStop: {fileID: 0}
+  sfxConeErase: {fileID: 0}
+  sfxUseItem: {fileID: 0}
+  sfxBossDialogue: {fileID: 0}
+  bgmVolume: 0.5
+  sfxVolume: 0.85
+--- !u!4 &1177202156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1177202154}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1040.3918, y: 896.8652, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1180523251
 GameObject:
   m_ObjectHideFlags: 0
@@ -7120,10 +7183,10 @@ RectTransform:
   - {fileID: 793642762}
   m_Father: {fileID: 287266432}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 132, y: -32.5}
+  m_SizeDelta: {x: 264, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1274901922
 MonoBehaviour:
@@ -7901,10 +7964,10 @@ RectTransform:
   - {fileID: 1007514877}
   m_Father: {fileID: 287266432}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 132, y: -112.5}
+  m_SizeDelta: {x: 264, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1341901624
 MonoBehaviour:
@@ -9211,6 +9274,9 @@ MonoBehaviour:
   battleContext: {fileID: 11400000, guid: 1c78fcef9bc41e647bf79597138fca2a, type: 2}
   playerInventory: {fileID: 11400000, guid: bd8c020258e2ed8478437e03ef86fe0d, type: 2}
   survivalSceneName: SurvivalScene
+  gameStartSceneName: SurvivalScene
+  honeyItemData: {fileID: 11400000, guid: f645024074b41d04382433ad400039a1, type: 2}
+  morselItemData: {fileID: 11400000, guid: 906aff2e7154c7b4d80adb5a55cd446e, type: 2}
   mobDataPresets:
   - {fileID: 11400000, guid: 7f52157226db5114399c4fdb3445ebb4, type: 2}
   - {fileID: 11400000, guid: b788846f0ca215547a5fd6585ddb891a, type: 2}
@@ -9228,7 +9294,7 @@ MonoBehaviour:
   grassyBgSprite: {fileID: 0}
   voidBgSprite: {fileID: 0}
   oceanBgSprite: {fileID: 0}
-  currentMobData: {fileID: 11400000, guid: d7504c77f8bd22440b8321adf236c43e, type: 2}
+  currentMobData: {fileID: 11400000, guid: b12e7b1b8ee52624fa9d90bc57984a7b, type: 2}
   enemyController: {fileID: 153993287}
   bgmAudioSource: {fileID: 0}
   bossDialogueBox: {fileID: 1743935608}
@@ -9317,7 +9383,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AccessoryAbilityController
   equippedAccessory: 0
   hasDarkSwordEquipped: 0
-  enableDebugSwitchKeysF1ToF4: 1
+  enableDebugSwitchKeysF1ToF4: 0
   playerHeart: {fileID: 1411997518}
   enemyController: {fileID: 153993287}
   coneSlashEffectSprite: {fileID: -2763074680970509391, guid: 0314125c201d9f347a54778549831b52, type: 3}
@@ -9611,10 +9677,10 @@ RectTransform:
   - {fileID: 2045654727}
   m_Father: {fileID: 287266432}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 690, y: -32.5}
+  m_SizeDelta: {x: 264, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1641062626
 MonoBehaviour:
@@ -11840,3 +11906,4 @@ SceneRoots:
   - {fileID: 1345658593}
   - {fileID: 1579928847}
   - {fileID: 1846103429}
+  - {fileID: 1177202156}
