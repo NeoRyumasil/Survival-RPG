@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Consumables.FoodData
   _itemId: 301
   _itemName: Honey
-  _icon: {fileID: 21300000, guid: 8848495a4d35cc143aae2d9974e4b164, type: 3}
-  _description: Madu Murni
+  _icon: {fileID: -3403754614272994563, guid: 54d5950451082194c82b3bb2a695377e, type: 3}
+  _description: Pure Honey From Bees
   _hpRestore: 2
   _sanityRestore: 10

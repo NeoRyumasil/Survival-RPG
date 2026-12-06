@@ -130,8 +130,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 1.3896027}
-  m_Radius: 1.7539167
+  m_Offset: {x: -0.10056877, y: 3.4613175}
+  m_Radius: 3.1216512
 --- !u!50 &8615159249366823427
 Rigidbody2D:
   serializedVersion: 5
@@ -176,11 +176,11 @@ MonoBehaviour:
   _dayCycleManager: {fileID: 0}
   _battleSceneName: BattleScene
   _loadSceneOnTouch: 1
-  _roamRadius: 10
+  _roamRadius: 30
   _roamSpeed: 6
   _roamWaitTime: 2
-  _detectRadius: 10
-  _chaseSpeed: 8
+  _detectRadius: 20
+  _chaseSpeed: 10
 --- !u!95 &8325536462939515703
 Animator:
   serializedVersion: 7

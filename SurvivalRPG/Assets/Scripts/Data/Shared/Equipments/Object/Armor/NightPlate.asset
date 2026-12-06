@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Equipments.ArmorData
   _itemId: 101
   _itemName: Night Plate
-  _icon: {fileID: 21300000, guid: 58f1b5409fb78eb488c5456c4b68d09a, type: 3}
-  _description: Armor Hitam Legam
+  _icon: {fileID: -2864028347155134893, guid: febb44e0f4716da45ad4df392b029010, type: 3}
+  _description: Plate of The Night
   _damageReductionPercent: 70
   _lootDropBonusPercent: 0
-  _sanityDrainPerSecond: 0.1
+  _sanityDrainPerSecond: -0.1
   _hasFreeHitImmunity: 1
   _passivelySlowsBullets: 0
   _abilityDescription: 
