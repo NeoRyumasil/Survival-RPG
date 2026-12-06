@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Equipments.WeaponData
   _itemId: 003
   _itemName: Dark Sword
-  _icon: {fileID: 21300000, guid: b7fd85d480117a64ba5fbe8b2b54ffec, type: 3}
-  _description: Pisau Dapur
+  _icon: {fileID: 3755560768780514634, guid: fb5f5b43c7f6cbf46909b656be84dbe9, type: 3}
+  _description: Sword of Darkness
   _attackBonus: 10
   _skillMultiplier: 50
   _abilityDescription: 

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c10ee3a05df5640b3901f8b4a11485, type: 3}
+  m_Name: TheKeeper
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Mobs.MobData
+  _mobId: the_keeper
+  _mobName: The Keeper
+  _category: 2
+  _behavior: 1
+  _maxHP: 1000
+  _attack: 75
+  _sanityDamagePerHit: 0
+  _sanityRewardOnDefeat: 0
+  _lootTable: []
+  _spawnCondition:
+    _conditionType: 0
+    _poiAnchorId: Void Throne
+    _allowDay: 1
+    _allowDusk: 1
+    _allowNight: 1
+    _sanityThresholdPercent: 100
+    _bossPhase: 1
+    _spawnNearPlayer: 0
+  _nextPhaseMobData: {fileID: 0}
+  _sprite: {fileID: 0}
