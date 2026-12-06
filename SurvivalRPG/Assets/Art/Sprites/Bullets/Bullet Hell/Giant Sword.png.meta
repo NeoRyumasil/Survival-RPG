@@ -1,0 +1,2886 @@
+fileFormatVersion: 2
+guid: b482de77f21e0654594b88a4aa5458fa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7901664951999549412
+    second: Giant Sword_0
+  - first:
+      213: -6651726441270476832
+    second: Giant Sword_1
+  - first:
+      213: 6862224129028267948
+    second: Giant Sword_2
+  - first:
+      213: -6367665446113736253
+    second: Giant Sword_3
+  - first:
+      213: 7288538599862299753
+    second: Giant Sword_4
+  - first:
+      213: -2905523626564304087
+    second: Giant Sword_5
+  - first:
+      213: 5050966106912516981
+    second: Giant Sword_6
+  - first:
+      213: 4204047136224836898
+    second: Giant Sword_7
+  - first:
+      213: -8178644784539395264
+    second: Giant Sword_8
+  - first:
+      213: 8727279729497487734
+    second: Giant Sword_9
+  - first:
+      213: 8580562137252868190
+    second: Giant Sword_10
+  - first:
+      213: 5522102208123610573
+    second: Giant Sword_11
+  - first:
+      213: -2688362507672193729
+    second: Giant Sword_12
+  - first:
+      213: -8114241507548819678
+    second: Giant Sword_13
+  - first:
+      213: 6466491015319318492
+    second: Giant Sword_14
+  - first:
+      213: -906881253698939782
+    second: Giant Sword_15
+  - first:
+      213: 2337693464026890533
+    second: Giant Sword_16
+  - first:
+      213: -7895014701735873003
+    second: Giant Sword_17
+  - first:
+      213: -2549689470318672347
+    second: Giant Sword_18
+  - first:
+      213: -8518990542716943954
+    second: Giant Sword_19
+  - first:
+      213: 4168144977363052906
+    second: Giant Sword_20
+  - first:
+      213: 5493969504617716286
+    second: Giant Sword_21
+  - first:
+      213: -3648788509501434168
+    second: Giant Sword_22
+  - first:
+      213: 6976470601825446436
+    second: Giant Sword_23
+  - first:
+      213: -5840268890337091190
+    second: Giant Sword_24
+  - first:
+      213: 78531629749048707
+    second: Giant Sword_25
+  - first:
+      213: -4464134893986937818
+    second: Giant Sword_26
+  - first:
+      213: -1232989851681269078
+    second: Giant Sword_27
+  - first:
+      213: -3316424113170278899
+    second: Giant Sword_28
+  - first:
+      213: -8939292433910806533
+    second: Giant Sword_29
+  - first:
+      213: -2815044082630123462
+    second: Giant Sword_30
+  - first:
+      213: -7078219307556435065
+    second: Giant Sword_31
+  - first:
+      213: -9127195427202951619
+    second: Giant Sword_32
+  - first:
+      213: -501225147269998577
+    second: Giant Sword_33
+  - first:
+      213: 4572589870327702257
+    second: Giant Sword_34
+  - first:
+      213: -7271782180819089944
+    second: Giant Sword_35
+  - first:
+      213: 1474861016497933551
+    second: Giant Sword_36
+  - first:
+      213: -1130372286538885462
+    second: Giant Sword_37
+  - first:
+      213: 97553151133107092
+    second: Giant Sword_38
+  - first:
+      213: 6467167299922864640
+    second: Giant Sword_39
+  - first:
+      213: 3618203063549591001
+    second: Giant Sword_40
+  - first:
+      213: -3181654590607668059
+    second: Giant Sword_41
+  - first:
+      213: -8210616355581041050
+    second: Giant Sword_42
+  - first:
+      213: 6364937064234101584
+    second: Giant Sword_43
+  - first:
+      213: 2597720990175882368
+    second: Giant Sword_44
+  - first:
+      213: 6388784522508038962
+    second: Giant Sword_45
+  - first:
+      213: 8297638561234546971
+    second: Giant Sword_46
+  - first:
+      213: 7989534612211306501
+    second: Giant Sword_47
+  - first:
+      213: 9187809348953416368
+    second: Giant Sword_48
+  - first:
+      213: 4640521580523963479
+    second: Giant Sword_49
+  - first:
+      213: 6729111425928126015
+    second: Giant Sword_50
+  - first:
+      213: -178856674038567796
+    second: Giant Sword_51
+  - first:
+      213: -7435232784258233643
+    second: Giant Sword_52
+  - first:
+      213: 388821929387451688
+    second: Giant Sword_53
+  - first:
+      213: -9219403837310795366
+    second: Giant Sword_54
+  - first:
+      213: -4946002252122446843
+    second: Giant Sword_55
+  - first:
+      213: -1342028103950247376
+    second: Giant Sword_56
+  - first:
+      213: 2106255069352202194
+    second: Giant Sword_57
+  - first:
+      213: 7488383617360717121
+    second: Giant Sword_58
+  - first:
+      213: 2235365550925410394
+    second: Giant Sword_59
+  - first:
+      213: 4134914613472119423
+    second: Giant Sword_60
+  - first:
+      213: 1728401624888364343
+    second: Giant Sword_61
+  - first:
+      213: -730190614944269874
+    second: Giant Sword_62
+  - first:
+      213: -1483630401301201817
+    second: Giant Sword_63
+  - first:
+      213: -8098621377599268045
+    second: Giant Sword_64
+  - first:
+      213: 1164919646485556093
+    second: Giant Sword_65
+  - first:
+      213: 8259162143210757701
+    second: Giant Sword_66
+  - first:
+      213: 8175554190980663812
+    second: Giant Sword_67
+  - first:
+      213: -1283645302745454262
+    second: Giant Sword_68
+  - first:
+      213: 1928923273769005488
+    second: Giant Sword_69
+  - first:
+      213: 2236220874731618669
+    second: Giant Sword_70
+  - first:
+      213: 799178225601452525
+    second: Giant Sword_71
+  - first:
+      213: -221026822103420939
+    second: Giant Sword_72
+  - first:
+      213: -5674533532346280841
+    second: Giant Sword_73
+  - first:
+      213: -134618882047088889
+    second: Giant Sword_74
+  - first:
+      213: 207495627813331660
+    second: Giant Sword_75
+  - first:
+      213: 7645728954102841408
+    second: Giant Sword_76
+  - first:
+      213: -6933686623178169296
+    second: Giant Sword_77
+  - first:
+      213: 3807800917935393448
+    second: Giant Sword_78
+  - first:
+      213: -733966399065948661
+    second: Giant Sword_79
+  - first:
+      213: -8962366664931006928
+    second: Giant Sword_80
+  - first:
+      213: 9156386371983882094
+    second: Giant Sword_81
+  - first:
+      213: -1291878765365924568
+    second: Giant Sword_82
+  - first:
+      213: 3693343632366544887
+    second: Giant Sword_83
+  - first:
+      213: -2116410619020591926
+    second: Giant Sword_84
+  - first:
+      213: 8189830192194799696
+    second: Giant Sword_85
+  - first:
+      213: 6390039752637333273
+    second: Giant Sword_86
+  - first:
+      213: -1587527651392452797
+    second: Giant Sword_87
+  - first:
+      213: -3957551255604854058
+    second: Giant Sword_88
+  - first:
+      213: 2967940751554492336
+    second: Giant Sword_89
+  - first:
+      213: -2341407037815587978
+    second: Giant Sword_90
+  - first:
+      213: -5568669841674412786
+    second: Giant Sword_91
+  - first:
+      213: 7471874690952770963
+    second: Giant Sword_92
+  - first:
+      213: -2700450893241907319
+    second: Giant Sword_93
+  - first:
+      213: 5720490288191504333
+    second: Giant Sword_94
+  - first:
+      213: 7706664523182026875
+    second: Giant Sword_95
+  - first:
+      213: 2862198927644528856
+    second: Giant Sword_96
+  - first:
+      213: 2884961830165687900
+    second: Giant Sword_97
+  - first:
+      213: -8266988504862709259
+    second: Giant Sword_98
+  - first:
+      213: -6784205757309296239
+    second: Giant Sword_99
+  - first:
+      213: 6772816005870185806
+    second: Giant Sword_100
+  - first:
+      213: 5680963427630229357
+    second: Giant Sword_101
+  - first:
+      213: -3396332444799759664
+    second: Giant Sword_102
+  - first:
+      213: 8464573150617462976
+    second: Giant Sword_103
+  - first:
+      213: 2811254145970472042
+    second: Giant Sword_104
+  - first:
+      213: 4825281173634537896
+    second: Giant Sword_105
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Giant Sword_0
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 1345
+        width: 56
+        height: 2264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef4616b86a58ad60800000000000000
+      internalID: 7901664951999549412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_1
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 122
+        width: 1188
+        height: 4574
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0effff44b0250b3a0800000000000000
+      internalID: -6651726441270476832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_2
+      rect:
+        serializedVersion: 2
+        x: 2978
+        y: 3423
+        width: 11
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf18dbdc748b3f50800000000000000
+      internalID: 6862224129028267948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_3
+      rect:
+        serializedVersion: 2
+        x: 2979
+        y: 3561
+        width: 9
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c98cdb930281a7a0800000000000000
+      internalID: -6367665446113736253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_4
+      rect:
+        serializedVersion: 2
+        x: 2978
+        y: 3373
+        width: 11
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ce3808d37162560800000000000000
+      internalID: 7288538599862299753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_5
+      rect:
+        serializedVersion: 2
+        x: 2979
+        y: 3411
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9234120e7a18da7d0800000000000000
+      internalID: -2905523626564304087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_6
+      rect:
+        serializedVersion: 2
+        x: 2979
+        y: 3249
+        width: 10
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57bee0fb9e2a81640800000000000000
+      internalID: 5050966106912516981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_7
+      rect:
+        serializedVersion: 2
+        x: 2981
+        y: 3236
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22dfdada896c75a30800000000000000
+      internalID: 4204047136224836898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_8
+      rect:
+        serializedVersion: 2
+        x: 2981
+        y: 3224
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b9d6996ed9f7e80800000000000000
+      internalID: -8178644784539395264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_9
+      rect:
+        serializedVersion: 2
+        x: 2982
+        y: 3214
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6793a24cca68d1970800000000000000
+      internalID: 8727279729497487734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_10
+      rect:
+        serializedVersion: 2
+        x: 2978
+        y: 2933
+        width: 11
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50bf145dc7441770800000000000000
+      internalID: 8580562137252868190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_11
+      rect:
+        serializedVersion: 2
+        x: 2980
+        y: 3152
+        width: 9
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5ab9073b272ac40800000000000000
+      internalID: 5522102208123610573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_12
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 3010
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3578b6fa8401bad0800000000000000
+      internalID: -2688362507672193729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_13
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 3002
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f82d8075c646f80800000000000000
+      internalID: -8114241507548819678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_14
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 2982
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdfec5741579db950800000000000000
+      internalID: 6466491015319318492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_15
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 2920
+        width: 9
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7450dbfd4c1a63f0800000000000000
+      internalID: -906881253698939782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_16
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 2951
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5214315e1d7217020800000000000000
+      internalID: 2337693464026890533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_17
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 2899
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 516fb8655f54f6290800000000000000
+      internalID: -7895014701735873003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_18
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 2892
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5260a128feead9cd0800000000000000
+      internalID: -2549689470318672347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_19
+      rect:
+        serializedVersion: 2
+        x: 2978
+        y: 1468
+        width: 11
+        height: 1466
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1c178ac3776c980800000000000000
+      internalID: -8518990542716943954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_20
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2858
+        width: 10
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a69ad0ce5c938d930800000000000000
+      internalID: 4168144977363052906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_21
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 2837
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a5199f7208e3c40800000000000000
+      internalID: 5493969504617716286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_22
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 2778
+        width: 8
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c6d3a6ce26ec5dc0800000000000000
+      internalID: -3648788509501434168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_23
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 2809
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ae2c7ac0761d060800000000000000
+      internalID: 6976470601825446436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_24
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 2771
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8161b6236233fea0800000000000000
+      internalID: -5840268890337091190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_25
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 2756
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38513d6e910071100800000000000000
+      internalID: 78531629749048707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_26
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 2703
+        width: 9
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6248b7647f43c02c0800000000000000
+      internalID: -4464134893986937818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_27
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 2741
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa50e6334a83eee0800000000000000
+      internalID: -1232989851681269078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_28
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 2696
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0612f917d1b9f1d0800000000000000
+      internalID: -3316424113170278899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_29
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 2688
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7c86dc4e041f380800000000000000
+      internalID: -8939292433910806533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_30
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 2680
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3024c35254fee8d0800000000000000
+      internalID: -2815044082630123462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_31
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 2674
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78b89c2ba0d15cd90800000000000000
+      internalID: -7078219307556435065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_32
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 2627
+        width: 8
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d369ffded10b55180800000000000000
+      internalID: -9127195427202951619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_33
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 2620
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f089a78526a4b09f0800000000000000
+      internalID: -501225147269998577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_34
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 2612
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2ae6ca24a157f30800000000000000
+      internalID: 4572589870327702257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_35
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2564
+        width: 10
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5434452a0751b90800000000000000
+      internalID: -7271782180819089944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_36
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2590
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec4e65c742c77410800000000000000
+      internalID: 1474861016497933551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_37
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2551
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa657e4f46c1050f0800000000000000
+      internalID: -1130372286538885462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_38
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2544
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4934208f2149a5100800000000000000
+      internalID: 97553151133107092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_39
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2536
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00aacee056effb950800000000000000
+      internalID: 6467167299922864640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_40
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2473
+        width: 9
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd7a182480763230800000000000000
+      internalID: 3618203063549591001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_41
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2514
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5acc6d8c10e78d3d0800000000000000
+      internalID: -3181654590607668059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_42
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2465
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66664922de70e0e80800000000000000
+      internalID: -8210616355581041050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_43
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2418
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b246b798cc45850800000000000000
+      internalID: 6364937064234101584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_44
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2394
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c620d2a75fc0420800000000000000
+      internalID: 2597720990175882368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_45
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2388
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233fa9a8ca589a850800000000000000
+      internalID: 6388784522508038962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_46
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2380
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11f7f40f42272370800000000000000
+      internalID: 8297638561234546971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_47
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2365
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5001b81466780ee60800000000000000
+      internalID: 7989534612211306501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_48
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2340
+        width: 8
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b2a16c7ce7a18f70800000000000000
+      internalID: 9187809348953416368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_49
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2316
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7544aab7ac1766040800000000000000
+      internalID: 4640521580523963479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_50
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2285
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ed774803b926d50800000000000000
+      internalID: 6729111425928126015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_51
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2292
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c29367dc2948df0800000000000000
+      internalID: -178856674038567796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_52
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 2235
+        width: 12
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da03ff1d2fb0d890800000000000000
+      internalID: -7435232784258233643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_53
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2229
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82565061c7f556500800000000000000
+      internalID: 388821929387451688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_54
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2196
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9187347e091e0080800000000000000
+      internalID: -9219403837310795366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_55
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2180
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 504a5ff18254c5bb0800000000000000
+      internalID: -4946002252122446843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_56
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2173
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a5471cc88206de0800000000000000
+      internalID: -1342028103950247376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_57
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2162
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df8a1f73dbea3d10800000000000000
+      internalID: 2106255069352202194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_58
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2156
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145e3ae89351ce760800000000000000
+      internalID: 7488383617360717121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_59
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2149
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a50fd06002d950f10800000000000000
+      internalID: 2235365550925410394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_60
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2141
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ac398eeea226930800000000000000
+      internalID: 4134914613472119423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_61
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2108
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73dcda0de148cf710800000000000000
+      internalID: 1728401624888364343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_62
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 2115
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec93ce12187ddd5f0800000000000000
+      internalID: -730190614944269874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_63
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2092
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76cb878b206196be0800000000000000
+      internalID: -1483630401301201817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_64
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 2085
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b9fc1f3caeb9f80800000000000000
+      internalID: -8098621377599268045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_65
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2067
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b25a81f30aa2010800000000000000
+      internalID: 1164919646485556093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_66
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2060
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e5e68d5307e9270800000000000000
+      internalID: 8259162143210757701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_67
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 2029
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40acb538837657170800000000000000
+      internalID: 8175554190980663812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_68
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 2005
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a492240f5639f2ee0800000000000000
+      internalID: -1283645302745454262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_69
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 1988
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b13cf36f79e4ca10800000000000000
+      internalID: 1928923273769005488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_70
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 1979
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6101bd9907a80f10800000000000000
+      internalID: 2236220874731618669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_71
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 1974
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de99339ac50471b00800000000000000
+      internalID: 799178225601452525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_72
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1948
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff21beb641ceecf0800000000000000
+      internalID: -221026822103420939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_73
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1934
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774157a31d10041b0800000000000000
+      internalID: -5674533532346280841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_74
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 1901
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707e58b07dcb12ef0800000000000000
+      internalID: -134618882047088889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_75
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1915
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc2a2449c2c21e200800000000000000
+      internalID: 207495627813331660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_76
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 1845
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040083699f51b1a60800000000000000
+      internalID: 7645728954102841408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_77
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 1830
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0346691a0c896cf90800000000000000
+      internalID: -6933686623178169296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_78
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1821
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa02f0a2c608d430800000000000000
+      internalID: 3807800917935393448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_79
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1813
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ef992e27d60d5f0800000000000000
+      internalID: -733966399065948661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_80
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1805
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0362cfdb0074f9380800000000000000
+      internalID: -8962366664931006928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_81
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1774
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67b35884e4021f70800000000000000
+      internalID: 9156386371983882094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_82
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1758
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d6e798b13521ee0800000000000000
+      internalID: -1291878765365924568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_83
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 1750
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f7a8a82774614330800000000000000
+      internalID: 3693343632366544887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_84
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 1740
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: accb96651cff0a2e0800000000000000
+      internalID: -2116410619020591926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_85
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1733
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0584a801b2f18a170800000000000000
+      internalID: 8189830192194799696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_86
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1725
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91fb2949c4bfda850800000000000000
+      internalID: 6390039752637333273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_87
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1669
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34784ab1308f7f9e0800000000000000
+      internalID: -1587527651392452797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_88
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 1685
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2854dd914f319c0800000000000000
+      internalID: -3957551255604854058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_89
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1655
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7bfc2836e303920800000000000000
+      internalID: 2967940751554492336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_90
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 1584
+        width: 9
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67bf66454b6a18fd0800000000000000
+      internalID: -2341407037815587978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_91
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 1616
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0dd097784c18b2b0800000000000000
+      internalID: -5568669841674412786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_92
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 1552
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395b878917e61b760800000000000000
+      internalID: 7471874690952770963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_93
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 1544
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9870eee5832168ad0800000000000000
+      internalID: -2700450893241907319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_94
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 1497
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcff9b0db93436f40800000000000000
+      internalID: 5720490288191504333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_95
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 1517
+        width: 8
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b70be5b5d8293fa60800000000000000
+      internalID: 7706664523182026875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_96
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 1489
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d091c692c298b720800000000000000
+      internalID: 2862198927644528856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_97
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 1471
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e2695df71790820800000000000000
+      internalID: 2884961830165687900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_98
+      rect:
+        serializedVersion: 2
+        x: 2978
+        y: 1417
+        width: 10
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9ab6551c1c54d80800000000000000
+      internalID: -8266988504862709259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_99
+      rect:
+        serializedVersion: 2
+        x: 2979
+        y: 1407
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1916b68dec8a9d1a0800000000000000
+      internalID: -6784205757309296239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_100
+      rect:
+        serializedVersion: 2
+        x: 2979
+        y: 1403
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4de8fef540edfd50800000000000000
+      internalID: 6772816005870185806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_101
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 1333
+        width: 6
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67a2ed6326d6de40800000000000000
+      internalID: 5680963427630229357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_102
+      rect:
+        serializedVersion: 2
+        x: 2978
+        y: 1355
+        width: 9
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0da8390d2adcdd0d0800000000000000
+      internalID: -3396332444799759664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_103
+      rect:
+        serializedVersion: 2
+        x: 1773
+        y: 1308
+        width: 9
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8ecd9ee64387570800000000000000
+      internalID: 8464573150617462976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_104
+      rect:
+        serializedVersion: 2
+        x: 2978
+        y: 1323
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a640ae740c4930720800000000000000
+      internalID: 2811254145970472042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Giant Sword_105
+      rect:
+        serializedVersion: 2
+        x: 2386
+        y: 106
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9ddd779a7d6f240800000000000000
+      internalID: 4825281173634537896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Giant Sword_0: 7901664951999549412
+      Giant Sword_1: -6651726441270476832
+      Giant Sword_10: 8580562137252868190
+      Giant Sword_100: 6772816005870185806
+      Giant Sword_101: 5680963427630229357
+      Giant Sword_102: -3396332444799759664
+      Giant Sword_103: 8464573150617462976
+      Giant Sword_104: 2811254145970472042
+      Giant Sword_105: 4825281173634537896
+      Giant Sword_11: 5522102208123610573
+      Giant Sword_12: -2688362507672193729
+      Giant Sword_13: -8114241507548819678
+      Giant Sword_14: 6466491015319318492
+      Giant Sword_15: -906881253698939782
+      Giant Sword_16: 2337693464026890533
+      Giant Sword_17: -7895014701735873003
+      Giant Sword_18: -2549689470318672347
+      Giant Sword_19: -8518990542716943954
+      Giant Sword_2: 6862224129028267948
+      Giant Sword_20: 4168144977363052906
+      Giant Sword_21: 5493969504617716286
+      Giant Sword_22: -3648788509501434168
+      Giant Sword_23: 6976470601825446436
+      Giant Sword_24: -5840268890337091190
+      Giant Sword_25: 78531629749048707
+      Giant Sword_26: -4464134893986937818
+      Giant Sword_27: -1232989851681269078
+      Giant Sword_28: -3316424113170278899
+      Giant Sword_29: -8939292433910806533
+      Giant Sword_3: -6367665446113736253
+      Giant Sword_30: -2815044082630123462
+      Giant Sword_31: -7078219307556435065
+      Giant Sword_32: -9127195427202951619
+      Giant Sword_33: -501225147269998577
+      Giant Sword_34: 4572589870327702257
+      Giant Sword_35: -7271782180819089944
+      Giant Sword_36: 1474861016497933551
+      Giant Sword_37: -1130372286538885462
+      Giant Sword_38: 97553151133107092
+      Giant Sword_39: 6467167299922864640
+      Giant Sword_4: 7288538599862299753
+      Giant Sword_40: 3618203063549591001
+      Giant Sword_41: -3181654590607668059
+      Giant Sword_42: -8210616355581041050
+      Giant Sword_43: 6364937064234101584
+      Giant Sword_44: 2597720990175882368
+      Giant Sword_45: 6388784522508038962
+      Giant Sword_46: 8297638561234546971
+      Giant Sword_47: 7989534612211306501
+      Giant Sword_48: 9187809348953416368
+      Giant Sword_49: 4640521580523963479
+      Giant Sword_5: -2905523626564304087
+      Giant Sword_50: 6729111425928126015
+      Giant Sword_51: -178856674038567796
+      Giant Sword_52: -7435232784258233643
+      Giant Sword_53: 388821929387451688
+      Giant Sword_54: -9219403837310795366
+      Giant Sword_55: -4946002252122446843
+      Giant Sword_56: -1342028103950247376
+      Giant Sword_57: 2106255069352202194
+      Giant Sword_58: 7488383617360717121
+      Giant Sword_59: 2235365550925410394
+      Giant Sword_6: 5050966106912516981
+      Giant Sword_60: 4134914613472119423
+      Giant Sword_61: 1728401624888364343
+      Giant Sword_62: -730190614944269874
+      Giant Sword_63: -1483630401301201817
+      Giant Sword_64: -8098621377599268045
+      Giant Sword_65: 1164919646485556093
+      Giant Sword_66: 8259162143210757701
+      Giant Sword_67: 8175554190980663812
+      Giant Sword_68: -1283645302745454262
+      Giant Sword_69: 1928923273769005488
+      Giant Sword_7: 4204047136224836898
+      Giant Sword_70: 2236220874731618669
+      Giant Sword_71: 799178225601452525
+      Giant Sword_72: -221026822103420939
+      Giant Sword_73: -5674533532346280841
+      Giant Sword_74: -134618882047088889
+      Giant Sword_75: 207495627813331660
+      Giant Sword_76: 7645728954102841408
+      Giant Sword_77: -6933686623178169296
+      Giant Sword_78: 3807800917935393448
+      Giant Sword_79: -733966399065948661
+      Giant Sword_8: -8178644784539395264
+      Giant Sword_80: -8962366664931006928
+      Giant Sword_81: 9156386371983882094
+      Giant Sword_82: -1291878765365924568
+      Giant Sword_83: 3693343632366544887
+      Giant Sword_84: -2116410619020591926
+      Giant Sword_85: 8189830192194799696
+      Giant Sword_86: 6390039752637333273
+      Giant Sword_87: -1587527651392452797
+      Giant Sword_88: -3957551255604854058
+      Giant Sword_89: 2967940751554492336
+      Giant Sword_9: 8727279729497487734
+      Giant Sword_90: -2341407037815587978
+      Giant Sword_91: -5568669841674412786
+      Giant Sword_92: 7471874690952770963
+      Giant Sword_93: -2700450893241907319
+      Giant Sword_94: 5720490288191504333
+      Giant Sword_95: 7706664523182026875
+      Giant Sword_96: 2862198927644528856
+      Giant Sword_97: 2884961830165687900
+      Giant Sword_98: -8266988504862709259
+      Giant Sword_99: -6784205757309296239
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

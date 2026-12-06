@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class EnemyController : MonoBehaviour
 {
@@ -10,6 +11,31 @@ public class EnemyController : MonoBehaviour
     public BattleMobData currentMobData;
     public GameObject bulletPrefab;
     public Transform defaultAnchor;
+    public AccessoryAbilityController accessoryController;
+
+    [Header("Custom Bullet & Hazard Sprites")]
+    public Sprite darkEnergySprite;
+    public Sprite darkEnergyTrailSprite;
+    public Sprite stingerSprite;
+    public Sprite spiderWebPuddleSprite;
+    public Sprite darkSlashSprite;
+    public Sprite giantSwordSprite;
+
+    [Header("Custom Sprite Scale & Orientation")]
+    public float darkEnergySize = 0.42f;
+    public float darkEnergyTrailSize = 0.55f;
+    public float trailBackOffset = 0.24f;
+    public float trailAngleOffset = -90f;
+    public float stingerSize = 0.45f;
+    public float stingerAngleOffset = -90f;
+    public float slashAngleOffset = -90f;
+
+    [Header("Giant Sword Settings (Lebar & Panjang Terpisah)")]
+    public float giantSwordWidth = 1.85f;
+    public float giantSwordHeight = 5.6f;
+    [Range(0.15f, 1.0f)] public float giantSwordBladeWidthRatio = 0.27f;
+    public int normalSwordColumns = 4;
+    public int bossSwordColumns = 5;
 
     [Header("Arena Bounds (Sesuai BattleBoxGroup)")]
     public float arenaMinX = -7.8f;
@@ -27,7 +53,7 @@ public class EnemyController : MonoBehaviour
     private readonly List<GameObject> activeHazardObjects = new List<GameObject>();
     private GameObject activeBlackoutOverlay;
 
-    // Object Pool & Centralized Batch Updater (Mencegah lag saat bullet sangat banyak)
+    // Object Pool & Centralized Batch Updater
     private readonly List<PooledBullet> activeBullets = new List<PooledBullet>(256);
     private readonly Queue<PooledBullet> bulletPool = new Queue<PooledBullet>(256);
     private Transform poolContainer;
@@ -42,20 +68,49 @@ public class EnemyController : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
 
+        if (accessoryController == null)
+            accessoryController = FindFirstObjectByType<AccessoryAbilityController>();
+
         GameObject poolObj = new GameObject("PooledBulletsContainer");
         poolObj.transform.SetParent(transform.parent, false);
         poolContainer = poolObj.transform;
+
+        // Alokasikan 90 peluru di awal agar tidak memakan memori/GC saat bullet hell
+        PrewarmBulletPool(90);
+    }
+
+    private Vector3 GetAnchorPosition()
+    {
+        if (defaultAnchor == null) return transform.position;
+        float offsetY = currentMobData != null ? currentMobData.spawnOffsetY : 0f;
+        return defaultAnchor.position + new Vector3(0f, offsetY, 0f);
+    }
+
+    private bool IsBeeMob()
+    {
+        if (currentMobData == null) return false;
+        return !string.IsNullOrEmpty(currentMobData.mobName) &&
+               currentMobData.mobName.IndexOf("bee", System.StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
     private void Update()
     {
         if (activeBullets.Count == 0) return;
 
+        // Watch-amacallit Active Ability: Bekukan seluruh peluru selama Time Stop
+        if (accessoryController != null && accessoryController.isTimeStopped) return;
+
         float dt = Time.deltaTime;
         float cullMinX = arenaMinX - 0.8f;
         float cullMaxX = arenaMaxX + 0.8f;
         float cullMinY = arenaMinY - 0.8f;
         float cullMaxY = arenaMaxY + 0.8f;
+
+        bool hasNearBulletSlow = accessoryController != null &&
+                                 accessoryController.HasNearBulletSlow();
+        Transform heartTf = (hasNearBulletSlow && BattleManager.Instance != null && BattleManager.Instance.playerHeart != null)
+            ? BattleManager.Instance.playerHeart.transform
+            : null;
 
         for (int i = activeBullets.Count - 1; i >= 0; i--)
         {
@@ -66,33 +121,54 @@ public class EnemyController : MonoBehaviour
                 continue;
             }
 
-            b.lifeTimer += dt;
+            // Watch-amacallit Passive: Perlambat peluru di dekat PlayerHeart tanpa query Physics2D
+            float effectiveDt = dt;
+            if (heartTf != null && ((Vector2)b.transform.position - (Vector2)heartTf.position).sqrMagnitude <= 4.5f)
+            {
+                effectiveDt *= 0.45f;
+            }
+
+            b.lifeTimer += effectiveDt;
             if (b.lifeTimer >= b.maxLife)
             {
                 ReturnBulletToPool(b, i);
                 continue;
             }
 
-            // Logika Homing jika bertipe Homing
             if (b.isHoming && b.homingRemaining > 0f && b.homingTarget != null)
             {
-                b.homingRemaining -= dt;
+                b.homingRemaining -= effectiveDt;
                 Vector2 desiredDir = ((Vector2)b.homingTarget.position - (Vector2)b.transform.position).normalized;
-                float maxRadians = b.turnRateDegPerSec * Mathf.Deg2Rad * dt;
+                float maxRadians = b.turnRateDegPerSec * Mathf.Deg2Rad * effectiveDt;
                 b.direction = Vector3.RotateTowards(b.direction, desiredDir, maxRadians, 0f).normalized;
             }
 
-            Vector3 nextPos = b.transform.position + (Vector3)(b.direction * (b.speed * dt));
+            Vector3 nextPos = b.transform.position + (Vector3)(b.direction * (b.speed * effectiveDt));
             b.transform.position = nextPos;
 
-            // Cek batas lingkaran untuk Blackout Circle
+            if (b.spinSprite)
+            {
+                b.transform.Rotate(0f, 0f, b.spinSpeed * effectiveDt);
+            }
+            else if (b.rotateToDirection)
+            {
+                float angle = Mathf.Atan2(b.direction.y, b.direction.x) * Mathf.Rad2Deg;
+                b.transform.rotation = Quaternion.Euler(0f, 0f, angle + b.directionAngleOffset);
+            }
+
+            if (b.trailObj != null && b.trailObj.activeSelf)
+            {
+                b.trailObj.transform.position = nextPos - (Vector3)(b.direction * b.trailBackOffset);
+                float dirAngle = Mathf.Atan2(b.direction.y, b.direction.x) * Mathf.Rad2Deg;
+                b.trailObj.transform.rotation = Quaternion.Euler(0f, 0f, dirAngle + b.trailAngleOffset);
+            }
+
             if (b.hasCircleBound && Vector2.Distance(nextPos, b.circleCenter) > b.circleMaxRadius)
             {
                 ReturnBulletToPool(b, i);
                 continue;
             }
 
-            // Culling otomatis begitu peluru keluar dari kotak arena
             if (nextPos.x < cullMinX || nextPos.x > cullMaxX || nextPos.y < cullMinY || nextPos.y > cullMaxY)
             {
                 ReturnBulletToPool(b, i);
@@ -133,7 +209,7 @@ public class EnemyController : MonoBehaviour
         }
 
         transform.localScale = new Vector3(data.enemyScale.x, data.enemyScale.y, 1f);
-        if (defaultAnchor != null) transform.position = defaultAnchor.position;
+        if (defaultAnchor != null) transform.position = GetAnchorPosition();
         gameObject.SetActive(true);
     }
 
@@ -265,7 +341,7 @@ public class EnemyController : MonoBehaviour
     }
 
     // =========================================================================
-    // BOSS PHASE 2: UMBRAL ABOMINATION (6 Pola Serangan Intensitas Boss)
+    // BOSS PHASE 2: UMBRAL ABOMINATION
     // =========================================================================
     private void RunUmbralAbominationPhase2Pattern(Transform playerTarget)
     {
@@ -306,12 +382,14 @@ public class EnemyController : MonoBehaviour
         ClearAllHazards();
         ReturnAllBulletsToPool();
 
+        if (spriteRenderer != null) spriteRenderer.color = Color.white;
+
         if (BattleManager.Instance != null && BattleManager.Instance.playerHeart != null)
         {
             BattleManager.Instance.playerHeart.SetCircleConstraint(false, Vector2.zero, 0f);
         }
 
-        if (defaultAnchor != null) transform.position = defaultAnchor.position;
+        if (defaultAnchor != null) transform.position = GetAnchorPosition();
     }
 
     private void ClearAllHazards()
@@ -330,58 +408,52 @@ public class EnemyController : MonoBehaviour
     }
 
     // =========================================================================
-    // PHASE 2 - PATTERN 5: Fast Double-Combo Ramming
+    // HELPER GERAKAN HALUS & TELEGRAPH GARIS BIDIK RAMMING
     // =========================================================================
-    private IEnumerator FastDoubleRammingRoutine(Transform playerTarget)
+    private IEnumerator SmoothMoveTo(Vector3 targetPos, float duration)
     {
-        for (int combo = 0; combo < 4; combo++)
+        Vector3 startPos = transform.position;
+        if (duration <= 0.01f)
         {
-            if (playerTarget == null) yield break;
-
-            // Serbuan 1: Vertikal dari atas
-            float topStartX = Mathf.Clamp(playerTarget.position.x, arenaMinX + 1.0f, arenaMaxX - 1.0f);
-            Vector3 startPos1 = new Vector3(topStartX, arenaMaxY - 0.75f, 0f);
-            transform.position = startPos1;
-
-            spriteRenderer.color = new Color(1f, 0.35f, 0.35f, 1f);
-            yield return new WaitForSeconds(0.28f);
-            spriteRenderer.color = Color.white;
-
-            Vector2 dir1 = (playerTarget.position - startPos1).normalized;
-            float t1 = 0f;
-            while (t1 < 0.42f)
-            {
-                t1 += Time.deltaTime;
-                transform.position = ClampInsideArena(transform.position + (Vector3)(dir1 * (18.5f * Time.deltaTime)));
-                yield return null;
-            }
-
-            // Serbuan 2: Horizontal menyambar player
-            yield return new WaitForSeconds(0.1f);
-            if (playerTarget == null) yield break;
-
-            bool spawnOnLeft = playerTarget.position.x > (arenaMinX + arenaMaxX) * 0.5f;
-            float sideX = spawnOnLeft ? arenaMinX + 0.75f : arenaMaxX - 0.75f;
-            float sideY = Mathf.Clamp(playerTarget.position.y, arenaMinY + 0.75f, arenaMaxY - 0.75f);
-            Vector3 startPos2 = new Vector3(sideX, sideY, 0f);
-            transform.position = startPos2;
-
-            spriteRenderer.color = new Color(1f, 0.35f, 0.35f, 1f);
-            yield return new WaitForSeconds(0.25f);
-            spriteRenderer.color = Color.white;
-
-            Vector2 dir2 = (playerTarget.position - startPos2).normalized;
-            float t2 = 0f;
-            while (t2 < 0.45f)
-            {
-                t2 += Time.deltaTime;
-                transform.position = ClampInsideArena(transform.position + (Vector3)(dir2 * (19.5f * Time.deltaTime)));
-                yield return null;
-            }
-
-            if (defaultAnchor != null) transform.position = defaultAnchor.position;
-            yield return new WaitForSeconds(0.35f);
+            transform.position = targetPos;
+            yield break;
         }
+
+        float t = 0f;
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float smooth = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / duration));
+            transform.position = Vector3.Lerp(startPos, targetPos, smooth);
+            yield return null;
+        }
+        transform.position = targetPos;
+    }
+
+    private GameObject CreateRamTelegraphLine(Vector3 startPos, Vector3 endPos, float width = 0.09f)
+    {
+        GameObject lineObj = new GameObject("RamTelegraphLine");
+        LineRenderer lr = lineObj.AddComponent<LineRenderer>();
+        lr.sharedMaterial = GetLaserMaterial();
+        lr.useWorldSpace = true;
+        lr.sortingOrder = 5;
+        lr.positionCount = 2;
+        lr.SetPosition(0, startPos);
+        lr.SetPosition(1, endPos);
+        lr.startWidth = width;
+        lr.endWidth = width * 0.5f;
+        lr.startColor = new Color(1f, 0.22f, 0.22f, 0.72f);
+        lr.endColor = new Color(1f, 0.22f, 0.22f, 0.12f);
+
+        activeHazardObjects.Add(lineObj);
+        return lineObj;
+    }
+
+    private void DestroyHazardObject(GameObject obj)
+    {
+        if (obj == null) return;
+        activeHazardObjects.Remove(obj);
+        Destroy(obj);
     }
 
     private Vector3 ClampInsideArena(Vector3 pos)
@@ -393,28 +465,284 @@ public class EnemyController : MonoBehaviour
         );
     }
 
+    private Vector3 GetNormalizedScale(Sprite sprite, float targetWidth, float targetHeight)
+    {
+        if (sprite == null) return new Vector3(targetWidth, targetHeight, 1f);
+        Vector2 size = sprite.bounds.size;
+        float sx = size.x > 0.0001f ? targetWidth / size.x : targetWidth;
+        float sy = size.y > 0.0001f ? targetHeight / size.y : targetHeight;
+        return new Vector3(sx, sy, 1f);
+    }
+
+    private Vector3 GetUniformNormalizedScale(Sprite sprite, float targetMaxDimension)
+    {
+        if (sprite == null) return Vector3.one * targetMaxDimension;
+        Vector2 size = sprite.bounds.size;
+        float maxSide = Mathf.Max(size.x, size.y);
+        float s = maxSide > 0.0001f ? targetMaxDimension / maxSide : targetMaxDimension;
+        return new Vector3(s, s, 1f);
+    }
+
     // =========================================================================
-    // PHASE 2 - PATTERN 6: Free-Moving Boss + 2 Lasers (Dengan Jeda 2 Detik)
+    // POLISHED BOSS-STYLE RAMMING PATTERNS (FULL 10 DETIK)
+    // =========================================================================
+    private IEnumerator FastDoubleRammingRoutine(Transform playerTarget)
+    {
+        float elapsed = 0f;
+        float attackDuration = 9.4f;
+
+        while (elapsed < attackDuration)
+        {
+            if (playerTarget == null) yield break;
+            float comboStart = Time.time;
+
+            float topStartX = Mathf.Clamp(playerTarget.position.x, arenaMinX + 1.0f, arenaMaxX - 1.0f);
+            Vector3 stagePos1 = new Vector3(topStartX, arenaMaxY - 0.75f, 0f);
+            yield return StartCoroutine(SmoothMoveTo(stagePos1, 0.16f));
+            if (playerTarget == null) yield break;
+
+            Vector2 dir1 = ((Vector2)playerTarget.position - (Vector2)stagePos1).normalized;
+            Vector3 recoilPos1 = ClampInsideArena(stagePos1 - (Vector3)(dir1 * 0.45f));
+            GameObject line1 = CreateRamTelegraphLine(stagePos1, ClampInsideArena(stagePos1 + (Vector3)(dir1 * 6.5f)), 0.11f);
+
+            if (spriteRenderer != null) spriteRenderer.color = new Color(1f, 0.32f, 0.32f, 1f);
+            yield return StartCoroutine(SmoothMoveTo(recoilPos1, 0.22f));
+            DestroyHazardObject(line1);
+            if (spriteRenderer != null) spriteRenderer.color = Color.white;
+
+            float t1 = 0f;
+            while (t1 < 0.38f)
+            {
+                t1 += Time.deltaTime;
+                float spd = Mathf.Lerp(21f, 11.5f, t1 / 0.38f);
+                transform.position = ClampInsideArena(transform.position + (Vector3)(dir1 * (spd * Time.deltaTime)));
+                yield return null;
+            }
+
+            elapsed += Time.time - comboStart;
+            if (elapsed >= attackDuration || playerTarget == null) break;
+            float secondStart = Time.time;
+
+            bool spawnOnLeft = playerTarget.position.x > (arenaMinX + arenaMaxX) * 0.5f;
+            float sideX = spawnOnLeft ? arenaMinX + 0.75f : arenaMaxX - 0.75f;
+            float sideY = Mathf.Clamp(playerTarget.position.y, arenaMinY + 0.75f, arenaMaxY - 0.75f);
+            Vector3 stagePos2 = new Vector3(sideX, sideY, 0f);
+
+            yield return StartCoroutine(SmoothMoveTo(stagePos2, 0.16f));
+            if (playerTarget == null) yield break;
+
+            Vector2 dir2 = ((Vector2)playerTarget.position - (Vector2)stagePos2).normalized;
+            Vector3 recoilPos2 = ClampInsideArena(stagePos2 - (Vector3)(dir2 * 0.45f));
+            GameObject line2 = CreateRamTelegraphLine(stagePos2, ClampInsideArena(stagePos2 + (Vector3)(dir2 * 7.5f)), 0.11f);
+
+            if (spriteRenderer != null) spriteRenderer.color = new Color(1f, 0.32f, 0.32f, 1f);
+            yield return StartCoroutine(SmoothMoveTo(recoilPos2, 0.20f));
+            DestroyHazardObject(line2);
+            if (spriteRenderer != null) spriteRenderer.color = Color.white;
+
+            float t2 = 0f;
+            while (t2 < 0.40f)
+            {
+                t2 += Time.deltaTime;
+                float spd = Mathf.Lerp(22f, 12f, t2 / 0.40f);
+                transform.position = ClampInsideArena(transform.position + (Vector3)(dir2 * (spd * Time.deltaTime)));
+                yield return null;
+            }
+
+            yield return new WaitForSeconds(0.12f);
+            elapsed += Time.time - secondStart;
+        }
+
+        if (defaultAnchor != null)
+            yield return StartCoroutine(SmoothMoveTo(GetAnchorPosition(), 0.28f));
+    }
+
+    private IEnumerator SingleRammingRoutine(Transform playerTarget)
+    {
+        float arenaCenterX = (arenaMinX + arenaMaxX) * 0.5f;
+        float elapsed = 0f;
+        float attackDuration = 9.4f;
+        int strikeIndex = 0;
+
+        while (elapsed < attackDuration)
+        {
+            if (playerTarget == null) yield break;
+            float cycleStart = Time.time;
+
+            float flankX = strikeIndex % 3 == 0 ? arenaCenterX
+                         : (strikeIndex % 3 == 1 ? arenaMinX + 1.3f : arenaMaxX - 1.3f);
+            float flankY = Mathf.Clamp(GetAnchorPosition().y, 0.8f, arenaMaxY - 0.8f);
+            Vector3 stagePos = new Vector3(flankX, flankY, 0f);
+            strikeIndex++;
+
+            yield return StartCoroutine(SmoothMoveTo(stagePos, 0.26f));
+            if (playerTarget == null) yield break;
+
+            Vector2 dashDir = ((Vector2)playerTarget.position - (Vector2)stagePos).normalized;
+            Vector3 recoilPos = ClampInsideArena(stagePos - (Vector3)(dashDir * 0.55f));
+            Vector3 aimEndPos = ClampInsideArena(stagePos + (Vector3)(dashDir * 5.8f));
+
+            GameObject telegraph = CreateRamTelegraphLine(stagePos, aimEndPos, 0.085f);
+            if (spriteRenderer != null) spriteRenderer.color = new Color(1f, 0.45f, 0.45f, 1f);
+
+            yield return StartCoroutine(SmoothMoveTo(recoilPos, 0.36f));
+
+            DestroyHazardObject(telegraph);
+            if (spriteRenderer != null) spriteRenderer.color = Color.white;
+
+            float dashDuration = 0.48f;
+            float t = 0f;
+            while (t < dashDuration)
+            {
+                t += Time.deltaTime;
+                float speed = Mathf.Lerp(14.5f, 6.8f, t / dashDuration);
+                transform.position = ClampInsideArena(transform.position + (Vector3)(dashDir * (speed * Time.deltaTime)));
+                yield return null;
+            }
+
+            yield return new WaitForSeconds(0.18f);
+            elapsed += Time.time - cycleStart;
+        }
+
+        if (defaultAnchor != null)
+            yield return StartCoroutine(SmoothMoveTo(GetAnchorPosition(), 0.30f));
+    }
+
+    private IEnumerator PackRammingRoutine(Transform playerTarget)
+    {
+        Vector2[] waveStartOffsets = new Vector2[]
+        {
+            new Vector2(-3f, 2.6f),
+            new Vector2(-6.8f, -1.0f),
+            new Vector2(0.8f, 1.3f),
+            new Vector2(-3f, -2.4f)
+        };
+
+        float elapsed = 0f;
+        float attackDuration = 9.4f;
+        int wave = 0;
+
+        while (elapsed < attackDuration)
+        {
+            if (playerTarget == null) yield break;
+            float waveStart = Time.time;
+
+            Vector2 offset = waveStartOffsets[wave % waveStartOffsets.Length];
+            wave++;
+
+            Vector3 stagePos = ClampInsideArena(new Vector3(offset.x, offset.y, 0f));
+            yield return StartCoroutine(SmoothMoveTo(stagePos, 0.25f));
+            if (playerTarget == null) yield break;
+
+            Vector2 dashDir = ((Vector2)playerTarget.position - (Vector2)stagePos).normalized;
+            Vector2 perpendicular = new Vector2(-dashDir.y, dashDir.x);
+
+            ClearAllHazards();
+            float targetSpacing = 1.65f;
+            GameObject leftMember = CreatePackMember(stagePos);
+            GameObject rightMember = CreatePackMember(stagePos);
+
+            Vector3 leftOffset = (Vector3)(perpendicular * targetSpacing);
+            Vector3 rightOffset = -(Vector3)(perpendicular * targetSpacing);
+
+            GameObject lineCenter = CreateRamTelegraphLine(stagePos, ClampInsideArena(stagePos + (Vector3)(dashDir * 6.2f)), 0.075f);
+            GameObject lineLeft = CreateRamTelegraphLine(stagePos + leftOffset, ClampInsideArena(stagePos + leftOffset + (Vector3)(dashDir * 6.2f)), 0.075f);
+            GameObject lineRight = CreateRamTelegraphLine(stagePos + rightOffset, ClampInsideArena(stagePos + rightOffset + (Vector3)(dashDir * 6.2f)), 0.075f);
+
+            SetPackTint(new Color(1f, 0.42f, 0.42f, 1f));
+
+            float windupDuration = 0.45f;
+            float w = 0f;
+            Vector3 recoilPos = ClampInsideArena(stagePos - (Vector3)(dashDir * 0.5f));
+            while (w < windupDuration)
+            {
+                w += Time.deltaTime;
+                float smooth = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(w / windupDuration));
+                Vector3 currentLeader = Vector3.Lerp(stagePos, recoilPos, smooth);
+                transform.position = currentLeader;
+                if (leftMember != null) leftMember.transform.position = currentLeader + leftOffset * smooth;
+                if (rightMember != null) rightMember.transform.position = currentLeader + rightOffset * smooth;
+                yield return null;
+            }
+
+            DestroyHazardObject(lineCenter);
+            DestroyHazardObject(lineLeft);
+            DestroyHazardObject(lineRight);
+            SetPackTint(Color.white);
+
+            float dashTime = 0.62f;
+            float t = 0f;
+            while (t < dashTime)
+            {
+                t += Time.deltaTime;
+                float speed = Mathf.Lerp(13.8f, 7.2f, t / dashTime);
+                Vector3 step = (Vector3)(dashDir * (speed * Time.deltaTime));
+                transform.position = ClampInsideArena(transform.position + step);
+                if (leftMember != null) leftMember.transform.position += step;
+                if (rightMember != null) rightMember.transform.position += step;
+                yield return null;
+            }
+
+            ClearAllHazards();
+            yield return new WaitForSeconds(0.20f);
+            elapsed += Time.time - waveStart;
+        }
+
+        if (defaultAnchor != null)
+            yield return StartCoroutine(SmoothMoveTo(GetAnchorPosition(), 0.30f));
+    }
+
+    private GameObject CreatePackMember(Vector3 pos)
+    {
+        GameObject member = new GameObject("HoundPackMember");
+        member.transform.position = pos;
+        member.transform.localScale = transform.localScale * 0.85f;
+        member.tag = "Bullet";
+
+        SpriteRenderer sr = member.AddComponent<SpriteRenderer>();
+        if (spriteRenderer != null)
+        {
+            sr.sprite = spriteRenderer.sprite;
+            sr.sortingLayerID = spriteRenderer.sortingLayerID;
+            sr.sortingOrder = spriteRenderer.sortingOrder;
+        }
+        sr.color = new Color(0.9f, 0.9f, 0.95f, 0.92f);
+
+        CircleCollider2D col = member.AddComponent<CircleCollider2D>();
+        col.isTrigger = true;
+        col.radius = 0.45f;
+
+        activeHazardObjects.Add(member);
+        return member;
+    }
+
+    private void SetPackTint(Color tint)
+    {
+        if (spriteRenderer != null) spriteRenderer.color = tint;
+        foreach (GameObject member in activeHazardObjects)
+        {
+            if (member != null && member.TryGetComponent(out SpriteRenderer sr)) sr.color = tint;
+        }
+    }
+
+    // =========================================================================
+    // PHASE 2 - PATTERN 6: Free-Moving Boss + 2 Lasers + Dark Energy Bullets
     // =========================================================================
     private IEnumerator DualLaserAndRandomBulletsRoutine(Transform playerTarget)
     {
-        // Laser 1: Statis menembak lurus ke bawah dari posisi boss
         CreateLaserBeamObject("StaticDownLaser", out LineRenderer staticOuter, out LineRenderer staticCore, out EdgeCollider2D staticCol);
-
-        // Laser 2: Melengkung mengejar arah player dari titik keluar yang sama pada boss
         CreateLaserBeamObject("CurvingAimLaser", out LineRenderer curveOuter, out LineRenderer curveCore, out EdgeCollider2D curveCol);
 
         float aimAngle = -90f;
         float elapsed = 0f;
         float bulletSpawnTimer = 0f;
 
-        // Durasi siklus laser: 0.65s peringatan -> 1.8s tembak -> 2.0s jeda mati
         float telegraphDuration = 0.65f;
         float fireDuration = 1.8f;
         float cooldownDuration = 2.0f;
         float cyclePeriod = telegraphDuration + fireDuration + cooldownDuration;
 
-        int lastState = -1; // 0 = Telegraph, 1 = Firing, 2 = Cooldown (Off)
+        int lastState = -1;
         int segmentCount = 22;
         float laserLength = 9.5f;
 
@@ -431,25 +759,21 @@ public class EnemyController : MonoBehaviour
             elapsed += Time.deltaTime;
             bulletSpawnTimer += Time.deltaTime;
 
-            // Boss tetap bergerak bebas di area atas-tengah stage
             float moveX = arenaCenterX + Mathf.Sin(elapsed * 1.45f) * 3.1f;
             float moveY = 1.55f + Mathf.Cos(elapsed * 2.1f) * 1.15f;
             Vector3 emitterOrigin = new Vector3(moveX, moveY, 0f);
             transform.position = emitterOrigin;
 
-            // Tentukan fase siklus saat ini
             float cycleTime = elapsed % cyclePeriod;
             int currentState = cycleTime < telegraphDuration ? 0
                              : cycleTime < (telegraphDuration + fireDuration) ? 1
                              : 2;
 
-            // Terapkan perubahan visual & collider hanya saat fase berganti
             if (currentState != lastState)
             {
                 lastState = currentState;
                 if (currentState == 0)
                 {
-                    // Mulai bidik awal ke arah posisi player saat ini
                     if (playerTarget != null)
                     {
                         Vector2 toP = (playerTarget.position - emitterOrigin).normalized;
@@ -460,22 +784,18 @@ public class EnemyController : MonoBehaviour
                 }
                 else if (currentState == 1)
                 {
-                    // Laser menyala penuh dan melukai player
                     SetLaserState(staticOuter, staticCore, staticCol, true, true);
                     SetLaserState(curveOuter, curveCore, curveCol, true, true);
                 }
                 else
                 {
-                    // Jeda 2 detik: laser mati total agar player aman berpindah posisi
                     SetLaserState(staticOuter, staticCore, staticCol, false, false);
                     SetLaserState(curveOuter, curveCore, curveCol, false, false);
                 }
             }
 
-            // Perbarui posisi garis laser hanya saat sedang Telegraph (0) atau Firing (1)
             if (currentState != 2)
             {
-                // --- LASER 1: Lurus ke bawah ---
                 Vector3 downEnd = emitterOrigin + Vector3.down * laserLength;
                 staticWorldPts[0] = emitterOrigin;
                 staticWorldPts[1] = downEnd;
@@ -492,7 +812,6 @@ public class EnemyController : MonoBehaviour
                     staticCol.SetPoints(staticLocalPts);
                 }
 
-                // --- LASER 2: Melengkung mengejar player ---
                 float bendAngleOffset = 0f;
                 if (playerTarget != null)
                 {
@@ -530,18 +849,18 @@ public class EnemyController : MonoBehaviour
                 if (currentState == 1) curveCol.SetPoints(curveLocalPts);
             }
 
-            // Peluru merah acak tetap muncul sepanjang fase untuk merecoki player
             if (bulletSpawnTimer >= 0.36f)
             {
                 bulletSpawnTimer = 0f;
-                SpawnHarassingRedBullets(3);
+                SpawnHarassingEnergyBullets(3);
             }
 
             yield return null;
         }
 
         ClearAllHazards();
-        if (defaultAnchor != null) transform.position = defaultAnchor.position;
+        if (defaultAnchor != null)
+            yield return StartCoroutine(SmoothMoveTo(GetAnchorPosition(), 0.28f));
     }
 
     private void CreateLaserBeamObject(string objName, out LineRenderer outerBeam, out LineRenderer coreBeam, out EdgeCollider2D edgeCol)
@@ -586,7 +905,6 @@ public class EnemyController : MonoBehaviour
 
         if (damaging)
         {
-            // Tampilan laser penuh saat menembak
             outerBeam.startWidth = 0.42f;
             outerBeam.endWidth = 0.36f;
             outerBeam.startColor = new Color(0.12f, 0.52f, 1f, 0.92f);
@@ -599,7 +917,6 @@ public class EnemyController : MonoBehaviour
         }
         else
         {
-            // Garis bidik tipis sebagai peringatan sebelum laser meledak
             outerBeam.startWidth = 0.07f;
             outerBeam.endWidth = 0.07f;
             outerBeam.startColor = new Color(0.2f, 0.65f, 1f, 0.45f);
@@ -612,21 +929,7 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    private void ActivateLaserVisuals(LineRenderer outerBeam, LineRenderer coreBeam, EdgeCollider2D edgeCol)
-    {
-        edgeCol.enabled = true;
-        outerBeam.startWidth = 0.42f;
-        outerBeam.endWidth = 0.36f;
-        outerBeam.startColor = new Color(0.12f, 0.52f, 1f, 0.92f);
-        outerBeam.endColor = new Color(0.25f, 0.78f, 1f, 0.92f);
-
-        coreBeam.startWidth = 0.15f;
-        coreBeam.endWidth = 0.12f;
-        coreBeam.startColor = Color.white;
-        coreBeam.endColor = new Color(0.75f, 0.95f, 1f, 1f);
-    }
-
-    private void SpawnHarassingRedBullets(int count)
+    private void SpawnHarassingEnergyBullets(int count)
     {
         Vector2 arenaCenter = new Vector2((arenaMinX + arenaMaxX) * 0.5f, (arenaMinY + arenaMaxY) * 0.5f);
 
@@ -646,12 +949,111 @@ public class EnemyController : MonoBehaviour
             float finalRad = (baseAngle + Random.Range(-38f, 38f)) * Mathf.Deg2Rad;
             Vector2 dir = new Vector2(Mathf.Cos(finalRad), Mathf.Sin(finalRad));
 
-            SpawnPooledBullet(spawnPos, dir, Random.Range(5.2f, 7.2f), new Color(1f, 0.22f, 0.25f, 1f));
+            SpawnDarkEnergyBullet(spawnPos, dir, Random.Range(5.2f, 7.2f), new Color(1f, 0.22f, 0.25f, 1f));
         }
     }
 
     // =========================================================================
-    // SHARED PATTERNS (Kecepatan & Jumlah Bullet Disesuaikan Sanity vs Boss)
+    // PATTERN 4: Spider Web Puddle + Dark Energy Homing Bullets
+    // =========================================================================
+    private IEnumerator WebPuddleAndHomingRoutine(Transform playerTarget)
+    {
+        bool isBoss = GetDifficultyTier() == MobDifficultyTier.Boss;
+        int puddleCount = isBoss ? 6 : 5;
+        int homingCount = isBoss ? 3 : 2;
+        float homingSpeed = isBoss ? 5.6f : 4.5f;
+        int sideBulletCount = isBoss ? 7 : 4;
+        float sideMinSpeed = isBoss ? 5.2f : 4.0f;
+        float sideMaxSpeed = isBoss ? 7.0f : 5.4f;
+        float waveInterval = isBoss ? 0.95f : 1.20f;
+
+        for (int i = 0; i < puddleCount; i++)
+        {
+            float px = Random.Range(arenaMinX + 1.0f, arenaMaxX - 1.0f);
+            float py = Random.Range(arenaMinY + 0.9f, arenaMaxY - 1.2f);
+            CreateWebPuddle(new Vector3(px, py, 0f), Random.Range(1.45f, 1.95f));
+        }
+
+        float arenaCenterX = (arenaMinX + arenaMaxX) * 0.5f;
+        float baseAnchorY = GetAnchorPosition().y;
+        float elapsed = 0f;
+        float waveTimer = waveInterval;
+
+        while (elapsed < 9.8f)
+        {
+            float dt = Time.deltaTime;
+            elapsed += dt;
+            waveTimer += dt;
+
+            float swayRangeX = isBoss ? 3.2f : 2.6f;
+            float speedFreq = isBoss ? 1.55f : 1.25f;
+            float moveX = arenaCenterX + Mathf.Sin(elapsed * speedFreq) * swayRangeX;
+            float moveY = Mathf.Clamp(baseAnchorY - 0.35f + Mathf.Cos(elapsed * (speedFreq * 1.6f)) * 0.65f, 0.5f, arenaMaxY - 0.6f);
+            transform.position = Vector3.Lerp(transform.position, new Vector3(moveX, moveY, 0f), dt * 6.5f);
+
+            if (waveTimer >= waveInterval)
+            {
+                waveTimer = 0f;
+
+                if (playerTarget != null)
+                {
+                    for (int h = 0; h < homingCount; h++)
+                    {
+                        float offsetX = (h - (homingCount - 1) * 0.5f) * 0.7f;
+                        Vector3 spawnPos = transform.position + new Vector3(offsetX, -0.3f, 0f);
+                        Vector2 initDir = (playerTarget.position - spawnPos).normalized;
+
+                        PooledBullet hom = SpawnDarkEnergyBullet(spawnPos, initDir, homingSpeed, new Color(0.55f, 0.85f, 1f, 1f));
+                        if (hom != null)
+                        {
+                            hom.isHoming = true;
+                            hom.homingTarget = playerTarget;
+                            hom.turnRateDegPerSec = isBoss ? 175f : 150f;
+                            hom.homingRemaining = Random.Range(3.0f, 4.0f);
+                            hom.maxLife = 5.5f;
+                        }
+                    }
+                }
+
+                for (int r = 0; r < sideBulletCount; r++)
+                {
+                    bool fromLeft = Random.value > 0.5f;
+                    float sx = fromLeft ? arenaMinX : arenaMaxX;
+                    float sy = Random.Range(arenaMinY + 0.3f, arenaMaxY - 0.3f);
+                    Vector2 dir = fromLeft ? Vector2.right : Vector2.left;
+                    SpawnDarkEnergyBullet(new Vector3(sx, sy, 0f), dir, Random.Range(sideMinSpeed, sideMaxSpeed), Color.white);
+                }
+            }
+
+            yield return null;
+        }
+
+        if (defaultAnchor != null)
+            yield return StartCoroutine(SmoothMoveTo(GetAnchorPosition(), 0.28f));
+    }
+
+    private void CreateWebPuddle(Vector3 pos, float diameter)
+    {
+        GameObject puddle = new GameObject("WebPuddle");
+        puddle.transform.position = pos;
+
+        SpriteRenderer sr = puddle.AddComponent<SpriteRenderer>();
+        Sprite webSprite = spiderWebPuddleSprite != null ? spiderWebPuddleSprite : GetWebPuddleSprite();
+        sr.sprite = webSprite;
+        sr.sortingOrder = -5;
+
+        puddle.transform.localScale = GetNormalizedScale(webSprite, diameter, diameter);
+
+        CircleCollider2D col = puddle.AddComponent<CircleCollider2D>();
+        col.isTrigger = true;
+        col.radius = (webSprite != null ? Mathf.Min(webSprite.bounds.size.x, webSprite.bounds.size.y) * 0.45f : 0.45f);
+
+        puddle.AddComponent<WebPuddleZone>();
+        activeHazardObjects.Add(puddle);
+    }
+
+    // =========================================================================
+    // SHARED PATTERNS (Blackout Circle, Dark Slash, Giant Sword)
     // =========================================================================
     private IEnumerator BlackoutCircleStarRoutine()
     {
@@ -693,7 +1095,7 @@ public class EnemyController : MonoBehaviour
                 float rad = angleDeg * Mathf.Deg2Rad;
                 Vector2 dir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
 
-                PooledBullet b = SpawnPooledBullet(burstOrigin, dir, bulletSpeed, Color.white);
+                PooledBullet b = SpawnDarkEnergyBullet(burstOrigin, dir, bulletSpeed, Color.white);
                 if (b != null)
                 {
                     b.hasCircleBound = true;
@@ -706,79 +1108,6 @@ public class EnemyController : MonoBehaviour
             yield return new WaitForSeconds(fireInterval);
             elapsed += fireInterval;
         }
-    }
-
-    private IEnumerator WebPuddleAndHomingRoutine(Transform playerTarget)
-    {
-        bool isBoss = GetDifficultyTier() == MobDifficultyTier.Boss;
-        int puddleCount = isBoss ? 6 : 5;
-        int homingCount = isBoss ? 3 : 2;
-        float homingSpeed = isBoss ? 5.6f : 4.5f;
-        int sideBulletCount = isBoss ? 7 : 4;
-        float sideMinSpeed = isBoss ? 5.2f : 4.0f;
-        float sideMaxSpeed = isBoss ? 7.0f : 5.4f;
-        float waveInterval = isBoss ? 0.95f : 1.25f;
-
-        for (int i = 0; i < puddleCount; i++)
-        {
-            float px = Random.Range(arenaMinX + 1.0f, arenaMaxX - 1.0f);
-            float py = Random.Range(arenaMinY + 0.9f, arenaMaxY - 1.2f);
-            CreateWebPuddle(new Vector3(px, py, 0f), Random.Range(1.45f, 1.95f));
-        }
-
-        float elapsed = 0f;
-        while (elapsed < 10f)
-        {
-            if (playerTarget != null)
-            {
-                for (int h = 0; h < homingCount; h++)
-                {
-                    float offsetX = (h - (homingCount - 1) * 0.5f) * 0.7f;
-                    Vector3 spawnPos = transform.position + new Vector3(offsetX, -0.3f, 0f);
-                    Vector2 initDir = (playerTarget.position - spawnPos).normalized;
-
-                    PooledBullet hom = SpawnPooledBullet(spawnPos, initDir, homingSpeed, new Color(0.55f, 0.85f, 1f, 1f));
-                    if (hom != null)
-                    {
-                        hom.isHoming = true;
-                        hom.homingTarget = playerTarget;
-                        hom.turnRateDegPerSec = isBoss ? 175f : 150f;
-                        hom.homingRemaining = Random.Range(3.0f, 4.0f);
-                        hom.maxLife = 5.5f;
-                    }
-                }
-            }
-
-            for (int r = 0; r < sideBulletCount; r++)
-            {
-                bool fromLeft = Random.value > 0.5f;
-                float sx = fromLeft ? arenaMinX : arenaMaxX;
-                float sy = Random.Range(arenaMinY + 0.3f, arenaMaxY - 0.3f);
-                Vector2 dir = fromLeft ? Vector2.right : Vector2.left;
-                SpawnPooledBullet(new Vector3(sx, sy, 0f), dir, Random.Range(sideMinSpeed, sideMaxSpeed), Color.white);
-            }
-
-            yield return new WaitForSeconds(waveInterval);
-            elapsed += waveInterval;
-        }
-    }
-
-    private void CreateWebPuddle(Vector3 pos, float diameter)
-    {
-        GameObject puddle = new GameObject("WebPuddle");
-        puddle.transform.position = pos;
-        puddle.transform.localScale = new Vector3(diameter, diameter, 1f);
-
-        SpriteRenderer sr = puddle.AddComponent<SpriteRenderer>();
-        sr.sprite = GetWebPuddleSprite();
-        sr.sortingOrder = -5;
-
-        CircleCollider2D col = puddle.AddComponent<CircleCollider2D>();
-        col.isTrigger = true;
-        col.radius = 0.45f;
-
-        puddle.AddComponent<WebPuddleZone>();
-        activeHazardObjects.Add(puddle);
     }
 
     private IEnumerator CornerDiagonalSlashesRoutine()
@@ -816,7 +1145,6 @@ public class EnemyController : MonoBehaviour
                 Vector2 dirToOpposite = (arenaCenter - spawnCorner).normalized;
                 SpawnCornerSlash(spawnCorner, dirToOpposite, slashSpeed);
 
-                // Jika Boss, luncurkan juga tebasan dari sudut berseberangan secara bersamaan
                 if (isBoss)
                 {
                     int oppositeIdx = 3 - order[i];
@@ -835,40 +1163,50 @@ public class EnemyController : MonoBehaviour
     {
         GameObject slash = new GameObject("CornerDiagonalSlash");
         slash.transform.position = new Vector3(startPos.x, startPos.y, 0f);
-        slash.transform.localScale = new Vector3(2.4f, 2.4f, 1f);
         slash.tag = "Bullet";
 
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        slash.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        bool hasCustomSlash = darkSlashSprite != null;
+        Sprite slashArt = hasCustomSlash ? darkSlashSprite : GetCrescentSlashSprite();
 
         SpriteRenderer sr = slash.AddComponent<SpriteRenderer>();
-        sr.sprite = GetCrescentSlashSprite();
+        sr.sprite = slashArt;
         sr.sortingOrder = 7;
+
+        slash.transform.localScale = GetNormalizedScale(slashArt, 2.4f, 2.4f);
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        float offset = hasCustomSlash ? slashAngleOffset : 0f;
+        slash.transform.rotation = Quaternion.Euler(0f, 0f, angle + offset);
 
         CircleCollider2D col = slash.AddComponent<CircleCollider2D>();
         col.isTrigger = true;
-        col.radius = 0.38f;
+        col.radius = slashArt != null ? Mathf.Min(slashArt.bounds.size.x, slashArt.bounds.size.y) * 0.38f : 0.38f;
 
         slash.AddComponent<PersistentHazardTag>();
         CornerSlashMover mover = slash.AddComponent<CornerSlashMover>();
         mover.direction = direction;
         mover.telegraphDuration = 0.35f;
         mover.slashSpeed = speed;
+        mover.useCustomSpriteTint = hasCustomSlash;
 
         activeHazardObjects.Add(slash);
         Destroy(slash, 2.2f);
     }
 
+    // =========================================================================
+    // OVERHAULED GIANT SHADOW SWORDS (Lebar & Panjang Terpisah + Hitbox Lebar)
+    // =========================================================================
     private IEnumerator FallingShadowSwordsRoutine()
     {
         bool isBoss = GetDifficultyTier() == MobDifficultyTier.Boss;
-        int columns = isBoss ? 9 : 7;
-        float fallSpeed = isBoss ? 18.0f : 14.5f;
-        float waveInterval = isBoss ? 0.92f : 1.15f;
+        int columns = Mathf.Max(3, isBoss ? bossSwordColumns : normalSwordColumns);
+        float fallSpeed = isBoss ? 17.5f : 14.0f;
+        float waveInterval = isBoss ? 1.05f : 1.25f;
 
         float totalWidth = arenaMaxX - arenaMinX;
         float colWidth = totalWidth / columns;
-        float swordHeight = 6.2f;
+        float effectiveBladeWidth = Mathf.Clamp(giantSwordWidth, 0.8f, colWidth * 0.95f);
+        float effectiveSwordHeight = Mathf.Max(2.5f, giantSwordHeight);
 
         float elapsed = 0f;
         int waveParity = 0;
@@ -880,7 +1218,7 @@ public class EnemyController : MonoBehaviour
                 if (c % 2 == waveParity)
                 {
                     float xPos = arenaMinX + (c + 0.5f) * colWidth;
-                    SpawnGiantShadowSword(xPos, colWidth * 0.82f, swordHeight, fallSpeed);
+                    SpawnGiantShadowSword(xPos, effectiveBladeWidth, effectiveSwordHeight, fallSpeed);
                 }
             }
 
@@ -890,32 +1228,70 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    private void SpawnGiantShadowSword(float xPos, float width, float height, float fallSpeed)
+    private void SpawnGiantShadowSword(float xPos, float targetBladeWidth, float targetHeight, float fallSpeed)
     {
         GameObject sword = new GameObject("GiantShadowSword");
-        sword.transform.position = new Vector3(xPos, arenaMaxY + (height * 0.35f), 0f);
-        sword.transform.localScale = new Vector3(width, height, 1f);
+        sword.transform.position = new Vector3(xPos, arenaMaxY + (targetHeight * 0.38f), 0f);
         sword.tag = "Bullet";
 
+        bool hasCustomSword = giantSwordSprite != null;
+        Sprite swordArt = hasCustomSword ? giantSwordSprite : GetShadowSwordSprite();
+
         SpriteRenderer sr = sword.AddComponent<SpriteRenderer>();
-        sr.sprite = GetShadowSwordSprite();
+        sr.sprite = swordArt;
         sr.sortingOrder = 6;
+
+        float bladeRatio = hasCustomSword ? Mathf.Clamp(giantSwordBladeWidthRatio, 0.15f, 1.0f) : 0.85f;
+        float spriteW = swordArt != null ? swordArt.bounds.size.x : 1f;
+        float spriteH = swordArt != null ? swordArt.bounds.size.y : 1f;
+
+        float scaleX = (spriteW * bladeRatio) > 0.0001f
+            ? targetBladeWidth / (spriteW * bladeRatio)
+            : targetBladeWidth;
+        float scaleY = spriteH > 0.0001f
+            ? targetHeight / spriteH
+            : targetHeight;
+
+        sword.transform.localScale = new Vector3(scaleX, scaleY, 1f);
 
         BoxCollider2D col = sword.AddComponent<BoxCollider2D>();
         col.isTrigger = true;
-        col.size = new Vector2(0.75f, 0.92f);
+        col.size = new Vector2(spriteW * bladeRatio * 0.92f, spriteH * 0.88f);
+        col.offset = new Vector2(0f, -spriteH * 0.03f);
+
+        GameObject warnLine = CreateSwordLaneTelegraph(xPos, targetBladeWidth * 0.92f);
 
         sword.AddComponent<PersistentHazardTag>();
         FallingSwordMover mover = sword.AddComponent<FallingSwordMover>();
-        mover.telegraphTime = 0.4f;
+        mover.telegraphTime = 0.45f;
         mover.fallSpeed = fallSpeed;
-        mover.destroyBelowY = arenaMinY - (height * 0.6f);
+        mover.destroyBelowY = arenaMinY - (targetHeight * 0.65f);
+        mover.warningLineObj = warnLine;
 
         activeHazardObjects.Add(sword);
     }
 
+    private GameObject CreateSwordLaneTelegraph(float xPos, float laneWidth)
+    {
+        GameObject lineObj = new GameObject("GiantSwordTelegraph");
+        LineRenderer lr = lineObj.AddComponent<LineRenderer>();
+        lr.sharedMaterial = GetLaserMaterial();
+        lr.useWorldSpace = true;
+        lr.sortingOrder = 4;
+        lr.positionCount = 2;
+        lr.SetPosition(0, new Vector3(xPos, arenaMaxY, 0f));
+        lr.SetPosition(1, new Vector3(xPos, arenaMinY, 0f));
+        lr.startWidth = laneWidth;
+        lr.endWidth = laneWidth;
+        lr.startColor = new Color(0.55f, 0.35f, 0.95f, 0.16f);
+        lr.endColor = new Color(0.55f, 0.35f, 0.95f, 0.08f);
+
+        activeHazardObjects.Add(lineObj);
+        return lineObj;
+    }
+
     // =========================================================================
-    // NORMAL MOB PATTERNS (Lebih Lambat & Jumlah Bullet Lebih Sedikit)
+    // PATTERN 1: Burst + Side Bullets (Stinger untuk Bee / Dark Energy untuk Servant & Lainnya)
     // =========================================================================
     private IEnumerator BurstAndSideRoutine(Transform playerTarget, bool useTimeStop)
     {
@@ -925,158 +1301,202 @@ public class EnemyController : MonoBehaviour
 
         if (useTimeStop && heart != null) heart.FreezeMovement(3f);
 
+        bool useBeeStinger = IsBeeMob() && stingerSprite != null;
+        float arenaCenterX = (arenaMinX + arenaMaxX) * 0.5f;
+        float baseAnchorY = GetAnchorPosition().y;
         float elapsed = 0f;
+        float attackCycleTimer = 0.45f;
+        int subStep = 0;
         bool midFreezeTriggered = false;
 
-        while (elapsed < 10f)
+        while (elapsed < 9.8f)
         {
+            float dt = Time.deltaTime;
+            elapsed += dt;
+            attackCycleTimer += dt;
+
             if (useTimeStop && !midFreezeTriggered && elapsed >= 5f)
             {
                 midFreezeTriggered = true;
                 if (heart != null) heart.FreezeMovement(3f);
             }
 
-            // Normal mob: hanya 3 peluru menyebar dengan kecepatan lambat (3.3f)
-            if (playerTarget != null)
-            {
-                Vector2 toPlayer = (playerTarget.position - transform.position).normalized;
-                float baseAngle = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg;
+            float hoverX = arenaCenterX + Mathf.Sin(elapsed * 1.85f) * 2.9f;
+            float hoverY = Mathf.Clamp(baseAnchorY + Mathf.Sin(elapsed * 3.7f) * 0.55f, 0.6f, arenaMaxY - 0.6f);
+            transform.position = Vector3.Lerp(transform.position, new Vector3(hoverX, hoverY, 0f), dt * 7f);
 
-                for (int i = -1; i <= 1; i++)
+            if (subStep == 0 && attackCycleTimer >= 0.45f)
+            {
+                attackCycleTimer = 0f;
+                subStep = 1;
+
+                if (playerTarget != null)
                 {
-                    float angle = (baseAngle + i * 18f) * Mathf.Deg2Rad;
-                    Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-                    SpawnPooledBullet(transform.position, dir, 3.3f, Color.white);
+                    Vector2 toPlayer = (playerTarget.position - transform.position).normalized;
+                    float baseAngle = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg;
+
+                    for (int i = -1; i <= 1; i++)
+                    {
+                        float angle = (baseAngle + i * 18f) * Mathf.Deg2Rad;
+                        Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+
+                        if (useBeeStinger)
+                            SpawnStingerBullet(transform.position, dir, 4.8f);
+                        else
+                            SpawnDarkEnergyBullet(transform.position, dir, 4.8f, Color.white);
+                    }
+                }
+            }
+            else if (subStep == 1 && attackCycleTimer >= 0.65f)
+            {
+                attackCycleTimer = 0f;
+                subStep = 0;
+
+                for (int j = 0; j < 2; j++)
+                {
+                    bool fromLeft = Random.value > 0.5f;
+                    float spawnX = fromLeft ? arenaMinX : arenaMaxX;
+                    float spawnY = Random.Range(arenaMinY + 0.4f, arenaMaxY - 0.4f);
+                    Vector2 dir = fromLeft ? Vector2.right : Vector2.left;
+
+                    if (useBeeStinger)
+                        SpawnStingerBullet(new Vector3(spawnX, spawnY, 0f), dir, Random.Range(4.2f, 5.4f));
+                    else
+                        SpawnDarkEnergyBullet(new Vector3(spawnX, spawnY, 0f), dir, Random.Range(4.2f, 5.4f), Color.white);
                 }
             }
 
-            yield return new WaitForSeconds(0.85f);
-            elapsed += 0.85f;
-
-            // Normal mob: hanya 2 peluru dari samping dengan kecepatan lambat (2.8f - 3.8f)
-            for (int j = 0; j < 2; j++)
-            {
-                bool fromLeft = Random.value > 0.5f;
-                float spawnX = fromLeft ? arenaMinX : arenaMaxX;
-                float spawnY = Random.Range(arenaMinY + 0.4f, arenaMaxY - 0.4f);
-                Vector2 dir = fromLeft ? Vector2.right : Vector2.left;
-                SpawnPooledBullet(new Vector3(spawnX, spawnY, 0f), dir, Random.Range(2.8f, 3.8f), Color.white);
-            }
-
-            yield return new WaitForSeconds(1.05f);
-            elapsed += 1.05f;
-        }
-    }
-
-    private IEnumerator PackRammingRoutine(Transform playerTarget)
-    {
-        Vector2[] waveStartOffsets = new Vector2[]
-        {
-            new Vector2(-3f, 2.8f),
-            new Vector2(-7.2f, -1.2f),
-            new Vector2(1.2f, 1.5f)
-        };
-
-        for (int wave = 0; wave < waveStartOffsets.Length; wave++)
-        {
-            if (playerTarget == null) yield break;
-
-            Vector3 startPos = new Vector3(waveStartOffsets[wave].x, waveStartOffsets[wave].y, 0f);
-            transform.position = startPos;
-
-            Vector2 dashDir = (playerTarget.position - startPos).normalized;
-            Vector2 perpendicular = new Vector2(-dashDir.y, dashDir.x);
-
-            ClearAllHazards();
-            float spacing = 1.55f;
-            GameObject leftMember = CreatePackMember(startPos + (Vector3)(perpendicular * spacing));
-            GameObject rightMember = CreatePackMember(startPos - (Vector3)(perpendicular * spacing));
-
-            SetPackTint(new Color(1f, 0.45f, 0.45f, 1f));
-            yield return new WaitForSeconds(0.65f);
-            SetPackTint(Color.white);
-
-            // Normal mob: kecepatan ramming lebih lambat (8.4f)
-            float dashTime = 0.95f;
-            float dashSpeed = 8.4f;
-            float t = 0f;
-
-            while (t < dashTime)
-            {
-                t += Time.deltaTime;
-                Vector3 step = (Vector3)(dashDir * (dashSpeed * Time.deltaTime));
-                transform.position += step;
-                if (leftMember != null) leftMember.transform.position += step;
-                if (rightMember != null) rightMember.transform.position += step;
-                yield return null;
-            }
-
-            ClearAllHazards();
-            yield return new WaitForSeconds(0.55f);
+            yield return null;
         }
 
-        if (defaultAnchor != null) transform.position = defaultAnchor.position;
-    }
-
-    private GameObject CreatePackMember(Vector3 pos)
-    {
-        GameObject member = new GameObject("HoundPackMember");
-        member.transform.position = pos;
-        member.transform.localScale = transform.localScale * 0.85f;
-        member.tag = "Bullet";
-
-        SpriteRenderer sr = member.AddComponent<SpriteRenderer>();
-        if (spriteRenderer != null)
-        {
-            sr.sprite = spriteRenderer.sprite;
-            sr.sortingLayerID = spriteRenderer.sortingLayerID;
-            sr.sortingOrder = spriteRenderer.sortingOrder;
-        }
-        sr.color = new Color(0.9f, 0.9f, 0.95f, 0.92f);
-
-        CircleCollider2D col = member.AddComponent<CircleCollider2D>();
-        col.isTrigger = true;
-        col.radius = 0.45f;
-
-        activeHazardObjects.Add(member);
-        return member;
-    }
-
-    private void SetPackTint(Color tint)
-    {
-        if (spriteRenderer != null) spriteRenderer.color = tint;
-        foreach (GameObject member in activeHazardObjects)
-        {
-            if (member != null && member.TryGetComponent(out SpriteRenderer sr)) sr.color = tint;
-        }
-    }
-
-    private IEnumerator SingleRammingRoutine(Transform playerTarget)
-    {
-        for (int i = 0; i < 3; i++)
-        {
-            if (playerTarget == null) yield break;
-
-            Vector2 dashDir = (playerTarget.position - transform.position).normalized;
-            yield return new WaitForSeconds(0.6f);
-
-            // Normal mob: kecepatan ramming lebih lambat (7.8f)
-            float t = 0f;
-            while (t < 0.85f)
-            {
-                t += Time.deltaTime;
-                transform.position += (Vector3)(dashDir * (7.8f * Time.deltaTime));
-                yield return null;
-            }
-
-            if (defaultAnchor != null) transform.position = defaultAnchor.position;
-            yield return new WaitForSeconds(0.6f);
-        }
+        if (defaultAnchor != null)
+            yield return StartCoroutine(SmoothMoveTo(GetAnchorPosition(), 0.28f));
     }
 
     // =========================================================================
-    // OBJECT POOLING UNTUK BULLET HELL RINGAN TANPA GC SPIKE
+    // OBJECT POOLING & CUSTOM BULLET SPAWNERS (Dark Energy + Trail & Stinger)
     // =========================================================================
+    public void PrewarmBulletPool(int count)
+    {
+        if (bulletPrefab == null) return;
+        for (int i = 0; i < count; i++)
+        {
+            GameObject go = Instantiate(bulletPrefab, Vector3.zero, Quaternion.identity, poolContainer);
+            go.tag = "Bullet";
+            if (go.TryGetComponent(out Rigidbody2D rb))
+            {
+                rb.bodyType = RigidbodyType2D.Kinematic;
+                rb.simulated = false;
+            }
+            PooledBullet p = go.AddComponent<PooledBullet>();
+            p.ownerPool = this;
+            p.spriteRenderer = go.GetComponent<SpriteRenderer>();
+            if (p.spriteRenderer != null) p.defaultSprite = p.spriteRenderer.sprite;
+            p.defaultScale = go.transform.localScale;
+            go.SetActive(false);
+            bulletPool.Enqueue(p);
+        }
+    }
+
+    public void EraseBulletsInCone(Vector2 origin, Vector2 forwardDir, float radius, float halfAngleDeg)
+    {
+        float sqrRadius = radius * radius;
+        Vector2 normForward = forwardDir.sqrMagnitude > 0.001f ? forwardDir.normalized : Vector2.up;
+
+        for (int i = activeBullets.Count - 1; i >= 0; i--)
+        {
+            PooledBullet b = activeBullets[i];
+            if (b == null || !b.gameObject.activeSelf) continue;
+
+            Vector2 toBullet = (Vector2)b.transform.position - origin;
+            if (toBullet.sqrMagnitude <= sqrRadius)
+            {
+                float angle = Vector2.Angle(normForward, toBullet.normalized);
+                if (angle <= halfAngleDeg)
+                {
+                    ReturnBulletToPool(b, i);
+                }
+            }
+        }
+    }
+
+    private PooledBullet SpawnDarkEnergyBullet(Vector3 pos, Vector2 direction, float speed, Color fallbackTint)
+    {
+        PooledBullet b = SpawnPooledBullet(pos, direction, speed, fallbackTint);
+        if (b == null) return null;
+
+        if (darkEnergySprite != null && b.spriteRenderer != null)
+        {
+            b.spriteRenderer.sprite = darkEnergySprite;
+            b.spriteRenderer.color = Color.white;
+            b.transform.localScale = GetUniformNormalizedScale(darkEnergySprite, darkEnergySize);
+            b.spinSprite = true;
+            b.spinSpeed = 240f;
+            b.rotateToDirection = false;
+        }
+
+        if (darkEnergyTrailSprite != null)
+        {
+            EnsureBulletTrail(b);
+            b.trailRenderer.sprite = darkEnergyTrailSprite;
+            b.trailRenderer.color = Color.white;
+            b.trailObj.transform.localScale = GetUniformNormalizedScale(darkEnergyTrailSprite, darkEnergyTrailSize);
+            b.trailBackOffset = trailBackOffset;
+            b.trailAngleOffset = trailAngleOffset;
+
+            Vector2 normDir = direction.normalized;
+            b.trailObj.transform.position = pos - (Vector3)(normDir * trailBackOffset);
+            float dirAngle = Mathf.Atan2(normDir.y, normDir.x) * Mathf.Rad2Deg;
+            b.trailObj.transform.rotation = Quaternion.Euler(0f, 0f, dirAngle + trailAngleOffset);
+            b.trailObj.SetActive(true);
+        }
+
+        return b;
+    }
+
+    private PooledBullet SpawnStingerBullet(Vector3 pos, Vector2 direction, float speed)
+    {
+        PooledBullet b = SpawnPooledBullet(pos, direction, speed, Color.white);
+        if (b == null) return null;
+
+        if (stingerSprite != null && b.spriteRenderer != null)
+        {
+            b.spriteRenderer.sprite = stingerSprite;
+            b.spriteRenderer.color = Color.white;
+            b.transform.localScale = GetUniformNormalizedScale(stingerSprite, stingerSize);
+            b.spinSprite = false;
+            b.rotateToDirection = true;
+            b.directionAngleOffset = stingerAngleOffset;
+
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            b.transform.rotation = Quaternion.Euler(0f, 0f, angle + stingerAngleOffset);
+        }
+
+        return b;
+    }
+
+    private void EnsureBulletTrail(PooledBullet b)
+    {
+        if (b.trailObj != null) return;
+
+        GameObject trail = new GameObject("DarkEnergyTrail");
+        trail.transform.SetParent(b.transform, false);
+
+        SpriteRenderer tr = trail.AddComponent<SpriteRenderer>();
+        if (b.spriteRenderer != null)
+        {
+            tr.sortingLayerID = b.spriteRenderer.sortingLayerID;
+            tr.sortingOrder = b.spriteRenderer.sortingOrder - 1;
+        }
+        else
+        {
+            tr.sortingOrder = 4;
+        }
+
+        b.trailObj = trail;
+        b.trailRenderer = tr;
+    }
+
     private PooledBullet SpawnPooledBullet(Vector3 pos, Vector2 direction, float speed, Color tint)
     {
         if (bulletPrefab == null) return null;
@@ -1092,7 +1512,6 @@ public class EnemyController : MonoBehaviour
             GameObject go = Instantiate(bulletPrefab, pos, Quaternion.identity, poolContainer);
             go.tag = "Bullet";
 
-            // Nonaktifkan simulasi fisika Rigidbody2D pada peluru biasa agar jauh lebih ringan
             if (go.TryGetComponent(out Rigidbody2D rb))
             {
                 rb.bodyType = RigidbodyType2D.Kinematic;
@@ -1102,9 +1521,14 @@ public class EnemyController : MonoBehaviour
             pooled = go.AddComponent<PooledBullet>();
             pooled.ownerPool = this;
             pooled.spriteRenderer = go.GetComponent<SpriteRenderer>();
+            if (pooled.spriteRenderer != null)
+                pooled.defaultSprite = pooled.spriteRenderer.sprite;
+            pooled.defaultScale = go.transform.localScale;
         }
 
         pooled.transform.position = pos;
+        pooled.transform.rotation = Quaternion.identity;
+        pooled.transform.localScale = pooled.defaultScale;
         pooled.direction = direction.normalized;
         pooled.speed = speed;
         pooled.lifeTimer = 0f;
@@ -1112,8 +1536,16 @@ public class EnemyController : MonoBehaviour
         pooled.isHoming = false;
         pooled.homingTarget = null;
         pooled.hasCircleBound = false;
+        pooled.spinSprite = false;
+        pooled.rotateToDirection = false;
 
-        if (pooled.spriteRenderer != null) pooled.spriteRenderer.color = tint;
+        if (pooled.trailObj != null) pooled.trailObj.SetActive(false);
+
+        if (pooled.spriteRenderer != null)
+        {
+            if (pooled.defaultSprite != null) pooled.spriteRenderer.sprite = pooled.defaultSprite;
+            pooled.spriteRenderer.color = tint;
+        }
 
         pooled.gameObject.SetActive(true);
         activeBullets.Add(pooled);
@@ -1126,6 +1558,11 @@ public class EnemyController : MonoBehaviour
         int idx = activeBullets.IndexOf(bullet);
         if (idx >= 0) activeBullets.RemoveAt(idx);
 
+        if (bullet.trailObj != null) bullet.trailObj.SetActive(false);
+        bullet.transform.rotation = Quaternion.identity;
+        bullet.spinSprite = false;
+        bullet.rotateToDirection = false;
+
         if (bullet.gameObject.activeSelf)
         {
             bullet.gameObject.SetActive(false);
@@ -1136,10 +1573,18 @@ public class EnemyController : MonoBehaviour
     private void ReturnBulletToPool(PooledBullet bullet, int activeIndex)
     {
         activeBullets.RemoveAt(activeIndex);
-        if (bullet != null && bullet.gameObject.activeSelf)
+        if (bullet != null)
         {
-            bullet.gameObject.SetActive(false);
-            bulletPool.Enqueue(bullet);
+            if (bullet.trailObj != null) bullet.trailObj.SetActive(false);
+            bullet.transform.rotation = Quaternion.identity;
+            bullet.spinSprite = false;
+            bullet.rotateToDirection = false;
+
+            if (bullet.gameObject.activeSelf)
+            {
+                bullet.gameObject.SetActive(false);
+                bulletPool.Enqueue(bullet);
+            }
         }
     }
 
@@ -1150,6 +1595,10 @@ public class EnemyController : MonoBehaviour
             PooledBullet b = activeBullets[i];
             if (b != null)
             {
+                if (b.trailObj != null) b.trailObj.SetActive(false);
+                b.transform.rotation = Quaternion.identity;
+                b.spinSprite = false;
+                b.rotateToDirection = false;
                 b.gameObject.SetActive(false);
                 bulletPool.Enqueue(b);
             }
@@ -1158,7 +1607,7 @@ public class EnemyController : MonoBehaviour
     }
 
     // =========================================================================
-    // PROCEDURAL SPRITE & MATERIAL GENERATORS (Cached Sekali Pakai)
+    // PROCEDURAL SPRITE & MATERIAL GENERATORS (Fallback Jika Slot Kosong)
     // =========================================================================
     private Material GetLaserMaterial()
     {
@@ -1282,12 +1731,30 @@ public class EnemyController : MonoBehaviour
         cachedCrescentSlashSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 128f);
         return cachedCrescentSlashSprite;
     }
+
+    private void OnDestroy()
+    {
+        if (cachedLaserMaterial != null) Destroy(cachedLaserMaterial);
+        if (cachedBlackoutCircleSprite != null && cachedBlackoutCircleSprite.texture != null)
+            Destroy(cachedBlackoutCircleSprite.texture);
+        if (cachedWebPuddleSprite != null && cachedWebPuddleSprite.texture != null)
+            Destroy(cachedWebPuddleSprite.texture);
+        if (cachedShadowSwordSprite != null && cachedShadowSwordSprite.texture != null)
+            Destroy(cachedShadowSwordSprite.texture);
+        if (cachedCrescentSlashSprite != null && cachedCrescentSlashSprite.texture != null)
+            Destroy(cachedCrescentSlashSprite.texture);
+    }
 }
 
 public class PooledBullet : MonoBehaviour
 {
     [HideInInspector] public EnemyController ownerPool;
     [HideInInspector] public SpriteRenderer spriteRenderer;
+    [HideInInspector] public Sprite defaultSprite;
+    [HideInInspector] public Vector3 defaultScale = Vector3.one;
+    [HideInInspector] public GameObject trailObj;
+    [HideInInspector] public SpriteRenderer trailRenderer;
+
     public Vector2 direction;
     public float speed;
     public float lifeTimer;
@@ -1301,6 +1768,13 @@ public class PooledBullet : MonoBehaviour
     public bool hasCircleBound;
     public Vector2 circleCenter;
     public float circleMaxRadius;
+
+    public bool spinSprite;
+    public float spinSpeed = 240f;
+    public bool rotateToDirection;
+    public float directionAngleOffset;
+    public float trailBackOffset = 0.24f;
+    public float trailAngleOffset = -90f;
 
     public void ReturnToPool()
     {
@@ -1324,9 +1798,10 @@ public class WebPuddleZone : MonoBehaviour
 
 public class FallingSwordMover : MonoBehaviour
 {
-    public float telegraphTime = 0.4f;
-    public float fallSpeed = 14.5f;
+    public float telegraphTime = 0.45f;
+    public float fallSpeed = 14.0f;
     public float destroyBelowY = -8f;
+    public GameObject warningLineObj;
 
     private float timer = 0f;
     private SpriteRenderer sr;
@@ -1338,13 +1813,25 @@ public class FallingSwordMover : MonoBehaviour
         timer += Time.deltaTime;
         if (timer < telegraphTime)
         {
-            if (sr != null) sr.color = new Color(1f, 1f, 1f, 0.55f);
+            if (sr != null) sr.color = new Color(1f, 1f, 1f, 0.65f);
+            transform.position += Vector3.up * (0.45f * Time.deltaTime);
             return;
+        }
+
+        if (warningLineObj != null)
+        {
+            Destroy(warningLineObj);
+            warningLineObj = null;
         }
 
         if (sr != null) sr.color = Color.white;
         transform.position += Vector3.down * (fallSpeed * Time.deltaTime);
         if (transform.position.y < destroyBelowY) Destroy(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        if (warningLineObj != null) Destroy(warningLineObj);
     }
 }
 
@@ -1353,6 +1840,7 @@ public class CornerSlashMover : MonoBehaviour
     public Vector2 direction;
     public float telegraphDuration = 0.35f;
     public float slashSpeed = 11.5f;
+    public bool useCustomSpriteTint = false;
 
     private float timer = 0f;
     private SpriteRenderer sr;
@@ -1364,7 +1852,12 @@ public class CornerSlashMover : MonoBehaviour
         timer += Time.deltaTime;
         if (timer < telegraphDuration)
         {
-            if (sr != null) sr.color = new Color(0.4f, 0.8f, 1f, 0.45f);
+            if (sr != null)
+            {
+                sr.color = useCustomSpriteTint
+                    ? new Color(1f, 1f, 1f, 0.45f)
+                    : new Color(0.4f, 0.8f, 1f, 0.45f);
+            }
             return;
         }
 

@@ -13,15 +13,24 @@ MonoBehaviour:
   m_Name: ServantData
   m_EditorClassIdentifier: Assembly-CSharp::BattleMobData
   mobName: Servant
-  enemySprite: {fileID: 0}
-  enemyScale: {x: 1, y: 1}
+  isBoss: 0
+  enemySprite: {fileID: -2607452851064623632, guid: e856d9de12364b244925cb31ee577e1e, type: 3}
+  enemyScale: {x: 0.3, y: 0.3}
+  spawnOffsetY: 0.8
   maxHP: 150
   contactDamage: 60
   sanityDamagePerHit: 0
   patternMode: 2
-  backgroundSprite: {fileID: 0}
-  backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+  nextPhaseMobData: {fileID: 0}
+  overrideEnvironment: 0
+  battleEnvironment: 1
   battleBGM: {fileID: 0}
+  hasBossDialogue: 0
+  battleStartDialogue: 
+  preEnemyTurnDialogues: []
+  playerUsedItemDialogue: 
+  phaseTransitionDialogue: 
+  sanityRewardOnDefeat: 0
   dropTable:
   - itemName: Tentacle Scarf
     dropChancePercent: 10

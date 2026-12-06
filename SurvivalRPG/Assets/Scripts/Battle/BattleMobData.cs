@@ -30,6 +30,7 @@ public class BattleMobData : ScriptableObject
     public bool isBoss = false;
     public Sprite enemySprite;
     public Vector2 enemyScale = Vector2.one;
+    public float spawnOffsetY = 0f;
 
     [Header("Statistik Tempur")]
     public int maxHP = 1000;

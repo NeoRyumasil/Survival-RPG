@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Game.Data.Shared.Player;
 
 public enum BattleState { PlayerTurn, EnemyTurn, PhaseTransition, Won, Lost }
 public enum BattleEnvironment { Grassy, Void, Ocean }
@@ -11,6 +12,9 @@ public enum AccessoryType { None, RabbitsFoot, NightPlate, TentacleScarf, WatchA
 public class BattleManager : MonoBehaviour
 {
     public static BattleManager Instance { get; private set; }
+
+    [Header("Shared Player Data (Sama dengan SurvivalScene)")]
+    public PlayerAttribute playerAttribute;
 
     [Header("State & Duration")]
     public BattleState currentState;
@@ -32,14 +36,8 @@ public class BattleManager : MonoBehaviour
     public GameObject bossDialogueBox;
     public TMP_Text bossDialogueText;
 
-    [Header("Player Stats")]
+    [Header("Player Level & Gear")]
     public int playerLevel = 1;
-    public int playerMaxHP = 100;
-    public int playerHP = 100;
-    public int playerMaxSanity = 100;
-    public int playerSanity = 100;
-
-    [Header("Equipped Gear")]
     public string equippedWeaponName = "Stick";
     public int weaponAtk = 0;
     public float skillMultiplier = 1.0f;
@@ -61,11 +59,7 @@ public class BattleManager : MonoBehaviour
     public GameObject skillsSubPanel;
     public GameObject itemsSubPanel;
 
-    [Header("UI Sidebar Kanan")]
-    public Slider hpBar;
-    public TMP_Text hpText;
-    public Slider sanityBar;
-    public TMP_Text sanityText;
+    [Header("UI Sidebar Kanan (Gear Indicators)")]
     public TMP_Text accessoryIndicatorText;
     public TMP_Text weaponIndicatorText;
 
@@ -75,8 +69,12 @@ public class BattleManager : MonoBehaviour
     public PlayerHeartController playerHeart;
     public FloatingDamageText floatingDamagePrefab;
 
-    private float sanityDrainAccumulator = 0f;
     private Coroutine bossDialogueCoroutine;
+
+    private float CurrentHP => playerAttribute != null ? playerAttribute.CurrentHP : 100f;
+    private float MaxHP => playerAttribute != null ? playerAttribute.MaxHP : 100f;
+    private float CurrentSanity => playerAttribute != null ? playerAttribute.CurrentSanity : 100f;
+    private float MaxSanity => playerAttribute != null ? playerAttribute.MaxSanity : 100f;
 
     private void Awake()
     {
@@ -98,21 +96,19 @@ public class BattleManager : MonoBehaviour
             UpdateUI();
             StartPlayerTurn();
         }
+        AccessoryAbilityController startAcc = FindFirstObjectByType<AccessoryAbilityController>();
+        if (startAcc != null)
+            startAcc.InitializeBattleAccessory(startAcc.equippedAccessory, startAcc.hasDarkSwordEquipped);
     }
 
     private void Update()
     {
         if (currentState == BattleState.EnemyTurn &&
+            playerAttribute != null &&
            (equippedAccessory == AccessoryType.NightPlate || equippedAccessory == AccessoryType.TentacleScarf))
         {
-            sanityDrainAccumulator += 0.1f * Time.deltaTime;
-            if (sanityDrainAccumulator >= 1f)
-            {
-                int drain = Mathf.FloorToInt(sanityDrainAccumulator);
-                sanityDrainAccumulator -= drain;
-                playerSanity = Mathf.Max(0, playerSanity - drain);
-                UpdateUI();
-            }
+            // Mengurangi Sanity secara halus (0.1/detik) dan otomatis memperbarui Badge UI
+            playerAttribute.ModifySanity(-0.1f * Time.deltaTime);
         }
     }
 
@@ -188,7 +184,6 @@ public class BattleManager : MonoBehaviour
         UpdateUI();
         StartPlayerTurn();
 
-        // Trigger dialog pembuka boss di awal pertarungan
         if (mobData.hasBossDialogue && !string.IsNullOrWhiteSpace(mobData.battleStartDialogue))
         {
             ShowBossDialogue(mobData.battleStartDialogue, 3.5f);
@@ -265,38 +260,94 @@ public class BattleManager : MonoBehaviour
     public void UseDelirium() => ExecuteAttackSkill("Delirium", 40, 15, 15);
     public void UseTumor() => ExecuteAttackSkill("Tumor", 100, 20, 25);
 
+    private bool isExecutingSkill = false;
+
     private void ExecuteAttackSkill(string skillName, int baseDmg, int sanityCost, int unlockLevel)
     {
-        if (currentState != BattleState.PlayerTurn || playerLevel < unlockLevel) return;
+        if (isExecutingSkill || currentState != BattleState.PlayerTurn || playerLevel < unlockLevel) return;
 
-        if (playerSanity < sanityCost)
+        if (CurrentSanity < sanityCost)
         {
             SetStageText($"Not enough Sanity for {skillName}! (Need {sanityCost})");
             return;
         }
 
-        playerSanity -= sanityCost;
-        if (skillsSubPanel != null) skillsSubPanel.SetActive(false);
-
-        int totalDamage = Mathf.RoundToInt((baseDmg + weaponAtk) * skillMultiplier);
-        if (enemyController != null)
+        if (playerAttribute != null && sanityCost > 0)
         {
-            enemyController.TakeDamage(totalDamage);
-            SpawnFloatingDamage(enemyController.transform.position + new Vector3(0.8f, 0.2f, 0f), $"-{totalDamage}", new Color(1f, 0.85f, 0.2f));
+            playerAttribute.ModifySanity(-sanityCost);
         }
 
+        if (skillsSubPanel != null) skillsSubPanel.SetActive(false);
+        if (actionButtonsGroup != null) actionButtonsGroup.SetActive(false);
         UpdateUI();
 
+        float effectiveAtk = weaponAtk > 0 ? weaponAtk : (playerAttribute != null ? playerAttribute.WeaponAttackBonus : 0f);
+        float effectiveMult = !Mathf.Approximately(skillMultiplier, 1.0f)
+            ? skillMultiplier
+            : (playerAttribute != null ? playerAttribute.SkillMultiplier : 1.0f);
+
+        int totalDamage = Mathf.RoundToInt((baseDmg + effectiveAtk) * effectiveMult);
+        bool isDelirium = skillName.Equals("Delirium", System.StringComparison.OrdinalIgnoreCase);
+        int damagePerHit = isDelirium ? Mathf.Max(1, Mathf.RoundToInt(totalDamage / 4f)) : totalDamage;
+        int accumulatedDamage = 0;
+
+        SkillVFXController vfx = FindFirstObjectByType<SkillVFXController>();
+        if (vfx != null)
+        {
+            isExecutingSkill = true;
+            SetStageText($"Casting {skillName}...");
+
+            vfx.PlaySkillVFX(
+                skillName,
+                onHitCallback: (hitIndex) =>
+                {
+                    if (enemyController != null)
+                    {
+                        enemyController.TakeDamage(damagePerHit);
+                        accumulatedDamage += damagePerHit;
+
+                        Vector3 popupOffset = isDelirium
+                            ? new Vector3(0.4f + (hitIndex * 0.25f), 0.2f + (hitIndex % 2 * 0.2f), 0f)
+                            : new Vector3(0.8f, 0.2f, 0f);
+
+                        SpawnFloatingDamage(
+                            enemyController.transform.position + popupOffset,
+                            $"-{damagePerHit}",
+                            new Color(1f, 0.85f, 0.2f)
+                        );
+                    }
+                    UpdateUI();
+                },
+                onComplete: () =>
+                {
+                    isExecutingSkill = false;
+                    FinishPlayerAttackTurn(skillName, accumulatedDamage > 0 ? accumulatedDamage : totalDamage);
+                }
+            );
+        }
+        else
+        {
+            if (enemyController != null)
+            {
+                enemyController.TakeDamage(totalDamage);
+                SpawnFloatingDamage(enemyController.transform.position + new Vector3(0.8f, 0.2f, 0f), $"-{totalDamage}", new Color(1f, 0.85f, 0.2f));
+            }
+            UpdateUI();
+            FinishPlayerAttackTurn(skillName, totalDamage);
+        }
+    }
+
+    private void FinishPlayerAttackTurn(string skillName, int finalDamage)
+    {
         if (enemyController != null && enemyController.currentHP <= 0)
         {
-            // Cek apakah boss memiliki Phase 2!
             if (currentMobData != null && currentMobData.nextPhaseMobData != null)
             {
                 StartCoroutine(PhaseTransitionRoutine(currentMobData.nextPhaseMobData));
             }
             else
             {
-                StartCoroutine(WinBattleRoutine(skillName, totalDamage));
+                StartCoroutine(WinBattleRoutine(skillName, finalDamage));
             }
         }
         else
@@ -311,8 +362,12 @@ public class BattleManager : MonoBehaviour
         if (currentState != BattleState.PlayerTurn) return;
         if (itemsSubPanel != null) itemsSubPanel.SetActive(false);
 
-        playerHP = Mathf.Min(playerMaxHP, playerHP + 2);
-        playerSanity = Mathf.Min(playerMaxSanity, playerSanity + 10);
+        if (playerAttribute != null)
+        {
+            playerAttribute.ModifyHP(2f);
+            playerAttribute.ModifySanity(10f);
+        }
+
         if (playerHeart != null)
             SpawnFloatingDamage(playerHeart.transform.position + Vector3.up * 0.6f, "+2 HP", Color.green);
         UpdateUI();
@@ -325,8 +380,12 @@ public class BattleManager : MonoBehaviour
         if (currentState != BattleState.PlayerTurn) return;
         if (itemsSubPanel != null) itemsSubPanel.SetActive(false);
 
-        playerHP = Mathf.Min(playerMaxHP, playerHP + 20);
-        playerSanity = Mathf.Max(0, playerSanity - 2);
+        if (playerAttribute != null)
+        {
+            playerAttribute.ModifyHP(20f);
+            playerAttribute.ModifySanity(-2f);
+        }
+
         if (playerHeart != null)
             SpawnFloatingDamage(playerHeart.transform.position + Vector3.up * 0.6f, "+20 HP", Color.green);
         UpdateUI();
@@ -362,9 +421,12 @@ public class BattleManager : MonoBehaviour
             _ => 0
         };
 
-        if (playerSanity < cost) return false;
+        if (CurrentSanity < cost) return false;
 
-        playerSanity -= cost;
+        if (playerAttribute != null && cost > 0)
+        {
+            playerAttribute.ModifySanity(-cost);
+        }
         UpdateUI();
 
         switch (equippedAccessory)
@@ -398,7 +460,7 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        float hpRatio = (float)playerHP / playerMaxHP;
+        float hpRatio = MaxHP > 0f ? CurrentHP / MaxHP : 1f;
         if (Random.value <= hpRatio)
         {
             if (actionButtonsGroup != null) actionButtonsGroup.SetActive(false);
@@ -419,7 +481,6 @@ public class BattleManager : MonoBehaviour
         if (stageInfoBox != null) stageInfoBox.SetActive(true);
         if (stageActionText != null) stageActionText.text = feedbackMessage;
 
-        // Trigger dialog boss sebelum giliran musuh
         if (currentMobData != null && currentMobData.hasBossDialogue)
         {
             if (triggeredByItem && !string.IsNullOrWhiteSpace(currentMobData.playerUsedItemDialogue))
@@ -435,14 +496,20 @@ public class BattleManager : MonoBehaviour
 
         yield return new WaitForSeconds(0.95f);
 
-        // Sembunyikan StageInfoBox saat Bullet Hell berlangsung
         if (turnBarrier != null) turnBarrier.SetActive(false);
         if (stageInfoBox != null) stageInfoBox.SetActive(false);
 
+        AccessoryAbilityController acc = FindFirstObjectByType<AccessoryAbilityController>();
+
         if (enemyController != null && playerHeart != null)
+        {
             enemyController.StartAttackPattern(playerHeart.transform);
+            if (acc != null) acc.isEnemyTurnActive = true;
+        }
 
         yield return new WaitForSeconds(enemyTurnDuration);
+
+        if (acc != null) acc.OnEnemyTurnEnded();
 
         if (currentState == BattleState.EnemyTurn)
         {
@@ -474,7 +541,6 @@ public class BattleManager : MonoBehaviour
 
         yield return new WaitForSeconds(0.8f);
 
-        // Wariskan dialog Phase 1 ke Phase 2 jika Phase 2 belum diisi dialog sendiri
         if (phase1Data != null && phase1Data.hasBossDialogue)
         {
             nextPhaseData.hasBossDialogue = true;
@@ -491,7 +557,6 @@ public class BattleManager : MonoBehaviour
                 nextPhaseData.playerUsedItemDialogue = phase1Data.playerUsedItemDialogue;
         }
 
-        // Muat data Phase 2 (Umbral Abomination)
         currentMobData = nextPhaseData;
         if (enemyController != null) enemyController.SetupMob(nextPhaseData);
 
@@ -525,14 +590,18 @@ public class BattleManager : MonoBehaviour
         };
 
         int finalDamage = Mathf.RoundToInt(rawDmg * (1f - reduction));
-        playerHP = Mathf.Max(0, playerHP - finalDamage);
-        playerSanity = Mathf.Max(0, playerSanity - sanityDmg);
+
+        if (playerAttribute != null)
+        {
+            playerAttribute.ModifyHP(-finalDamage);
+            if (sanityDmg > 0) playerAttribute.ModifySanity(-sanityDmg);
+        }
 
         if (playerHeart != null)
             SpawnFloatingDamage(playerHeart.transform.position + Vector3.up * 0.6f, $"-{finalDamage}", Color.red);
         UpdateUI();
 
-        if (playerHP <= 0)
+        if (CurrentHP <= 0f)
         {
             currentState = BattleState.Lost;
             if (enemyController != null) enemyController.StopAttackPattern();
@@ -552,9 +621,9 @@ public class BattleManager : MonoBehaviour
             yield return StartCoroutine(enemyController.PlayDefeatEffect());
 
         int sanityReward = currentMobData != null ? currentMobData.sanityRewardOnDefeat : 0;
-        if (sanityReward > 0)
+        if (sanityReward > 0 && playerAttribute != null)
         {
-            playerSanity = Mathf.Min(playerMaxSanity, playerSanity + sanityReward);
+            playerAttribute.ModifySanity(sanityReward);
             UpdateUI();
         }
 
@@ -578,7 +647,7 @@ public class BattleManager : MonoBehaviour
             : $"Victory!{sanityTextReward} {mobName} dropped nothing.");
     }
 
-    private void SpawnFloatingDamage(Vector3 worldPos, string text, Color color)
+    public void SpawnFloatingDamage(Vector3 worldPos, string text, Color color)
     {
         if (floatingDamagePrefab == null) return;
         FloatingDamageText popup = Instantiate(floatingDamagePrefab, worldPos, Quaternion.identity);
@@ -596,14 +665,8 @@ public class BattleManager : MonoBehaviour
         if (stageActionText != null) stageActionText.text = msg;
     }
 
-    private void UpdateUI()
+    public void UpdateUI()
     {
-        if (hpBar != null) { hpBar.maxValue = playerMaxHP; hpBar.value = playerHP; }
-        if (hpText != null) hpText.text = $"HP: {playerHP}/{playerMaxHP}";
-
-        if (sanityBar != null) { sanityBar.maxValue = playerMaxSanity; sanityBar.value = playerSanity; }
-        if (sanityText != null) sanityText.text = $"Sanity: {playerSanity}/{playerMaxSanity}";
-
         if (accessoryIndicatorText != null)
             accessoryIndicatorText.text = $"Accessory: {equippedAccessory}";
 

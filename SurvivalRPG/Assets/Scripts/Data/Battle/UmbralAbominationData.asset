@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BattleMobData
   mobName: Umbral Abomination
   isBoss: 1
-  enemySprite: {fileID: 0}
-  enemyScale: {x: 1, y: 1}
+  enemySprite: {fileID: 9189561151540758217, guid: 8c49b992aa4447a40be30dffff53a1e9, type: 3}
+  enemyScale: {x: 0.095, y: 0.095}
   maxHP: 1500
   contactDamage: 100
   sanityDamagePerHit: 5
@@ -24,10 +24,20 @@ MonoBehaviour:
   overrideEnvironment: 0
   battleEnvironment: 1
   battleBGM: {fileID: 0}
-  hasBossDialogue: 0
-  battleStartDialogue: 
-  preEnemyTurnDialogues: []
-  playerUsedItemDialogue: 
-  phaseTransitionDialogue: 
+  hasBossDialogue: 1
+  battleStartDialogue: Come, then. Let us end this.
+  preEnemyTurnDialogues:
+  - All that time preparing, and this is the best you brought?
+  - Still reaching for your honey? Don't tell me your nerves are fraying already.
+  - You really just walked into my attic and touched everything, didn't you? Dreadfully
+    poor manners.
+  - Don't look so serious. I've been bored for years; at least let me enjoy the company.
+  - You're swinging like you're still clearing weeds, Bruce. Put a little grace into
+    it.
+  - You fight like someone who really misses his quiet little field. How charming.
+  playerUsedItemDialogue: Go ahead, patch yourself up. I'm far too polite to cut
+    short a good show.
+  phaseTransitionDialogue: Enough... Let us see how you fare against the abyss beneath
+    my throne.
   sanityRewardOnDefeat: 0
   dropTable: []

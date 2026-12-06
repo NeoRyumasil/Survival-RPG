@@ -13,14 +13,22 @@ MonoBehaviour:
   m_Name: LurkWeaverData
   m_EditorClassIdentifier: Assembly-CSharp::BattleMobData
   mobName: LurkWeaver
-  enemySprite: {fileID: 0}
-  enemyScale: {x: 1, y: 1}
+  isBoss: 0
+  enemySprite: {fileID: 21300000, guid: eb20712cfbbe5ca48bfd15a6a37cbb8e, type: 3}
+  enemyScale: {x: 0.3, y: 0.3}
+  spawnOffsetY: -0.5
   maxHP: 200
   contactDamage: 70
   sanityDamagePerHit: 2
   patternMode: 4
-  backgroundSprite: {fileID: 0}
-  backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+  nextPhaseMobData: {fileID: 0}
+  overrideEnvironment: 0
+  battleEnvironment: 1
   battleBGM: {fileID: 0}
+  hasBossDialogue: 0
+  battleStartDialogue: 
+  preEnemyTurnDialogues: []
+  playerUsedItemDialogue: 
+  phaseTransitionDialogue: 
   sanityRewardOnDefeat: 20
   dropTable: []

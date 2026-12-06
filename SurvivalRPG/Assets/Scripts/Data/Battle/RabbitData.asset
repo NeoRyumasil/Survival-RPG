@@ -13,15 +13,24 @@ MonoBehaviour:
   m_Name: RabbitData
   m_EditorClassIdentifier: Assembly-CSharp::BattleMobData
   mobName: Rabbit
-  enemySprite: {fileID: 0}
-  enemyScale: {x: 1, y: 1}
+  isBoss: 0
+  enemySprite: {fileID: 21300000, guid: 35225f10708b73e4f8887054ef6847e1, type: 3}
+  enemyScale: {x: 0.7, y: 0.7}
+  spawnOffsetY: 0
   maxHP: 25
   contactDamage: 20
   sanityDamagePerHit: 0
   patternMode: 1
-  backgroundSprite: {fileID: 0}
-  backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+  nextPhaseMobData: {fileID: 0}
+  overrideEnvironment: 0
+  battleEnvironment: 1
   battleBGM: {fileID: 0}
+  hasBossDialogue: 0
+  battleStartDialogue: 
+  preEnemyTurnDialogues: []
+  playerUsedItemDialogue: 
+  phaseTransitionDialogue: 
+  sanityRewardOnDefeat: 0
   dropTable:
   - itemName: Morsel
     dropChancePercent: 100
