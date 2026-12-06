@@ -88,6 +88,7 @@ namespace Game.Survival.Mob
         private float _nextCollisionBounceTime;
         private bool _isWaitingAtRoamPoint;
         private bool _hasTriggered;
+        private bool _wasPaused;
 
         private void Awake()
         {
@@ -133,7 +134,22 @@ namespace Game.Survival.Mob
 
         private void Update()
         {
-            if (_hasTriggered || IsGameplayPaused())
+            if (Time.timeScale <= 0f || IsGameplayPaused())
+            {
+                _wasPaused = true;
+                _desiredVelocity = Vector2.zero;
+                return;
+            }
+
+            if (_wasPaused)
+            {
+                _wasPaused = false;
+                _stuckCheckTimer = 0f;
+                _roamElapsedTimer = 0f;
+                _lastStuckCheckPosition = _rb != null ? _rb.position : (Vector2)transform.position;
+            }
+
+            if (_hasTriggered)
             {
                 _desiredVelocity = Vector2.zero;
                 return;
@@ -155,6 +171,11 @@ namespace Game.Survival.Mob
 
         private void FixedUpdate()
         {
+            if (Time.timeScale <= 0f)
+            {
+                return;
+            }
+
             if (_hasTriggered || IsGameplayPaused())
             {
                 _rb.linearVelocity = Vector2.zero;
@@ -166,7 +187,7 @@ namespace Game.Survival.Mob
 
         private static bool IsGameplayPaused()
         {
-            return Time.timeScale == 0f
+            return Time.timeScale <= 0f
                 || (InventoryController.Instance != null && InventoryController.Instance.IsOpen);
         }
 

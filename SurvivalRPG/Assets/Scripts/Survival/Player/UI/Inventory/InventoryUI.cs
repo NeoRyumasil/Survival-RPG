@@ -95,6 +95,12 @@ namespace Game.Survival.Player.UI.Inventory
         [Tooltip("TextMeshPro label displaying total Defense stat.")]
         [SerializeField] private TMP_Text _defenseStatText;
 
+        [Tooltip("Optional TextMeshPro label displaying current player Level.")]
+        [SerializeField] private TMP_Text _levelText;
+
+        [Tooltip("Optional TextMeshPro label displaying current player XP progress.")]
+        [SerializeField] private TMP_Text _xpText;
+
         private readonly List<InventorySlotUI> _spawnedSlots = new List<InventorySlotUI>();
         private ItemCategory _activeCategory = ItemCategory.Food;
         private ItemData _hoveredItem;
@@ -174,6 +180,8 @@ namespace Game.Survival.Player.UI.Inventory
                 _playerAttribute.OnStatsChanged += RefreshStatsBox;
                 _playerAttribute.OnHPChanged += HandleHPChanged;
                 _playerAttribute.OnSanityChanged += HandleSanityChanged;
+                _playerAttribute.OnLevelUp += HandleLevelUp;
+                _playerAttribute.OnXPChanged += HandleXPChanged;
             }
 
             RefreshAll();
@@ -192,6 +200,8 @@ namespace Game.Survival.Player.UI.Inventory
                 _playerAttribute.OnStatsChanged -= RefreshStatsBox;
                 _playerAttribute.OnHPChanged -= HandleHPChanged;
                 _playerAttribute.OnSanityChanged -= HandleSanityChanged;
+                _playerAttribute.OnLevelUp -= HandleLevelUp;
+                _playerAttribute.OnXPChanged -= HandleXPChanged;
             }
         }
 
@@ -225,7 +235,7 @@ namespace Game.Survival.Player.UI.Inventory
             Time.timeScale = 1f;
             StoryProgressManager.ResetProgress();
 
-            _playerAttribute?.ResetAttributes();
+            _playerAttribute?.ResetProgress();
             _battleContext?.ClearContext();
 
             if (_resetInventoryOnMainMenu && _playerInventory != null)
@@ -331,6 +341,16 @@ namespace Game.Survival.Player.UI.Inventory
             {
                 _sanityStatText.text = $"Sanity: {Mathf.CeilToInt(current)}/{Mathf.CeilToInt(max)}";
             }
+        }
+
+        private void HandleLevelUp(int newLevel)
+        {
+            RefreshLevelAndXP();
+        }
+
+        private void HandleXPChanged(int currentXP, int xpToNextLevel)
+        {
+            RefreshLevelAndXP();
         }
 
         private void RefreshSlots()
@@ -439,6 +459,28 @@ namespace Game.Survival.Player.UI.Inventory
             if (_defenseStatText != null)
             {
                 _defenseStatText.text = $"Defense: {_playerAttribute.DamageReductionPercent}%";
+            }
+
+            RefreshLevelAndXP();
+        }
+
+        private void RefreshLevelAndXP()
+        {
+            if (_playerAttribute == null)
+            {
+                return;
+            }
+
+            if (_levelText != null)
+            {
+                _levelText.text = $"Lv. {_playerAttribute.CurrentLevel}";
+            }
+
+            if (_xpText != null)
+            {
+                _xpText.text = _playerAttribute.CurrentLevel >= PlayerAttribute.MaxLevel
+                    ? "XP: MAX"
+                    : $"XP: {_playerAttribute.CurrentXP} / {_playerAttribute.XPToNextLevel}";
             }
         }
 

@@ -131,6 +131,7 @@ namespace Game.Survival
             RecordDefeatedQuestMob(defeatedMob);
 
             string mobName = defeatedMob != null ? defeatedMob.MobName : "Unknown Mob";
+            AwardMobXP(defeatedMob, mobName);
             List<string> droppedItems = AwardMobDrops(defeatedMob);
 
             if (droppedItems.Count > 0)
@@ -141,6 +142,38 @@ namespace Game.Survival
             {
                 Debug.Log($"[OverworldReturn] Victory against {mobName}! No items dropped.");
             }
+        }
+
+        private void AwardMobXP(MobData defeatedMob, string mobName)
+        {
+            if (defeatedMob == null)
+            {
+                return;
+            }
+
+            if (_playerAttribute == null)
+            {
+                Debug.LogWarning($"[OverworldReturn] PlayerAttribute is not assigned; skipped XP reward for defeating {mobName}.", this);
+                return;
+            }
+
+            int levelBefore = _playerAttribute.CurrentLevel;
+            int xpDrop = PlayerAttribute.CalculateMobXPDrop(
+                defeatedMob.MaxHP,
+                defeatedMob.AttackDamage,
+                defeatedMob.SanityDamagePerHit);
+
+            _playerAttribute.AddXP(xpDrop);
+
+            string xpProgress = _playerAttribute.CurrentLevel >= PlayerAttribute.MaxLevel
+                ? "MAX"
+                : $"{_playerAttribute.CurrentXP}/{_playerAttribute.XPToNextLevel}";
+
+            string levelStatus = _playerAttribute.CurrentLevel > levelBefore
+                ? $"LEVEL UP! Lv. {levelBefore} -> Lv. {_playerAttribute.CurrentLevel}"
+                : $"Lv. {_playerAttribute.CurrentLevel}";
+
+            Debug.Log($"[OverworldReturn] Gained +{xpDrop} XP from {mobName} | {levelStatus} (XP: {xpProgress}).");
         }
 
         private static void RecordDefeatedQuestMob(MobData defeatedMob)

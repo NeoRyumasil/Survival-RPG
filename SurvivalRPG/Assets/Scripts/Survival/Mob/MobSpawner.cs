@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Game.Survival.Cycle;
 using UnityEngine;
@@ -109,6 +110,7 @@ namespace Game.Survival.Mob
         private readonly List<ActiveMobRecord> _activeMobs = new List<ActiveMobRecord>();
         private readonly List<Transform> _spawnPointBag = new List<Transform>();
         private float _spawnTimer = 0f;
+        private bool _isReadyToSpawn;
 
         private void Reset()
         {
@@ -153,8 +155,23 @@ namespace Game.Survival.Mob
         private void Start()
         {
             _spawnTimer = 0f;
+            _isReadyToSpawn = false;
+            StartCoroutine(InitialSpawnRoutine());
+        }
 
-            if (_spawnOnStart && _dayCycleManager != null && !_dayCycleManager.IsPaused)
+        private IEnumerator InitialSpawnRoutine()
+        {
+            yield return new WaitForFixedUpdate();
+
+            while (Time.timeScale <= 0f || (_dayCycleManager != null && _dayCycleManager.IsPaused))
+            {
+                yield return null;
+            }
+
+            Physics2D.SyncTransforms();
+            _isReadyToSpawn = true;
+
+            if (_spawnOnStart && _dayCycleManager != null && !_dayCycleManager.IsPaused && Time.timeScale > 0f)
             {
                 TrySpawnMob(_dayCycleManager.CurrentPhase);
             }
@@ -162,7 +179,7 @@ namespace Game.Survival.Mob
 
         private void Update()
         {
-            if (_dayCycleManager == null || _dayCycleManager.IsPaused || !HasValidConfiguration())
+            if (!_isReadyToSpawn || Time.timeScale <= 0f || _dayCycleManager == null || _dayCycleManager.IsPaused || !HasValidConfiguration())
             {
                 return;
             }
