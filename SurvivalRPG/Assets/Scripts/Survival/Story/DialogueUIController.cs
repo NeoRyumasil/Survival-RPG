@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Game.Survival.Cycle;
+using Game.Survival.Player.Inventory;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -573,7 +574,9 @@ namespace Game.Survival.Story
                 return;
             }
 
-            if (_pauseTimeDuringDialogue)
+            bool isInventoryOpen = InventoryController.Instance != null && InventoryController.Instance.IsOpen;
+
+            if (_pauseTimeDuringDialogue && !isInventoryOpen)
             {
                 Time.timeScale = _previousTimeScale;
             }
@@ -583,12 +586,12 @@ namespace Game.Survival.Story
                 _hudRoot.SetActive(true);
             }
 
-            if (_dayCycleManager != null && !_wasDayCyclePausedBeforeDialogue)
+            if (_dayCycleManager != null && !_wasDayCyclePausedBeforeDialogue && !isInventoryOpen)
             {
                 _dayCycleManager.Resume();
             }
 
-            if (_playerMovement != null && _wasMovementEnabledBeforeDialogue)
+            if (_playerMovement != null && _wasMovementEnabledBeforeDialogue && !isInventoryOpen)
             {
                 _playerMovement.SetMovementEnabled(true);
             }

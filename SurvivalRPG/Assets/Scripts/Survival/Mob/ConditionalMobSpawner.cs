@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using Game.Data.Shared.Player;
+using Game.Survival.Audio;
 using Game.Survival.Cycle;
 using UnityEngine;
 
@@ -91,6 +93,7 @@ namespace Game.Survival.Mob
         private readonly List<GameObject> _activeMobs = new List<GameObject>();
         private float _spawnTimer;
         private bool _isSubscribed;
+        private bool _isReadyToSpawn;
 
         public int ActiveMobCount => _activeMobs.Count;
 
@@ -103,6 +106,21 @@ namespace Game.Survival.Mob
         {
             ResolveMissingReferences();
             _spawnTimer = 0f;
+            _isReadyToSpawn = false;
+            StartCoroutine(InitializeSpawnerRoutine());
+        }
+
+        private IEnumerator InitializeSpawnerRoutine()
+        {
+            yield return new WaitForFixedUpdate();
+
+            while (Time.timeScale <= 0f || (_dayCycleManager != null && _dayCycleManager.IsPaused))
+            {
+                yield return null;
+            }
+
+            Physics2D.SyncTransforms();
+            _isReadyToSpawn = true;
         }
 
         private void OnValidate()
@@ -133,7 +151,7 @@ namespace Game.Survival.Mob
 
         private void Update()
         {
-            if (_dayCycleManager != null && _dayCycleManager.IsPaused)
+            if (!_isReadyToSpawn || Time.timeScale <= 0f || (_dayCycleManager != null && _dayCycleManager.IsPaused))
             {
                 return;
             }
@@ -337,6 +355,11 @@ namespace Game.Survival.Mob
             Vector3 worldPos = new Vector3(validPos.x, validPos.y, 0f);
             GameObject spawned = Instantiate(_mobPrefab, worldPos, Quaternion.identity, _mobContainer);
             _activeMobs.Add(spawned);
+
+            if (_conditionType == SpawnConditionType.SanityAtOrBelow)
+            {
+                SurvivalAudioManager.Instance?.PlayRandomMonsterGrowl();
+            }
         }
 
         private bool TryGetOriginPosition(out Vector2 origin)

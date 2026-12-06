@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: PlayerAttribute
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.Shared.Player.PlayerAttribute
   _maxHP: 100
-  _currentHP: 64
+  _currentHP: 100
   _maxSanity: 100
-  _currentSanity: 5
+  _currentSanity: 100
+  _currentLevel: 1
+  _currentXP: 0
   _baseAttack: 10
   _baseDefense: 5
   _weaponAttackBonus: 0
