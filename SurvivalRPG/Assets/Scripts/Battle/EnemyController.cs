@@ -46,10 +46,10 @@ public class EnemyController : MonoBehaviour
     [HideInInspector] public int currentHP;
 
     private SpriteRenderer spriteRenderer;
+    private Collider2D enemyCollider;
     private Coroutine attackCoroutine;
     private int patternIndex = 0;
     private bool unlockedKeeperPattern4 = false;
-
     private readonly List<GameObject> activeHazardObjects = new List<GameObject>();
     private GameObject activeBlackoutOverlay;
 
@@ -68,6 +68,30 @@ public class EnemyController : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
 
+        enemyCollider = GetComponent<Collider2D>();
+        if (enemyCollider == null)
+        {
+            CircleCollider2D col = gameObject.AddComponent<CircleCollider2D>();
+            col.radius = 0.45f;
+            enemyCollider = col;
+        }
+        enemyCollider.isTrigger = true;
+        enemyCollider.enabled = false;
+
+        if (!TryGetComponent(out Rigidbody2D rb))
+        {
+            rb = gameObject.AddComponent<Rigidbody2D>();
+        }
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.simulated = true;
+        rb.useFullKinematicContacts = true;
+
+        if (!TryGetComponent(out PersistentHazardTag _))
+        {
+            gameObject.AddComponent<PersistentHazardTag>();
+        }
+        gameObject.tag = "Bullet";
+
         if (accessoryController == null)
             accessoryController = FindFirstObjectByType<AccessoryAbilityController>();
 
@@ -75,7 +99,6 @@ public class EnemyController : MonoBehaviour
         poolObj.transform.SetParent(transform.parent, false);
         poolContainer = poolObj.transform;
 
-        // Alokasikan 90 peluru di awal agar tidak memakan memori/GC saat bullet hell
         PrewarmBulletPool(90);
     }
 
@@ -378,6 +401,8 @@ public class EnemyController : MonoBehaviour
 
     public void StopAttackPattern()
     {
+        if (enemyCollider != null) enemyCollider.enabled = false;
+
         if (attackCoroutine != null)
         {
             StopCoroutine(attackCoroutine);
@@ -514,6 +539,7 @@ public class EnemyController : MonoBehaviour
             yield return StartCoroutine(SmoothMoveTo(recoilPos1, 0.22f));
             DestroyHazardObject(line1);
             if (spriteRenderer != null) spriteRenderer.color = Color.white;
+            if (enemyCollider != null) enemyCollider.enabled = true;
 
             float t1 = 0f;
             while (t1 < 0.38f)
@@ -523,6 +549,7 @@ public class EnemyController : MonoBehaviour
                 transform.position = ClampInsideArena(transform.position + (Vector3)(dir1 * (spd * Time.deltaTime)));
                 yield return null;
             }
+            if (enemyCollider != null) enemyCollider.enabled = false;
 
             elapsed += Time.time - comboStart;
             if (elapsed >= attackDuration || playerTarget == null) break;
@@ -544,6 +571,7 @@ public class EnemyController : MonoBehaviour
             yield return StartCoroutine(SmoothMoveTo(recoilPos2, 0.20f));
             DestroyHazardObject(line2);
             if (spriteRenderer != null) spriteRenderer.color = Color.white;
+            if (enemyCollider != null) enemyCollider.enabled = true;
 
             float t2 = 0f;
             while (t2 < 0.40f)
@@ -553,9 +581,7 @@ public class EnemyController : MonoBehaviour
                 transform.position = ClampInsideArena(transform.position + (Vector3)(dir2 * (spd * Time.deltaTime)));
                 yield return null;
             }
-
-            yield return new WaitForSeconds(0.12f);
-            elapsed += Time.time - secondStart;
+            if (enemyCollider != null) enemyCollider.enabled = false;
         }
 
         if (defaultAnchor != null)
@@ -594,6 +620,7 @@ public class EnemyController : MonoBehaviour
 
             DestroyHazardObject(telegraph);
             if (spriteRenderer != null) spriteRenderer.color = Color.white;
+            if (enemyCollider != null) enemyCollider.enabled = true;
 
             float dashDuration = 0.48f;
             float t = 0f;
@@ -604,6 +631,9 @@ public class EnemyController : MonoBehaviour
                 transform.position = ClampInsideArena(transform.position + (Vector3)(dashDir * (speed * Time.deltaTime)));
                 yield return null;
             }
+
+            if (enemyCollider != null) enemyCollider.enabled = false;
+            // -----------------------------------
 
             yield return new WaitForSeconds(0.18f);
             elapsed += Time.time - cycleStart;
@@ -674,6 +704,7 @@ public class EnemyController : MonoBehaviour
             DestroyHazardObject(lineLeft);
             DestroyHazardObject(lineRight);
             SetPackTint(Color.white);
+            if (enemyCollider != null) enemyCollider.enabled = true;
 
             float dashTime = 0.62f;
             float t = 0f;
@@ -688,6 +719,8 @@ public class EnemyController : MonoBehaviour
                 yield return null;
             }
 
+            if (enemyCollider != null) enemyCollider.enabled = false;
+            
             ClearAllHazards();
             yield return new WaitForSeconds(0.20f);
             elapsed += Time.time - waveStart;

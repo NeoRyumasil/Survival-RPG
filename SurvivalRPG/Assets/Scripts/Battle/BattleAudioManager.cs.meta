@@ -1,2 +1,28 @@
 fileFormatVersion: 2
 guid: d87688ce8c47faf4a83e7f214e1bda32
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - bgmNormalBattle: {fileID: 8300000, guid: 4190824712655ba47a2de4d4fc6cbc67, type: 3}
+  - bgmSanityBattle: {fileID: 8300000, guid: 4190824712655ba47a2de4d4fc6cbc67, type: 3}
+  - bgmBossPhase1: {fileID: 8300000, guid: 4190824712655ba47a2de4d4fc6cbc67, type: 3}
+  - bgmBossPhase2: {fileID: 8300000, guid: 4190824712655ba47a2de4d4fc6cbc67, type: 3}
+  - bgmVictory: {instanceID: 0}
+  - sfxBasicSlash: {instanceID: 0}
+  - sfxShadowStrike: {instanceID: 0}
+  - sfxDeliriumWhip: {instanceID: 0}
+  - sfxTumorCharge: {instanceID: 0}
+  - sfxTumorExplode: {instanceID: 0}
+  - sfxPlayerHit: {instanceID: 0}
+  - sfxFreeHitBlock: {instanceID: 0}
+  - sfxAccessoryActivate: {instanceID: 0}
+  - sfxTimeStop: {instanceID: 0}
+  - sfxConeErase: {instanceID: 0}
+  - sfxUseItem: {instanceID: 0}
+  - sfxBossDialogue: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
