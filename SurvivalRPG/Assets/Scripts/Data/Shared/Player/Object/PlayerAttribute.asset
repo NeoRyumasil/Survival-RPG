@@ -16,5 +16,8 @@ MonoBehaviour:
   _currentHP: 100
   _maxSanity: 100
   _currentSanity: 100
+  _currentLevel: 1
+  _currentXP: 0
   _baseAttack: 10
   _baseDefense: 5
+  _weaponAttackBonus: 0

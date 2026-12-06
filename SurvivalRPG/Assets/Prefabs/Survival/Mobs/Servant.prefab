@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6511224255223258632}
   - component: {fileID: 456620453202132022}
   - component: {fileID: -8166500251206244333}
+  - component: {fileID: 7816022203785443093}
   m_Layer: 0
   m_Name: Servant
   m_TagString: Untagged
@@ -130,8 +131,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.14010763, y: -1.3980455}
-  m_Radius: 2.3836641
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 3.4
 --- !u!50 &8615159249366823427
 Rigidbody2D:
   serializedVersion: 5
@@ -222,3 +223,49 @@ MonoBehaviour:
   _facesRightByDefault: 0
   _movementThreshold: 0.05
   _autoReadMovement: 1
+--- !u!61 &7816022203785443093
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8162512094657148115}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.22982824, y: -1.8130893}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.2266667, y: 5.845333}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.9498434, y: 1.7084253}
+  m_EdgeRadius: 0

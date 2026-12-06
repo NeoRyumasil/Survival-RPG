@@ -4,8 +4,10 @@ using Game.Data.Shared.Consumables;
 using Game.Data.Shared.Equipments;
 using Game.Data.Shared.Player;
 using Game.Survival.Player.Inventory;
+using Game.Survival.Story;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Game.Survival.Player.UI.Inventory
@@ -41,8 +43,24 @@ namespace Game.Survival.Player.UI.Inventory
         [Tooltip("Tab button displaying Armor items.")]
         [SerializeField] private Button _armorTabButton;
 
-        [Tooltip("Tab button for Options (placeholder).")]
+        [Tooltip("Tab button for Options.")]
         [SerializeField] private Button _optionsTabButton;
+
+        [Header("Options Tab")]
+        [Tooltip("Panel shown when the Options tab is active (contains the Back to Main Menu button).")]
+        [SerializeField] private GameObject _optionsPanel;
+
+        [Tooltip("Button inside the Options panel that returns the player to the Main Menu scene.")]
+        [SerializeField] private Button _backToMainMenuButton;
+
+        [Tooltip("Name of the Main Menu scene to load when Back to Main Menu is pressed.")]
+        [SerializeField] private string _mainMenuSceneName = "MainMenu";
+
+        [Tooltip("Optional BattleContext to clear when returning to the Main Menu.")]
+        [SerializeField] private BattleContext _battleContext;
+
+        [Tooltip("When enabled, clears PlayerInventory slots and equipped gear when returning to the Main Menu.")]
+        [SerializeField] private bool _resetInventoryOnMainMenu = false;
 
         [Header("Equipped Box")]
         [Tooltip("TextMeshPro label displaying the currently equipped weapon name.")]
@@ -77,6 +95,12 @@ namespace Game.Survival.Player.UI.Inventory
         [Tooltip("TextMeshPro label displaying total Defense stat.")]
         [SerializeField] private TMP_Text _defenseStatText;
 
+        [Tooltip("Optional TextMeshPro label displaying current player Level.")]
+        [SerializeField] private TMP_Text _levelText;
+
+        [Tooltip("Optional TextMeshPro label displaying current player XP progress.")]
+        [SerializeField] private TMP_Text _xpText;
+
         private readonly List<InventorySlotUI> _spawnedSlots = new List<InventorySlotUI>();
         private ItemCategory _activeCategory = ItemCategory.Food;
         private ItemData _hoveredItem;
@@ -108,6 +132,11 @@ namespace Game.Survival.Player.UI.Inventory
             {
                 _optionsTabButton.onClick.AddListener(HandleOptionsTabClicked);
             }
+
+            if (_backToMainMenuButton != null)
+            {
+                _backToMainMenuButton.onClick.AddListener(BackToMainMenu);
+            }
         }
 
         private void OnDestroy()
@@ -131,6 +160,11 @@ namespace Game.Survival.Player.UI.Inventory
             {
                 _optionsTabButton.onClick.RemoveListener(HandleOptionsTabClicked);
             }
+
+            if (_backToMainMenuButton != null)
+            {
+                _backToMainMenuButton.onClick.RemoveListener(BackToMainMenu);
+            }
         }
 
         private void OnEnable()
@@ -146,6 +180,8 @@ namespace Game.Survival.Player.UI.Inventory
                 _playerAttribute.OnStatsChanged += RefreshStatsBox;
                 _playerAttribute.OnHPChanged += HandleHPChanged;
                 _playerAttribute.OnSanityChanged += HandleSanityChanged;
+                _playerAttribute.OnLevelUp += HandleLevelUp;
+                _playerAttribute.OnXPChanged += HandleXPChanged;
             }
 
             RefreshAll();
@@ -164,6 +200,8 @@ namespace Game.Survival.Player.UI.Inventory
                 _playerAttribute.OnStatsChanged -= RefreshStatsBox;
                 _playerAttribute.OnHPChanged -= HandleHPChanged;
                 _playerAttribute.OnSanityChanged -= HandleSanityChanged;
+                _playerAttribute.OnLevelUp -= HandleLevelUp;
+                _playerAttribute.OnXPChanged -= HandleXPChanged;
             }
         }
 
@@ -177,14 +215,51 @@ namespace Game.Survival.Player.UI.Inventory
             _isOptionsTabActive = false;
             _activeCategory = category;
             _hoveredItem = null;
+            UpdateOptionsPanelVisibility();
             RefreshSlots();
         }
 
         public void RefreshAll()
         {
+            UpdateOptionsPanelVisibility();
             RefreshSlots();
             RefreshEquippedBox();
             RefreshStatsBox();
+        }
+
+        /// <summary>
+        /// Restores normal time scale, resets persistent survival/story progress, and loads the Main Menu scene.
+        /// </summary>
+        public void BackToMainMenu()
+        {
+            Time.timeScale = 1f;
+            StoryProgressManager.ResetProgress();
+
+            _playerAttribute?.ResetProgress();
+            _battleContext?.ClearContext();
+
+            if (_resetInventoryOnMainMenu && _playerInventory != null)
+            {
+                _playerInventory.ClearInventory();
+                _playerAttribute?.UpdateEquipmentStats(null, null);
+            }
+
+            if (string.IsNullOrWhiteSpace(_mainMenuSceneName))
+            {
+                Debug.LogWarning("[InventoryUI] Main Menu scene name is empty.", this);
+                return;
+            }
+
+            if (Application.CanStreamedLevelBeLoaded(_mainMenuSceneName))
+            {
+                SceneManager.LoadScene(_mainMenuSceneName);
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"[InventoryUI] Main Menu scene '{_mainMenuSceneName}' is not in Build Settings; cannot load scene.",
+                    this);
+            }
         }
 
         public void ShowItemDetails(ItemData item)
@@ -266,6 +341,16 @@ namespace Game.Survival.Player.UI.Inventory
             {
                 _sanityStatText.text = $"Sanity: {Mathf.CeilToInt(current)}/{Mathf.CeilToInt(max)}";
             }
+        }
+
+        private void HandleLevelUp(int newLevel)
+        {
+            RefreshLevelAndXP();
+        }
+
+        private void HandleXPChanged(int currentXP, int xpToNextLevel)
+        {
+            RefreshLevelAndXP();
         }
 
         private void RefreshSlots()
@@ -375,6 +460,28 @@ namespace Game.Survival.Player.UI.Inventory
             {
                 _defenseStatText.text = $"Defense: {_playerAttribute.DamageReductionPercent}%";
             }
+
+            RefreshLevelAndXP();
+        }
+
+        private void RefreshLevelAndXP()
+        {
+            if (_playerAttribute == null)
+            {
+                return;
+            }
+
+            if (_levelText != null)
+            {
+                _levelText.text = $"Lv. {_playerAttribute.CurrentLevel}";
+            }
+
+            if (_xpText != null)
+            {
+                _xpText.text = _playerAttribute.CurrentLevel >= PlayerAttribute.MaxLevel
+                    ? "XP: MAX"
+                    : $"XP: {_playerAttribute.CurrentXP} / {_playerAttribute.XPToNextLevel}";
+            }
         }
 
         private static string FormatEffectText(ItemData item)
@@ -477,7 +584,24 @@ namespace Game.Survival.Player.UI.Inventory
             _hoveredItem = null;
             ClearSpawnedSlots();
             ShowItemDetails(null);
-            Debug.Log("Options tab clicked");
+            UpdateOptionsPanelVisibility();
+        }
+
+        private void UpdateOptionsPanelVisibility()
+        {
+            if (_optionsPanel != null)
+            {
+                _optionsPanel.SetActive(_isOptionsTabActive);
+            }
+
+            if (_slotContainer != null)
+            {
+                bool optionsInsideSlotContainer = _optionsPanel != null && _optionsPanel.transform.IsChildOf(_slotContainer);
+                if (!optionsInsideSlotContainer)
+                {
+                    _slotContainer.gameObject.SetActive(!_isOptionsTabActive);
+                }
+            }
         }
     }
 }

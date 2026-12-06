@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Survival.Player.Inventory;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -98,10 +99,10 @@ namespace Game.Survival.Story
 
         private void Update()
         {
-            bool dialogueActive = IsDialogueActive();
-            SetInteractPromptVisible(_isPlayerInRange && !dialogueActive);
+            bool interactionBlocked = IsDialogueActive() || IsGameplayPaused();
+            SetInteractPromptVisible(_isPlayerInRange && !interactionBlocked);
 
-            if (!_isPlayerInRange || dialogueActive)
+            if (!_isPlayerInRange || interactionBlocked)
             {
                 return;
             }
@@ -110,6 +111,12 @@ namespace Game.Survival.Story
             {
                 Interact();
             }
+        }
+
+        private static bool IsGameplayPaused()
+        {
+            return Time.timeScale == 0f
+                || (InventoryController.Instance != null && InventoryController.Instance.IsOpen);
         }
 
         private void OnTriggerEnter2D(Collider2D other)
