@@ -7,6 +7,14 @@ namespace Game.Survival.Player
 {
     public class PlayerSanityController : MonoBehaviour
     {
+        private static bool s_sessionInitialized;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            s_sessionInitialized = false;
+        }
+
         [Header("References")]
         [Tooltip("Shared PlayerAttribute ScriptableObject holding runtime HP and Sanity.")]
         [SerializeField] private PlayerAttribute _playerAttribute;
@@ -22,7 +30,7 @@ namespace Game.Survival.Player
         [SerializeField, Min(0f)] private float _nightDrainPerMinute = 7f;
 
         [Header("Initialization")]
-        [Tooltip("Resets PlayerAttribute HP and Sanity to Max on Start (useful for TestScene runs).")]
+        [Tooltip("Resets PlayerAttribute HP and Sanity to Max once on initial session start.")]
         [SerializeField] private bool _resetAttributesOnStart = true;
 
         [Header("Low Sanity Audio")]
@@ -72,8 +80,9 @@ namespace Game.Survival.Player
         {
             _drainTimer = 0f;
 
-            if (_resetAttributesOnStart && _playerAttribute != null)
+            if (_resetAttributesOnStart && _playerAttribute != null && !s_sessionInitialized)
             {
+                s_sessionInitialized = true;
                 _playerAttribute.ResetAttributes();
             }
 

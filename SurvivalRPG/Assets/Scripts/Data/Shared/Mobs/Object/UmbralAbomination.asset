@@ -31,4 +31,4 @@ MonoBehaviour:
     _bossPhase: 2
     _spawnNearPlayer: 0
   _nextPhaseMobData: {fileID: 0}
-  _sprite: {fileID: 0}
+  _sprite: {fileID: 9189561151540758217, guid: 8c49b992aa4447a40be30dffff53a1e9, type: 3}

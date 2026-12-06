@@ -130,6 +130,24 @@ namespace Game.Survival
         {
             RecordDefeatedQuestMob(defeatedMob);
 
+            // Hapus mob di titik kembali player agar tidak langsung memicu battle ulang
+            if (_playerTransform != null)
+            {
+                Collider2D[] nearby = Physics2D.OverlapCircleAll(_playerTransform.position, 1.5f);
+                for (int i = 0; i < nearby.Length; i++)
+                {
+                    if (nearby[i] != null && nearby[i].TryGetComponent(out MobController mobCtrl))
+                    {
+                        Destroy(mobCtrl.gameObject);
+                    }
+                }
+            }
+
+            if (_fleeInvulnerabilityDuration > 0f)
+            {
+                StartCoroutine(ApplyFleeGracePeriod(Mathf.Max(2.5f, _fleeInvulnerabilityDuration)));
+            }
+
             string mobName = defeatedMob != null ? defeatedMob.MobName : "Unknown Mob";
             AwardMobXP(defeatedMob, mobName);
             List<string> droppedItems = AwardMobDrops(defeatedMob);
@@ -220,33 +238,47 @@ namespace Game.Survival
         private List<string> AwardMobDrops(MobData defeatedMob)
         {
             List<string> awarded = new List<string>();
-
-            if (defeatedMob == null || _playerInventory == null || _mobDropTable == null || _mobDropTable.Count == 0)
-            {
-                return awarded;
-            }
+            if (defeatedMob == null || _playerInventory == null) return awarded;
 
             float lootBonusPercent = _playerAttribute != null ? _playerAttribute.LootDropBonusPercent : 0f;
 
-            for (int i = 0; i < _mobDropTable.Count; i++)
+            // 1. Baca langsung dari MobData.LootTable
+            if (defeatedMob.LootTable != null)
             {
-                MobDropEntry entry = _mobDropTable[i];
-                if (entry == null || entry.Mob != defeatedMob || entry.DropItem == null || entry.Quantity <= 0)
+                for (int i = 0; i < defeatedMob.LootTable.Count; i++)
                 {
-                    continue;
-                }
+                    MobLootEntry entry = defeatedMob.LootTable[i];
+                    if (entry == null || entry.Item == null || entry.MaxQty <= 0) continue;
 
-                float effectiveChance = Mathf.Clamp(entry.BaseDropChancePercent + lootBonusPercent, 0f, 100f);
-                if (effectiveChance <= 0f)
-                {
-                    continue;
-                }
+                    float effectiveChance = Mathf.Clamp(entry.DropChance + lootBonusPercent, 0f, 100f);
+                    if (effectiveChance <= 0f) continue;
 
-                float roll = Random.Range(0f, 100f);
-                if (roll <= effectiveChance)
+                    if (Random.Range(0f, 100f) <= effectiveChance)
+                    {
+                        int qty = Random.Range(entry.MinQty, entry.MaxQty + 1);
+                        _playerInventory.AddItem(entry.Item, qty);
+                        awarded.Add($"{entry.Item.ItemName} x{qty} ({effectiveChance:0.##}%)");
+                    }
+                }
+            }
+
+            // 2. Tetap dukung tabel drop manual di Inspector OverworldReturnHandler jika diisi
+            if (_mobDropTable != null)
+            {
+                for (int i = 0; i < _mobDropTable.Count; i++)
                 {
-                    _playerInventory.AddItem(entry.DropItem, entry.Quantity);
-                    awarded.Add($"{entry.DropItem.ItemName} x{entry.Quantity} ({effectiveChance:0.##}%)");
+                    MobDropEntry entry = _mobDropTable[i];
+                    if (entry == null || entry.Mob != defeatedMob || entry.DropItem == null || entry.Quantity <= 0)
+                        continue;
+
+                    float effectiveChance = Mathf.Clamp(entry.BaseDropChancePercent + lootBonusPercent, 0f, 100f);
+                    if (effectiveChance <= 0f) continue;
+
+                    if (Random.Range(0f, 100f) <= effectiveChance)
+                    {
+                        _playerInventory.AddItem(entry.DropItem, entry.Quantity);
+                        awarded.Add($"{entry.DropItem.ItemName} x{entry.Quantity} ({effectiveChance:0.##}%)");
+                    }
                 }
             }
 

@@ -9208,6 +9208,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38d0cb34ca206204fb0c90d0bd2543a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleManager
+  battleContext: {fileID: 11400000, guid: 1c78fcef9bc41e647bf79597138fca2a, type: 2}
+  playerInventory: {fileID: 11400000, guid: bd8c020258e2ed8478437e03ef86fe0d, type: 2}
+  survivalSceneName: SurvivalScene
+  mobDataPresets:
+  - {fileID: 11400000, guid: 7f52157226db5114399c4fdb3445ebb4, type: 2}
+  - {fileID: 11400000, guid: b788846f0ca215547a5fd6585ddb891a, type: 2}
+  - {fileID: 11400000, guid: 8066af36d26598a40b0e56d8c703277d, type: 2}
+  - {fileID: 11400000, guid: d7504c77f8bd22440b8321adf236c43e, type: 2}
+  - {fileID: 11400000, guid: 78cf5c1d73b68c34ab82a50a11cf6bd8, type: 2}
+  - {fileID: 11400000, guid: f02c8c2870647ae40b18cee49a292800, type: 2}
+  - {fileID: 11400000, guid: e8b044ef651bec541a9d56d32e5999d4, type: 2}
+  - {fileID: 11400000, guid: b12e7b1b8ee52624fa9d90bc57984a7b, type: 2}
   playerAttribute: {fileID: 11400000, guid: a3706cdd444d74645b6f7e7a395ed9f1, type: 2}
   currentState: 0
   enemyTurnDuration: 7

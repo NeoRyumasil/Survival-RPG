@@ -483,7 +483,7 @@ namespace Game.Survival.Mob
 
             if (_loadSceneOnTouch && !string.IsNullOrWhiteSpace(_battleSceneName))
             {
-                SceneManager.LoadScene(_battleSceneName);
+                SceneManager.LoadSceneAsync(_battleSceneName);
             }
         }
 

@@ -203,10 +203,15 @@ public class EnemyController : MonoBehaviour
         unlockedKeeperPattern4 = false;
 
         if (spriteRenderer != null)
-        {
-            if (data.enemySprite != null) spriteRenderer.sprite = data.enemySprite;
-            spriteRenderer.color = Color.white;
-        }
+     {
+         spriteRenderer.enabled = true;
+         if (data.enemySprite != null)
+         {
+             if (TryGetComponent(out Animator anim)) anim.enabled = false;
+             spriteRenderer.sprite = data.enemySprite;
+         }
+         spriteRenderer.color = Color.white;
+     }
 
         transform.localScale = new Vector3(data.enemyScale.x, data.enemyScale.y, 1f);
         if (defaultAnchor != null) transform.position = GetAnchorPosition();

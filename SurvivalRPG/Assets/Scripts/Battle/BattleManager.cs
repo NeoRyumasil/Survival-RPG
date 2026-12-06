@@ -4,6 +4,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Game.Data.Shared.Player;
+using Game.Data.Shared;
+using Game.Data.Shared.Equipments;
+using Game.Data.Shared.Mobs;
+using UnityEngine.SceneManagement;
 
 public enum BattleState { PlayerTurn, EnemyTurn, PhaseTransition, Won, Lost }
 public enum BattleEnvironment { Grassy, Void, Ocean }
@@ -12,6 +16,13 @@ public enum AccessoryType { None, RabbitsFoot, NightPlate, TentacleScarf, WatchA
 public class BattleManager : MonoBehaviour
 {
     public static BattleManager Instance { get; private set; }
+
+    [Header("Survival Integration")]
+    public BattleContext battleContext;
+    public PlayerInventory playerInventory;
+    public string survivalSceneName = "SurvivalScene";
+    [Tooltip("Masukkan semua asset BattleMobData (BeeData, RabbitData, dll) agar sprite, BGM, & dialog dipakai otomatis.")]
+    public List<BattleMobData> mobDataPresets = new List<BattleMobData>();
 
     [Header("Shared Player Data (Sama dengan SurvivalScene)")]
     public PlayerAttribute playerAttribute;
@@ -70,6 +81,8 @@ public class BattleManager : MonoBehaviour
     public FloatingDamageText floatingDamagePrefab;
 
     private Coroutine bossDialogueCoroutine;
+    private bool isExecutingSkill = false;
+    private bool isReturningToSurvival = false;
 
     private float CurrentHP => playerAttribute != null ? playerAttribute.CurrentHP : 100f;
     private float MaxHP => playerAttribute != null ? playerAttribute.MaxHP : 100f;
@@ -83,11 +96,19 @@ public class BattleManager : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
         if (battleBoxGroup != null) battleBoxGroup.SetActive(true);
         if (bossDialogueBox != null) bossDialogueBox.SetActive(false);
+
+        SyncPlayerDataFromSurvival();
         ApplyEnvironment(currentEnvironment);
 
-        if (currentMobData != null)
+        if (battleContext != null && battleContext.ActiveMob != null)
+        {
+            BattleMobData runtimeMob = ResolveEncounterMobData(battleContext.ActiveMob);
+            LoadEncounter(runtimeMob);
+        }
+        else if (currentMobData != null)
         {
             LoadEncounter(currentMobData);
         }
@@ -96,9 +117,6 @@ public class BattleManager : MonoBehaviour
             UpdateUI();
             StartPlayerTurn();
         }
-        AccessoryAbilityController startAcc = FindFirstObjectByType<AccessoryAbilityController>();
-        if (startAcc != null)
-            startAcc.InitializeBattleAccessory(startAcc.equippedAccessory, startAcc.hasDarkSwordEquipped);
     }
 
     private void Update()
@@ -107,9 +125,151 @@ public class BattleManager : MonoBehaviour
             playerAttribute != null &&
            (equippedAccessory == AccessoryType.NightPlate || equippedAccessory == AccessoryType.TentacleScarf))
         {
-            // Mengurangi Sanity secara halus (0.1/detik) dan otomatis memperbarui Badge UI
             playerAttribute.ModifySanity(-0.1f * Time.deltaTime);
         }
+    }
+
+    // --- SURVIVAL DATA SYNC ---
+    private void SyncPlayerDataFromSurvival()
+    {
+        if (playerAttribute != null)
+        {
+            playerLevel = playerAttribute.CurrentLevel;
+        }
+
+        AccessoryAbilityController accCtrl = FindFirstObjectByType<AccessoryAbilityController>();
+        bool hasDarkSword = false;
+
+        if (playerInventory != null)
+        {
+            WeaponData weapon = playerInventory.EquippedWeapon;
+            ArmorData armor = playerInventory.EquippedArmor;
+
+            playerAttribute?.UpdateEquipmentStats(weapon, armor);
+
+            if (weapon != null)
+            {
+                equippedWeaponName = weapon.ItemName;
+                weaponAtk = Mathf.RoundToInt(weapon.AttackBonus);
+                skillMultiplier = weapon.SkillMultiplier;
+                hasDarkSword = weapon.ItemName.IndexOf("dark", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            }
+            else
+            {
+                equippedWeaponName = "Stick";
+                weaponAtk = 0;
+                skillMultiplier = 1.0f;
+            }
+
+            if (armor != null)
+            {
+                string armorKey = armor.ItemName.ToLowerInvariant().Replace(" ", "").Replace("_", "").Replace("-", "");
+                if (armorKey.Contains("rabbit")) equippedAccessory = AccessoryType.RabbitsFoot;
+                else if (armorKey.Contains("night")) equippedAccessory = AccessoryType.NightPlate;
+                else if (armorKey.Contains("tentacle")) equippedAccessory = AccessoryType.TentacleScarf;
+                else if (armorKey.Contains("watch")) equippedAccessory = AccessoryType.WatchAmacallit;
+                else equippedAccessory = AccessoryType.None;
+            }
+            else
+            {
+                equippedAccessory = AccessoryType.None;
+            }
+        }
+
+        if (accCtrl != null)
+        {
+            accCtrl.InitializeBattleAccessory(equippedAccessory, hasDarkSword);
+        }
+    }
+
+    private BattleMobData ResolveEncounterMobData(MobData src)
+    {
+        if (src == null) return null;
+
+        string targetName = NormalizeMobKey(src.MobName);
+        string targetId = NormalizeMobKey(src.MobId);
+        string assetName = NormalizeMobKey(src.name);
+
+        BattleMobData matchedPreset = null;
+        for (int i = 0; i < mobDataPresets.Count; i++)
+        {
+            BattleMobData preset = mobDataPresets[i];
+            if (preset == null) continue;
+
+            string presetKey = NormalizeMobKey(preset.mobName);
+            string presetAssetKey = NormalizeMobKey(preset.name);
+
+            if ((!string.IsNullOrEmpty(targetName) && (presetKey.Contains(targetName) || targetName.Contains(presetKey) || presetAssetKey.Contains(targetName))) ||
+                (!string.IsNullOrEmpty(targetId) && (presetKey.Contains(targetId) || presetAssetKey.Contains(targetId))) ||
+                (!string.IsNullOrEmpty(assetName) && (presetKey.Contains(assetName) || presetAssetKey.Contains(assetName))))
+            {
+                matchedPreset = preset;
+                break;
+            }
+        }
+
+        if (matchedPreset != null)
+        {
+            BattleMobData copy = Instantiate(matchedPreset);
+            copy.mobName = string.IsNullOrWhiteSpace(src.MobName) ? matchedPreset.mobName : src.MobName;
+            copy.maxHP = Mathf.Max(1, Mathf.RoundToInt(src.MaxHP));
+            copy.contactDamage = Mathf.Max(1, Mathf.RoundToInt(src.AttackDamage));
+            copy.sanityDamagePerHit = Mathf.RoundToInt(Mathf.Abs(src.SanityDamagePerHit));
+            copy.sanityRewardOnDefeat = Mathf.RoundToInt(src.SanityRewardOnDefeat);
+            if (src.Sprite != null) copy.enemySprite = src.Sprite;
+            return copy;
+        }
+
+        return ConvertMobDataToBattleMobData(src);
+    }
+
+    private static string NormalizeMobKey(string raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return string.Empty;
+        string cleaned = raw.ToLowerInvariant().Replace(" ", "").Replace("_", "").Replace("-", "");
+        if (cleaned.EndsWith("data")) cleaned = cleaned.Substring(0, cleaned.Length - 4);
+        if (cleaned.EndsWith("s") && cleaned.Length > 3) cleaned = cleaned.Substring(0, cleaned.Length - 1);
+        return cleaned;
+    }
+
+    private BattleMobData ConvertMobDataToBattleMobData(MobData src, int depth = 0)
+    {
+        if (src == null || depth > 2) return null;
+
+        BattleMobData data = ScriptableObject.CreateInstance<BattleMobData>();
+        data.mobName = string.IsNullOrWhiteSpace(src.MobName) ? src.name : src.MobName;
+        data.maxHP = Mathf.Max(1, Mathf.RoundToInt(src.MaxHP));
+        data.contactDamage = Mathf.Max(1, Mathf.RoundToInt(src.AttackDamage));
+        data.sanityDamagePerHit = Mathf.RoundToInt(Mathf.Abs(src.SanityDamagePerHit));
+        data.sanityRewardOnDefeat = Mathf.RoundToInt(src.SanityRewardOnDefeat);
+        data.enemySprite = src.Sprite != null ? src.Sprite : (currentMobData != null ? currentMobData.enemySprite : null);
+        data.enemyScale = src.Category == MobCategory.Boss ? new Vector2(1.3f, 1.3f) : Vector2.one;
+        data.isBoss = src.Category == MobCategory.Boss;
+
+        string idKey = $"{src.MobId} {src.MobName}".ToLowerInvariant();
+        if (idKey.Contains("abomination") || idKey.Contains("phase2"))
+            data.patternMode = EnemyAttackPatternMode.UmbralAbominationPhase2;
+        else if (idKey.Contains("keeper") || src.Category == MobCategory.Boss)
+            data.patternMode = EnemyAttackPatternMode.TheKeeperPhase1;
+        else if (idKey.Contains("nightwalker") || idKey.Contains("night_walker"))
+            data.patternMode = EnemyAttackPatternMode.NightWalkerPatterns;
+        else if (idKey.Contains("lurkweaver") || idKey.Contains("lurk_weaver") || src.Category == MobCategory.Sanity)
+            data.patternMode = EnemyAttackPatternMode.LurkWeaverPatterns;
+        else if (idKey.Contains("hound"))
+            data.patternMode = EnemyAttackPatternMode.HoundPackAndTimeStop;
+        else if (idKey.Contains("bee") || idKey.Contains("servant"))
+            data.patternMode = EnemyAttackPatternMode.BurstAndSideOnly;
+        else if (idKey.Contains("rabbit"))
+            data.patternMode = EnemyAttackPatternMode.RammingOnly;
+        else
+            data.patternMode = EnemyAttackPatternMode.Both;
+
+        if (src.NextPhaseMobData != null && src.NextPhaseMobData != src)
+        {
+            data.nextPhaseMobData = ConvertMobDataToBattleMobData(src.NextPhaseMobData, depth + 1);
+        }
+
+        return data;
     }
 
     // --- ENVIRONMENT STAGE ---
@@ -259,8 +419,6 @@ public class BattleManager : MonoBehaviour
     public void UseShadowStrike() => ExecuteAttackSkill("Shadow Strike", 20, 10, 5);
     public void UseDelirium() => ExecuteAttackSkill("Delirium", 40, 15, 15);
     public void UseTumor() => ExecuteAttackSkill("Tumor", 100, 20, 25);
-
-    private bool isExecutingSkill = false;
 
     private void ExecuteAttackSkill(string skillName, int baseDmg, int sanityCost, int unlockLevel)
     {
@@ -452,7 +610,7 @@ public class BattleManager : MonoBehaviour
 
     public void OnRunButton()
     {
-        if (currentState != BattleState.PlayerTurn) return;
+        if (currentState != BattleState.PlayerTurn || isReturningToSurvival) return;
 
         if (currentMobData != null && currentMobData.isBoss)
         {
@@ -463,14 +621,21 @@ public class BattleManager : MonoBehaviour
         float hpRatio = MaxHP > 0f ? CurrentHP / MaxHP : 1f;
         if (Random.value <= hpRatio)
         {
-            if (actionButtonsGroup != null) actionButtonsGroup.SetActive(false);
-            SetStageText("Got away safely!");
-            currentState = BattleState.Won;
+            StartCoroutine(FleeBattleRoutine());
         }
         else
         {
             StartCoroutine(StartEnemyTurnRoutine("Failed to escape!", false));
         }
+    }
+
+    private IEnumerator FleeBattleRoutine()
+    {
+        currentState = BattleState.Won;
+        if (actionButtonsGroup != null) actionButtonsGroup.SetActive(false);
+        SetStageText("Got away safely!");
+
+        yield return StartCoroutine(PreloadAndReturnToSurvival(BattleResult.Flee, 0.55f));
     }
 
     private IEnumerator StartEnemyTurnRoutine(string feedbackMessage, bool triggeredByItem)
@@ -601,21 +766,37 @@ public class BattleManager : MonoBehaviour
             SpawnFloatingDamage(playerHeart.transform.position + Vector3.up * 0.6f, $"-{finalDamage}", Color.red);
         UpdateUI();
 
-        if (CurrentHP <= 0f)
-        {
-            currentState = BattleState.Lost;
-            if (enemyController != null) enemyController.StopAttackPattern();
-            if (playerHeart != null) playerHeart.gameObject.SetActive(false);
-            SetStageText("You collapsed... Game Over.");
-        }
+        CheckPlayerDefeat();
+    }
+
+    public void CheckPlayerDefeat()
+    {
+        if (currentState == BattleState.Lost || CurrentHP > 0f || isReturningToSurvival) return;
+        StartCoroutine(LoseBattleRoutine());
+    }
+
+    private IEnumerator LoseBattleRoutine()
+    {
+        currentState = BattleState.Lost;
+        if (actionButtonsGroup != null) actionButtonsGroup.SetActive(false);
+        if (enemyController != null) enemyController.StopAttackPattern();
+        if (playerHeart != null) playerHeart.gameObject.SetActive(false);
+
+        SetStageText("You collapsed... Game Over.");
+        yield return StartCoroutine(PreloadAndReturnToSurvival(BattleResult.Lose, 1.0f));
     }
 
     private IEnumerator WinBattleRoutine(string finishingSkill, int dmg)
     {
         currentState = BattleState.Won;
         if (actionButtonsGroup != null) actionButtonsGroup.SetActive(false);
+
         string mobName = currentMobData != null ? currentMobData.mobName : "Enemy";
         SetStageText($"{mobName} defeated!");
+
+        // Mulai preload SurvivalScene di background bersamaan dengan animasi defeat
+        AsyncOperation preloadOp = SceneManager.LoadSceneAsync(survivalSceneName);
+        if (preloadOp != null) preloadOp.allowSceneActivation = false;
 
         if (enemyController != null)
             yield return StartCoroutine(enemyController.PlayDefeatEffect());
@@ -627,24 +808,44 @@ public class BattleManager : MonoBehaviour
             UpdateUI();
         }
 
-        float bonusDropChance = (equippedAccessory == AccessoryType.RabbitsFoot) ? 10f : 0f;
-        List<string> droppedList = new List<string>();
-        if (currentMobData != null)
+        int xpPreview = 0;
+        if (battleContext != null && battleContext.ActiveMob != null)
         {
-            foreach (MobDropItem drop in currentMobData.dropTable)
-            {
-                if (Random.Range(0f, 100f) <= (drop.dropChancePercent + bonusDropChance))
-                {
-                    int qty = Random.Range(drop.minAmount, drop.maxAmount + 1);
-                    droppedList.Add($"{qty}x {drop.itemName}");
-                }
-            }
+            MobData mob = battleContext.ActiveMob;
+            xpPreview = PlayerAttribute.CalculateMobXPDrop(mob.MaxHP, mob.AttackDamage, mob.SanityDamagePerHit);
         }
 
         string sanityTextReward = sanityReward > 0 ? $" (+{sanityReward} Sanity)" : "";
-        SetStageText(droppedList.Count > 0
-            ? $"Victory!{sanityTextReward} Drop: {string.Join(", ", droppedList)}"
-            : $"Victory!{sanityTextReward} {mobName} dropped nothing.");
+        string xpTextReward = xpPreview > 0 ? $" (+{xpPreview} XP)" : "";
+        SetStageText($"Victory!{sanityTextReward}{xpTextReward}");
+
+        yield return new WaitForSecondsRealtime(0.85f);
+
+        isReturningToSurvival = true;
+        Time.timeScale = 1f;
+        if (battleContext != null) battleContext.LastResult = BattleResult.Win;
+
+        if (preloadOp != null)
+            preloadOp.allowSceneActivation = true;
+        else
+            SceneManager.LoadScene(survivalSceneName);
+    }
+
+    private IEnumerator PreloadAndReturnToSurvival(BattleResult result, float minDisplayTime)
+    {
+        isReturningToSurvival = true;
+        AsyncOperation preloadOp = SceneManager.LoadSceneAsync(survivalSceneName);
+        if (preloadOp != null) preloadOp.allowSceneActivation = false;
+
+        yield return new WaitForSecondsRealtime(minDisplayTime);
+
+        Time.timeScale = 1f;
+        if (battleContext != null) battleContext.LastResult = result;
+
+        if (preloadOp != null)
+            preloadOp.allowSceneActivation = true;
+        else
+            SceneManager.LoadScene(survivalSceneName);
     }
 
     public void SpawnFloatingDamage(Vector3 worldPos, string text, Color color)
