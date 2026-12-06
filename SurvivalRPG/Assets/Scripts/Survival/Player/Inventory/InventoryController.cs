@@ -3,6 +3,7 @@ using Game.Data.Shared.Consumables;
 using Game.Data.Shared.Equipments;
 using Game.Data.Shared.Player;
 using Game.Survival.Cycle;
+using Game.Survival.Story;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +11,8 @@ namespace Game.Survival.Player.Inventory
 {
     public class InventoryController : MonoBehaviour
     {
+        public static InventoryController Instance { get; private set; }
+
         [Header("Data")]
         [Tooltip("Shared PlayerInventory ScriptableObject holding items and equipped gear.")]
         [SerializeField] private PlayerInventory _playerInventory;
@@ -38,12 +41,26 @@ namespace Game.Survival.Player.Inventory
             binding: "<Keyboard>/c");
 
         private InputAction _activeToggleAction;
+        private Rigidbody2D _playerRb;
         private bool _isOpen;
+        private bool _isHoldingTimePause;
+        private float _previousTimeScale = 1f;
+        private bool _wasDayCyclePausedBeforeOpen;
+        private bool _wasMovementEnabledBeforeOpen = true;
 
         public bool IsOpen => _isOpen;
 
         private void Awake()
         {
+            if (Instance != null && Instance != this)
+            {
+                Debug.LogWarning("[InventoryController] Multiple InventoryController instances detected in the scene.", this);
+            }
+            else
+            {
+                Instance = this;
+            }
+
             if (_dayCycleManager == null)
             {
                 _dayCycleManager = FindFirstObjectByType<DayCycleManager>();
@@ -52,6 +69,19 @@ namespace Game.Survival.Player.Inventory
             if (_playerMovement == null)
             {
                 _playerMovement = FindFirstObjectByType<PlayerMovement>();
+            }
+
+            if (_playerMovement != null)
+            {
+                _playerRb = _playerMovement.GetComponent<Rigidbody2D>();
+            }
+            else
+            {
+                GameObject playerObject = GameObject.FindWithTag("Player");
+                if (playerObject != null)
+                {
+                    _playerRb = playerObject.GetComponent<Rigidbody2D>();
+                }
             }
 
             _activeToggleAction = ResolveToggleAction();
@@ -77,6 +107,24 @@ namespace Game.Survival.Player.Inventory
             }
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+
+            if (_isHoldingTimePause)
+            {
+                _isHoldingTimePause = false;
+
+                if (!IsOtherPauseActive())
+                {
+                    Time.timeScale = _previousTimeScale > 0f ? _previousTimeScale : 1f;
+                }
+            }
+        }
+
         private void Start()
         {
             _isOpen = false;
@@ -96,6 +144,16 @@ namespace Game.Survival.Player.Inventory
 
         public void SetInventoryOpen(bool isOpen)
         {
+            if (isOpen && IsDialogueActive())
+            {
+                return;
+            }
+
+            if (_isOpen == isOpen)
+            {
+                return;
+            }
+
             _isOpen = isOpen;
 
             if (_inventoryPanel != null)
@@ -105,14 +163,67 @@ namespace Game.Survival.Player.Inventory
 
             if (_isOpen)
             {
-                _dayCycleManager?.Pause();
-                _playerMovement?.SetMovementEnabled(false);
+                ApplyInventoryPause();
             }
             else
             {
-                _dayCycleManager?.Resume();
-                _playerMovement?.SetMovementEnabled(true);
+                ReleaseInventoryPause();
             }
+        }
+
+        private void ApplyInventoryPause()
+        {
+            _wasDayCyclePausedBeforeOpen = _dayCycleManager != null && _dayCycleManager.IsPaused;
+            _wasMovementEnabledBeforeOpen = _playerMovement == null || _playerMovement.IsMovementEnabled;
+            _previousTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
+
+            Time.timeScale = 0f;
+            _isHoldingTimePause = true;
+
+            _dayCycleManager?.Pause();
+            _playerMovement?.SetMovementEnabled(false);
+
+            if (_playerRb != null)
+            {
+                _playerRb.linearVelocity = Vector2.zero;
+            }
+        }
+
+        private void ReleaseInventoryPause()
+        {
+            if (!_isHoldingTimePause)
+            {
+                return;
+            }
+
+            _isHoldingTimePause = false;
+
+            if (IsOtherPauseActive())
+            {
+                return;
+            }
+
+            Time.timeScale = _previousTimeScale > 0f ? _previousTimeScale : 1f;
+
+            if (_dayCycleManager != null && !_wasDayCyclePausedBeforeOpen)
+            {
+                _dayCycleManager.Resume();
+            }
+
+            if (_playerMovement != null && _wasMovementEnabledBeforeOpen)
+            {
+                _playerMovement.SetMovementEnabled(true);
+            }
+        }
+
+        private static bool IsDialogueActive()
+        {
+            return DialogueUIController.Instance != null && DialogueUIController.Instance.IsDialogueActive;
+        }
+
+        private static bool IsOtherPauseActive()
+        {
+            return IsDialogueActive();
         }
 
         public void UseItem(ItemData item)

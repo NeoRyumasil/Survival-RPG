@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Game.Data.Shared;
 using Game.Data.Shared.Mobs;
 using Game.Survival.Cycle;
+using Game.Survival.Player.Inventory;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -101,11 +102,11 @@ namespace Game.Survival.Story
 
         private void Update()
         {
-            bool dialogueActive = IsDialogueActive();
-            bool showPrompt = !_autoTriggerOnEnter && _isPlayerInRange && !dialogueActive && !_isTransitioningToBattle;
+            bool interactionBlocked = IsDialogueActive() || IsGameplayPaused() || _isTransitioningToBattle;
+            bool showPrompt = !_autoTriggerOnEnter && _isPlayerInRange && !interactionBlocked;
             SetInteractPromptVisible(showPrompt);
 
-            if (_autoTriggerOnEnter || !_isPlayerInRange || dialogueActive || _isTransitioningToBattle)
+            if (_autoTriggerOnEnter || !_isPlayerInRange || interactionBlocked)
             {
                 return;
             }
@@ -114,6 +115,12 @@ namespace Game.Survival.Story
             {
                 Interact();
             }
+        }
+
+        private static bool IsGameplayPaused()
+        {
+            return Time.timeScale == 0f
+                || (InventoryController.Instance != null && InventoryController.Instance.IsOpen);
         }
 
         private void OnTriggerEnter2D(Collider2D other)

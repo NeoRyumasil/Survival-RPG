@@ -1,3 +1,4 @@
+using Game.Survival.Player.Inventory;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -62,7 +63,7 @@ namespace Game.Survival.Player
 
         private void Update()
         {
-            if (!_isMovementEnabled || _activeMoveAction == null)
+            if (IsMovementBlocked() || _activeMoveAction == null)
             {
                 MoveInput = Vector2.zero;
                 return;
@@ -74,13 +75,20 @@ namespace Game.Survival.Player
 
         private void FixedUpdate()
         {
-            if (!_isMovementEnabled)
+            if (IsMovementBlocked())
             {
                 _rb.linearVelocity = Vector2.zero;
                 return;
             }
 
             _rb.linearVelocity = MoveInput * _moveSpeed;
+        }
+
+        private bool IsMovementBlocked()
+        {
+            return !_isMovementEnabled
+                || Time.timeScale == 0f
+                || (InventoryController.Instance != null && InventoryController.Instance.IsOpen);
         }
 
         public void SetMovementEnabled(bool isEnabled)

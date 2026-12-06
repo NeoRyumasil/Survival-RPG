@@ -2,6 +2,7 @@ using Game.Data.Shared;
 using Game.Data.Shared.Mobs;
 using Game.Survival.Audio;
 using Game.Survival.Cycle;
+using Game.Survival.Player.Inventory;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -132,7 +133,7 @@ namespace Game.Survival.Mob
 
         private void Update()
         {
-            if (_hasTriggered)
+            if (_hasTriggered || IsGameplayPaused())
             {
                 _desiredVelocity = Vector2.zero;
                 return;
@@ -154,13 +155,19 @@ namespace Game.Survival.Mob
 
         private void FixedUpdate()
         {
-            if (_hasTriggered)
+            if (_hasTriggered || IsGameplayPaused())
             {
                 _rb.linearVelocity = Vector2.zero;
                 return;
             }
 
             _rb.linearVelocity = _desiredVelocity;
+        }
+
+        private static bool IsGameplayPaused()
+        {
+            return Time.timeScale == 0f
+                || (InventoryController.Instance != null && InventoryController.Instance.IsOpen);
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -429,7 +436,7 @@ namespace Game.Survival.Mob
 
         private void TryTriggerBattle(GameObject other)
         {
-            if (_hasTriggered || other == null || !other.CompareTag(PlayerTag))
+            if (_hasTriggered || IsGameplayPaused() || other == null || !other.CompareTag(PlayerTag))
             {
                 return;
             }
